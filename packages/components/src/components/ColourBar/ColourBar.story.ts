@@ -10,8 +10,9 @@ const defaultColourMap: ColourMap = [
   { lowerValue: 100, color: '#e0f3f8' },
 ]
 
-export const Default = defineComponent(() => () =>
-  h(ColourBarVue, { colourMap: defaultColourMap, width: 250, height: 20 }),
+export const Default = defineComponent(
+  () => () =>
+    h(ColourBarVue, { colourMap: defaultColourMap, width: 250, height: 20 }),
 )
 
 export default Default

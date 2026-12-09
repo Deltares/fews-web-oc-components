@@ -112,12 +112,12 @@ export interface UsePiLocationsReturn {
   geojson: Readonly<Ref<FeatureCollection<Geometry, PiLocation>>>
 
   /**
-    * Whether a request is in progress without a successful result for the current filter.
+   * Whether a request is in progress without a successful result for the current filter.
    */
   loading: Readonly<Ref<boolean>>
 
   /**
-    * Whether a request is in progress with a successful result for the current filter.
+   * Whether a request is in progress with a successful result for the current filter.
    */
   refreshing: Readonly<Ref<boolean>>
 
@@ -140,9 +140,9 @@ export interface UsePiLocationsReturn {
   /**
    * Fetches locations immediately using the current filter.
    *
-    * Identical pending requests within this instance share the same promise.
-    *
-    * @returns A promise that resolves when the request completes or is cancelled.
+   * Identical pending requests within this instance share the same promise.
+   *
+   * @returns A promise that resolves when the request completes or is cancelled.
    */
   fetch: () => Promise<void>
 

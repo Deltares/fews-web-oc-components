@@ -77,8 +77,8 @@ export interface PiTimeSeriesEntry {
 
 export interface UsePiTimeSeriesOptions {
   /**
-  * The time series requests, identified by a unique key. When undefined or
-  * empty, in-flight requests are cancelled and no new requests are made.
+   * The time series requests, identified by a unique key. When undefined or
+   * empty, in-flight requests are cancelled and no new requests are made.
    */
   requests: MaybeRefOrGetter<PiTimeSeriesRequest[] | undefined>
 

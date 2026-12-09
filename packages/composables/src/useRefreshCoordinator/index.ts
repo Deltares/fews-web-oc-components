@@ -3,7 +3,10 @@ import { onScopeDispose, ref, watch, type Ref } from 'vue'
 import { useHostRefreshContext } from '../shared/hostRefreshContext.js'
 
 export type RefreshPolicy =
-  'onSystemTick' | 'onInterval' | 'onVisibilityResume' | 'manual'
+  | 'onSystemTick'
+  | 'onInterval'
+  | 'onVisibilityResume'
+  | 'manual'
 
 export interface UseRefreshCoordinatorOptions {
   /**

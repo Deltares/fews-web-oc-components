@@ -13,7 +13,9 @@ import {
 } from './options.js'
 import { createWmsProvider } from './createWmsProvider.js'
 
-type GetCapabilitiesResponse = Awaited<ReturnType<WMSProvider['getCapabilities']>>
+type GetCapabilitiesResponse = Awaited<
+  ReturnType<WMSProvider['getCapabilities']>
+>
 
 const DEFAULT_REFRESH_POLICIES: RefreshPolicy[] = []
 

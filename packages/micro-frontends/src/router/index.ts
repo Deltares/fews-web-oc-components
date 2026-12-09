@@ -42,7 +42,9 @@ const routes: RouteRecordRaw[] = [
 ]
 
 const router = createRouter({
-  history: createWebHistory(new URL(import.meta.env.BASE_URL, window.location.origin).pathname),
+  history: createWebHistory(
+    new URL(import.meta.env.BASE_URL, window.location.origin).pathname,
+  ),
   routes,
 })
 

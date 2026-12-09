@@ -1,11 +1,5 @@
 import { WMSProvider } from '@deltares/fews-wms-requests'
-import {
-  type MaybeRefOrGetter,
-  ref,
-  type Ref,
-  toValue,
-  watch,
-} from 'vue'
+import { type MaybeRefOrGetter, ref, type Ref, toValue, watch } from 'vue'
 import {
   type RefreshPolicy,
   useRefreshCoordinator,
@@ -19,7 +13,9 @@ import {
 } from './options.js'
 import { createWmsProvider } from './createWmsProvider.js'
 
-type GetCapabilitiesResponse = Awaited<ReturnType<WMSProvider['getCapabilities']>>
+type GetCapabilitiesResponse = Awaited<
+  ReturnType<WMSProvider['getCapabilities']>
+>
 type GetCapabilitiesFilter = Parameters<WMSProvider['getCapabilities']>[0]
 type Layer = GetCapabilitiesResponse['layers'][number]
 
@@ -102,7 +98,7 @@ export interface UseWmsReturn extends UseWmsRequestReturn {
  * @group Composables
  */
 export function useWmsLayerCapabilities(
-  options: UseWmsLayerCapabilitiesOptions
+  options: UseWmsLayerCapabilitiesOptions,
 ): UseWmsReturn {
   const enabled = options.enabled ?? ref(true)
   const webserviceContext = resolveWebserviceContext(options.webservice)

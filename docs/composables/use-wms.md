@@ -17,7 +17,10 @@ Default refresh policies differ by composable: `useWmsLayerCapabilities` refresh
 
 ```ts
 import { computed, ref } from 'vue'
-import { useWmsLayerCapabilities, useWmsLegend } from '@deltares/fews-web-oc-composables'
+import {
+  useWmsLayerCapabilities,
+  useWmsLegend,
+} from '@deltares/fews-web-oc-composables'
 
 const enabled = ref(true)
 const options = {

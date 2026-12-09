@@ -1,4 +1,12 @@
-import { timeDay, timeFormat, timeHour, timeMinute, timeMonth, timeSecond, timeYear } from 'd3'
+import {
+  timeDay,
+  timeFormat,
+  timeHour,
+  timeMinute,
+  timeMonth,
+  timeSecond,
+  timeYear,
+} from 'd3'
 
 const formatMillisecond = timeFormat('.%L')
 const formatSecond = timeFormat(':%S')

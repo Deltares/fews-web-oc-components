@@ -4,7 +4,11 @@
   margin-left: 0.35rem;
   padding: 0.2rem 0.35rem 0.2rem 0.55rem;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--vp-c-bg-soft) 88%, var(--vp-c-brand-1) 12%);
+  background: color-mix(
+    in srgb,
+    var(--vp-c-bg-soft) 88%,
+    var(--vp-c-brand-1) 12%
+  );
   color: var(--vp-c-text-1);
   font-size: 0.85em;
   font-weight: 600;
@@ -17,7 +21,11 @@
 }
 
 .external-resource-link:hover {
-  background: color-mix(in srgb, var(--vp-c-bg-soft) 82%, var(--vp-c-brand-1) 18%);
+  background: color-mix(
+    in srgb,
+    var(--vp-c-bg-soft) 82%,
+    var(--vp-c-brand-1) 18%
+  );
   color: var(--vp-c-text-1);
   text-decoration: none;
 }

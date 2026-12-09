@@ -77,7 +77,11 @@ function summarize(
   const levels = toLevels(series)
 
   const forecastTime = header.forecastDate
-    ? parsePiTime(header.forecastDate.date, header.forecastDate.time, offsetHours)
+    ? parsePiTime(
+        header.forecastDate.date,
+        header.forecastDate.time,
+        offsetHours,
+      )
     : undefined
   const reference = referenceTime ?? forecastTime
 
@@ -158,5 +162,7 @@ const LEVEL_COLORS = ['#fbc02d', '#fb8c00', '#e53935'] as const
 export function levelColor(index: number, count: number): string {
   if (index < 0) return '#43a047'
   const offset = Math.max(0, LEVEL_COLORS.length - count)
-  return LEVEL_COLORS[Math.min(index + offset, LEVEL_COLORS.length - 1)] ?? '#e53935'
+  return (
+    LEVEL_COLORS[Math.min(index + offset, LEVEL_COLORS.length - 1)] ?? '#e53935'
+  )
 }

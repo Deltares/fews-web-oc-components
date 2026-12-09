@@ -1,10 +1,4 @@
-import {
-  type MaybeRefOrGetter,
-  ref,
-  type Ref,
-  toValue,
-  watch,
-} from 'vue'
+import { type MaybeRefOrGetter, ref, type Ref, toValue, watch } from 'vue'
 import { WMSProvider } from '@deltares/fews-wms-requests'
 import {
   type RefreshPolicy,
@@ -19,8 +13,12 @@ import {
 } from './options.js'
 import { createWmsProvider } from './createWmsProvider.js'
 
-type GetLegendGraphicResponse = Awaited<ReturnType<WMSProvider['getLegendGraphic']>>
-type GetCapabilitiesResponse = Awaited<ReturnType<WMSProvider['getCapabilities']>>
+type GetLegendGraphicResponse = Awaited<
+  ReturnType<WMSProvider['getLegendGraphic']>
+>
+type GetCapabilitiesResponse = Awaited<
+  ReturnType<WMSProvider['getCapabilities']>
+>
 type Layer = GetCapabilitiesResponse['layers'][number]
 type Style = NonNullable<Layer['styles']>[number]
 
@@ -73,9 +71,7 @@ export interface UseWmsLegendReturn extends UseWmsRequestReturn {
  * ```
  * @group Composables
  */
-export function useWmsLegend(
-  options: UseWmsLegendOptions
-): UseWmsLegendReturn {
+export function useWmsLegend(options: UseWmsLegendOptions): UseWmsLegendReturn {
   const enabled = options.enabled ?? ref(true)
   const webserviceContext = resolveWebserviceContext(options.webservice)
   const legendGraphic = ref<GetLegendGraphicResponse>()

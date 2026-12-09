@@ -20,10 +20,7 @@ Bind the collected dates and selected date to the slider. WebOC keeps `selectedD
   v-model:selectedDate="selectedDate"
   :dates="combinedDates"
 />
-<MainComponent
-  :topologyNode="topologyNode"
-  :selectedDate="selectedDate"
-/>
+<MainComponent :topologyNode="topologyNode" :selectedDate="selectedDate" />
 ```
 
 In the remote component, register a reactive ref or getter containing its available dates. Update the ref when data loads or changes:

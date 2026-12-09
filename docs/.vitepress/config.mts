@@ -9,7 +9,9 @@ export default defineConfig({
   title: 'FEWS Web OC',
   description: 'Documentation for FEWS Web OC components and composables.',
   lang: 'en-US',
-  base: process.env.VITEPRESS_BASE ?? (isLocalDev ? '/' : '/fews-web-oc-components/'),
+  base:
+    process.env.VITEPRESS_BASE ??
+    (isLocalDev ? '/' : '/fews-web-oc-components/'),
   cleanUrls: true,
   transformPageData(pageData) {
     if (pageData.relativePath.startsWith('composables/api/')) {
@@ -62,7 +64,10 @@ export default defineConfig({
         {
           text: 'Send Information to WebOC',
           items: [
-            { text: 'useNotifications', link: '/composables/use-notifications' },
+            {
+              text: 'useNotifications',
+              link: '/composables/use-notifications',
+            },
             {
               text: 'useDateRegistry',
               link: '/composables/use-date-registry',
@@ -140,5 +145,3 @@ export default defineConfig({
     ],
   },
 })
-
-

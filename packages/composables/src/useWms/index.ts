@@ -1,24 +1,21 @@
 export {
-	useWmsLayerCapabilities,
-	type UseWmsLayerCapabilitiesOptions,
-	type UseWmsReturn,
+  useWmsLayerCapabilities,
+  type UseWmsLayerCapabilitiesOptions,
+  type UseWmsReturn,
 } from './useWmsLayerCapabilities.js'
 export {
-	useWmsLegend,
-	type UseWmsLegendOptions,
-	type UseWmsLegendReturn,
+  useWmsLegend,
+  type UseWmsLegendOptions,
+  type UseWmsLegendReturn,
 } from './useWmsLegend.js'
+export { fetchWmsLegend, type FetchWmsLegendOptions } from './fetchWmsLegend.js'
 export {
-	fetchWmsLegend,
-	type FetchWmsLegendOptions,
-} from './fetchWmsLegend.js'
-export {
-	useWmsCapabilities,
-	type UseWmsCapabilitiesOptions,
-	type UseWmsCapabilitiesReturn,
+  useWmsCapabilities,
+  type UseWmsCapabilitiesOptions,
+  type UseWmsCapabilitiesReturn,
 } from './useWmsCapabilities.js'
 export {
-	type UseWmsOptions,
-	type UseWmsRefreshOptions,
-	type UseWmsRequestReturn,
+  type UseWmsOptions,
+  type UseWmsRefreshOptions,
+  type UseWmsRequestReturn,
 } from './options.js'

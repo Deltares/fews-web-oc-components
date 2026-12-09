@@ -6,7 +6,13 @@
   "readme": "README.md",
   "mergeReadme": true,
   "cleanOutputDir": true,
-  "groupOrder": ["Composables", "Providers", "Other Functions", "Interfaces", "Type Aliases"],
+  "groupOrder": [
+    "Composables",
+    "Providers",
+    "Other Functions",
+    "Interfaces",
+    "Type Aliases"
+  ],
   "excludePrivate": true,
   "excludeProtected": true
 }

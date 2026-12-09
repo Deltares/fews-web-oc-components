@@ -38,11 +38,11 @@ notifications.addAlert({
 
 ## Parameters
 
-| Function/Type                        | Description                                                                          | Default |
-| --------------------------------------- | ----------------------------------------------------------------------------------------- | --------- |
-| `provideHostNotifications(notifications)` | `notifications.addAlert(request)` implementation to display alerts.                    | —        |
-| `useHostNotifications()`                | Returns the previously provided implementation, or throws if none was provided.         | —        |
-| `NotificationRequest`                   | `{ id: string, type: 'success' \| 'error' \| 'warning' \| 'info', message: string }`      | —        |
+| Function/Type                             | Description                                                                          | Default |
+| ----------------------------------------- | ------------------------------------------------------------------------------------ | ------- |
+| `provideHostNotifications(notifications)` | `notifications.addAlert(request)` implementation to display alerts.                  | —       |
+| `useHostNotifications()`                  | Returns the previously provided implementation, or throws if none was provided.      | —       |
+| `NotificationRequest`                     | `{ id: string, type: 'success' \| 'error' \| 'warning' \| 'info', message: string }` | —       |
 
 ## Behavior
 

@@ -56,8 +56,10 @@ provideHostNotifications({
 provideHostRefreshContext({ systemTick: ref<Date>() })
 provideHostWebserviceContext({
   getBaseUrl: () =>
-    new URL('sample/', new URL(import.meta.env.BASE_URL, window.location.origin))
-      .href,
+    new URL(
+      'sample/',
+      new URL(import.meta.env.BASE_URL, window.location.origin),
+    ).href,
   getAuthorizationHeaders: async () => new Headers(),
 })
 </script>

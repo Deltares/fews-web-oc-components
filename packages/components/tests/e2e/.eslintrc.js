@@ -13,9 +13,8 @@ export default defineConfig([
       '@vue/eslint-config-prettier',
     ],
     rules: {
-    // override/add rules settings here, such as:
-    // 'vue/no-unused-vars': 'error'
+      // override/add rules settings here, such as:
+      // 'vue/no-unused-vars': 'error'
     },
-
   },
 ])

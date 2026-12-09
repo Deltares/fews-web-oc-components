@@ -5,7 +5,10 @@
         {{ topologyNode.name ?? 'Critical points' }} — forecast overview
       </v-toolbar-title>
 
-      <span v-if="lastRefreshAt" class="text-body-small text-medium-emphasis mr-2">
+      <span
+        v-if="lastRefreshAt"
+        class="text-body-small text-medium-emphasis mr-2"
+      >
         Updated {{ lastRefreshAt.toLocaleTimeString() }}
       </span>
 
@@ -326,8 +329,19 @@ const summary = computed(() => {
     string,
     { label: string; count: number; color: string; rank: number }
   >([
-    [BELOW, { label: 'Below thresholds', count: 0, color: levelColor(-1, 0), rank: -1 }],
-    [NO_THRESHOLDS, { label: 'No thresholds', count: 0, color: 'grey', rank: -2 }],
+    [
+      BELOW,
+      {
+        label: 'Below thresholds',
+        count: 0,
+        color: levelColor(-1, 0),
+        rank: -1,
+      },
+    ],
+    [
+      NO_THRESHOLDS,
+      { label: 'No thresholds', count: 0, color: 'grey', rank: -2 },
+    ],
   ])
 
   for (const point of criticalPoints.value) {
@@ -371,7 +385,10 @@ const sparklines = computed(() => {
     }
     const { start: t0, end: t1 } = span
 
-    const x = d3.scaleLinear().domain([t0, t1]).range([3, SPARK_WIDTH - 3])
+    const x = d3
+      .scaleLinear()
+      .domain([t0, t1])
+      .range([3, SPARK_WIDTH - 3])
     const y = d3
       .scaleLinear()
       .domain([v0, v1 === v0 ? v0 + 1 : v1])

@@ -39,9 +39,7 @@ let hostWebserviceContext: HostWebserviceContext | null = null
  * ```
  * @group Providers
  */
-export function provideHostWebserviceContext(
-  context: HostWebserviceContext,
-) {
+export function provideHostWebserviceContext(context: HostWebserviceContext) {
   hostWebserviceContext = context
 }
 

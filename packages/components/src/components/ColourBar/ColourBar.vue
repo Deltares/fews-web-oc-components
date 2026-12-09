@@ -1,6 +1,11 @@
 <template>
   <div id="legend">
-    <svg id="colourbar" class="colourbar" data-testid="colourbar" aria-label="Colour bar legend">
+    <svg
+      id="colourbar"
+      class="colourbar"
+      data-testid="colourbar"
+      aria-label="Colour bar legend"
+    >
       <g
         ref="group"
         transform="translate(25, 25)"
