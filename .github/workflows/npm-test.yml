@@ -8,21 +8,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: voidzero-dev/setup-vp@v1.22.0
         with:
           node-version: 24
-      - run: npm ci --ignore-scripts
+          cache: true
+          run-install: false
+      - run: vp install --frozen-lockfile --ignore-scripts
 
       - name: Run unit tests
-        run: npm run test:unit
+        run: vp run test:unit
 
       - name: Run linter
-        run: npm run lint
+        run: vp run lint
 
-      - run: npm run playwright:install --workspace=packages/components
+      - run: vp run playwright:install
 
       - name: Run component tests
-        run: npm run test:component
+        run: vp run test:component
 
       # - name: Test Report
       #   uses: dorny/test-reporter@v1
