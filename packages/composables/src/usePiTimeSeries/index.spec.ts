@@ -1,11 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 import { effectScope, ref, type EffectScope } from 'vue'
 import type { TimeSeriesFilter } from '@deltares/fews-pi-requests'
-import {
-  usePiTimeSeries,
-  type PiTimeSeriesRequest,
-  type UsePiTimeSeriesOptions,
-} from './index.js'
+import { usePiTimeSeries, type PiTimeSeriesRequest, type UsePiTimeSeriesOptions } from './index.js'
 
 const baseUrl = 'https://example.localhost/fewswebservices'
 const timeSeriesUrl = `${baseUrl}/rest/fewspiservice/v1/timeseries`
@@ -326,8 +322,7 @@ describe('usePiTimeSeries', () => {
       requests: [requestA],
       webservice: {
         baseUrl,
-        getAuthorizationHeaders: async () =>
-          new Headers({ Authorization: 'Bearer token' }),
+        getAuthorizationHeaders: async () => new Headers({ Authorization: 'Bearer token' }),
       },
     })
     await flush()

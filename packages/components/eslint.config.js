@@ -1,8 +1,5 @@
 import { globalIgnores } from 'eslint/config'
-import {
-  defineConfigWithVueTs,
-  vueTsConfigs,
-} from '@vue/eslint-config-typescript'
+import { defineConfigWithVueTs, vueTsConfigs } from '@vue/eslint-config-typescript'
 import pluginVue from 'eslint-plugin-vue'
 import pluginStorybook from 'eslint-plugin-storybook'
 
@@ -24,12 +21,7 @@ export default defineConfigWithVueTs(
     },
   },
 
-  globalIgnores([
-    '**/dist/**',
-    '**/coverage/**',
-    '**/playwright-report/**',
-    '**/test-results/**',
-  ]),
+  globalIgnores(['**/dist/**', '**/coverage/**', '**/playwright-report/**', '**/test-results/**']),
 
   ...pluginVue.configs['flat/essential'],
   vueTsConfigs.recommended,

@@ -99,9 +99,7 @@ describe('useWms composables', () => {
   it('reloads layer capabilities when reactive options change', async () => {
     mocks.getCapabilities.mockResolvedValue(capabilitiesResponse)
     const layerName = ref('waterlevel')
-    const result = inScope(() =>
-      useWmsLayerCapabilities({ layerName, webservice, refresh }),
-    )
+    const result = inScope(() => useWmsLayerCapabilities({ layerName, webservice, refresh }))
 
     layerName.value = 'rainfall'
     expect(result.capabilities.value).toBeUndefined()
@@ -120,14 +118,12 @@ describe('useWms composables', () => {
   it('loads a legend and exposes request state', async () => {
     const legendResponse = { image: 'legend-data' }
     let resolveNextLegend: (response: unknown) => void = () => {}
-    mocks.getLegendGraphic
-      .mockResolvedValueOnce(legendResponse)
-      .mockImplementationOnce(
-        () =>
-          new Promise((resolve) => {
-            resolveNextLegend = resolve
-          }),
-      )
+    mocks.getLegendGraphic.mockResolvedValueOnce(legendResponse).mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          resolveNextLegend = resolve
+        }),
+    )
     const layerName = ref('waterlevel')
     const result = inScope(() =>
       useWmsLegend({

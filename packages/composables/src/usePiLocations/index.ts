@@ -1,11 +1,4 @@
-import {
-  computed,
-  ref,
-  shallowRef,
-  type ComputedRef,
-  type Ref,
-  watch,
-} from 'vue'
+import { computed, ref, shallowRef, type ComputedRef, type Ref, watch } from 'vue'
 
 import {
   DocumentFormat,
@@ -14,10 +7,7 @@ import {
   type LocationsFilter as PiLocationsFilter,
 } from '@deltares/fews-pi-requests'
 
-import {
-  type RefreshPolicy,
-  useRefreshCoordinator,
-} from '../useRefreshCoordinator/index.js'
+import { type RefreshPolicy, useRefreshCoordinator } from '../useRefreshCoordinator/index.js'
 import {
   type PiWebserviceOptions,
   resolveWebserviceContext,
@@ -218,21 +208,15 @@ const emptyFeatureCollection: FeatureCollection<Geometry, PiLocation> = {
  * ```
  * @group Composables
  */
-export function usePiLocations(
-  options: UsePiLocationsOptions,
-): UsePiLocationsReturn {
+export function usePiLocations(options: UsePiLocationsOptions): UsePiLocationsReturn {
   const { filter, enabled = ref(true), webservice } = options
 
   const webserviceContext = resolveWebserviceContext(webservice)
 
-  const geojson = shallowRef<FeatureCollection<Geometry, PiLocation>>(
-    emptyFeatureCollection,
-  )
+  const geojson = shallowRef<FeatureCollection<Geometry, PiLocation>>(emptyFeatureCollection)
   const request = createRequestRunner(enabled)
 
-  const isEmpty = computed(
-    () => request.hasLoaded.value && geojson.value.features.length === 0,
-  )
+  const isEmpty = computed(() => request.hasLoaded.value && geojson.value.features.length === 0)
 
   const requestKey = computed(() => {
     if (filter.value === undefined) return undefined
@@ -287,10 +271,7 @@ export function usePiLocations(
         return provider.getLocations(locationsFilter)
       },
       (response) => {
-        geojson.value = response as unknown as FeatureCollection<
-          Geometry,
-          PiLocation
-        >
+        geojson.value = response as unknown as FeatureCollection<Geometry, PiLocation>
       },
       undefined,
       key,

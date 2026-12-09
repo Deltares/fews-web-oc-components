@@ -12,10 +12,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('@deltares/fews-wms-requests', () => ({
   WMSProvider: class {
-    constructor(
-      baseUrl: string,
-      options?: { transformRequestFn?: TransformRequest },
-    ) {
+    constructor(baseUrl: string, options?: { transformRequestFn?: TransformRequest }) {
       mocks.constructors.push({
         baseUrl,
         transformRequestFn: options?.transformRequestFn,
@@ -34,16 +31,13 @@ describe('createWmsProvider', () => {
     createWmsProvider(
       {
         baseUrl: 'https://example.localhost/fewswebservices',
-        getAuthorizationHeaders: async () =>
-          new Headers({ Authorization: 'Bearer example-token' }),
+        getAuthorizationHeaders: async () => new Headers({ Authorization: 'Bearer example-token' }),
       },
       () => abortController.signal,
     )
 
     const providerOptions = mocks.constructors[0]
-    expect(providerOptions.baseUrl).toBe(
-      'https://example.localhost/fewswebservices/wms',
-    )
+    expect(providerOptions.baseUrl).toBe('https://example.localhost/fewswebservices/wms')
     expect(providerOptions.transformRequestFn).toBeDefined()
 
     const transformRequestFn = providerOptions.transformRequestFn

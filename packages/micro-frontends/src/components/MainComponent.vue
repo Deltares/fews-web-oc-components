@@ -2,9 +2,7 @@
   <div class="d-flex flex-column h-100 w-100">
     <!-- Header -->
     <v-toolbar density="compact">
-      <v-toolbar-title class="text-title-medium">
-        Demo Micro Frontend Main Panel
-      </v-toolbar-title>
+      <v-toolbar-title class="text-title-medium"> Demo Micro Frontend Main Panel </v-toolbar-title>
 
       <span class="text-body-small text-medium-emphasis mr-4">
         Last refresh
@@ -22,20 +20,9 @@
         </v-chip>
       </span>
 
-      <v-btn
-        size="small"
-        icon="mdi-refresh"
-        aria-label="Refresh locations"
-        @click="fetch()"
-      />
+      <v-btn size="small" icon="mdi-refresh" aria-label="Refresh locations" @click="fetch()" />
 
-      <v-btn
-        class="mr-2"
-        size="small"
-        variant="flat"
-        color="primary"
-        @click="showInfoMessage()"
-      >
+      <v-btn class="mr-2" size="small" variant="flat" color="primary" @click="showInfoMessage()">
         Show notification
       </v-btn>
     </v-toolbar>
@@ -76,12 +63,7 @@
       </v-card>
 
       <!-- Component props -->
-      <v-card
-        v-if="!locationIds"
-        class="ml-2 controls-panel"
-        width="320"
-        elevation="1"
-      >
+      <v-card v-if="!locationIds" class="ml-2 controls-panel" width="320" elevation="1">
         <v-card-title class="text-title-medium"> Component Props </v-card-title>
 
         <v-card-text class="pa-0">
@@ -134,14 +116,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { refThrottled } from '@vueuse/core'
-import {
-  type TopologyNode,
-  type LocationsFilter,
-} from '@deltares/fews-pi-requests'
-import {
-  useHostNotifications,
-  usePiLocations,
-} from '@deltares/fews-web-oc-composables'
+import { type TopologyNode, type LocationsFilter } from '@deltares/fews-pi-requests'
+import { useHostNotifications, usePiLocations } from '@deltares/fews-web-oc-composables'
 
 import D3WorldMap from './D3WorldMap.vue'
 import type { RefreshPolicy } from '@deltares/fews-web-oc-composables/dist/useRefreshCoordinator/index'
@@ -182,8 +158,7 @@ const filter = computed<LocationsFilter | undefined>(() => {
     : undefined
 })
 
-const { geojson, loading, fetch, lastRefreshAt, lastTriggerPolicy } =
-  usePiLocations({ filter })
+const { geojson, loading, fetch, lastRefreshAt, lastTriggerPolicy } = usePiLocations({ filter })
 
 function isLongValue(value: unknown): boolean {
   return formatValue(value).length > 40
@@ -238,8 +213,7 @@ function showInfoMessage() {
   alertStore.addAlert({
     id: 'main_component',
     type: 'info',
-    message:
-      '🤜 Hello WebOC this is a notification from the μf-Demo component 🤛',
+    message: '🤜 Hello WebOC this is a notification from the μf-Demo component 🤛',
   })
 }
 </script>

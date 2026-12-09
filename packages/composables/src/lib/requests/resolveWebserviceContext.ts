@@ -36,8 +36,7 @@ export function resolveWebserviceContext(
     return {
       baseUrl: override.baseUrl,
       getAuthorizationHeaders:
-        override.getAuthorizationHeaders ??
-        (() => Promise.resolve(new Headers())),
+        override.getAuthorizationHeaders ?? (() => Promise.resolve(new Headers())),
     }
   }
 

@@ -1,25 +1,30 @@
 {
   "name": "@deltares/fews-web-oc-composables",
   "version": "0.4.1",
-  "description": "Composable utilities for FEWS Web OC",
-  "license": "AGPL",
-  "type": "module",
   "private": false,
-  "main": "./dist/index.js",
-  "typings": "./dist/index.d.ts",
+  "description": "Composable utilities for FEWS Web OC",
+  "bugs": {
+    "url": "https://github.com/Deltares/fews-web-oc-components/issues"
+  },
+  "license": "AGPL",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Deltares/fews-web-oc-components.git"
+  },
   "files": [
     "dist/*"
   ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "typings": "./dist/index.d.ts",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test:unit": "vp test",
     "docs:api": "typedoc && node scripts/generate-api-sidebar.mjs"
-  },
-  "peerDependencies": {
-    "@deltares/fews-pi-requests": "^3.5.0",
-    "@deltares/fews-wms-requests": "^4.3.0",
-    "@vueuse/core": "^14.0.0 || ^15.0.0",
-    "vue": "^3.5.0"
   },
   "devDependencies": {
     "@deltares/fews-pi-requests": "^3.6.0",
@@ -28,18 +33,13 @@
     "typedoc": "^0.28.20",
     "typedoc-plugin-markdown": "^4.13.1",
     "typescript": "~6.0.3",
-    "vue": "^3.5.44",
-    "vite-plus": "1.8.0"
+    "vite-plus": "1.8.0",
+    "vue": "^3.5.44"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Deltares/fews-web-oc-components.git"
-  },
-  "bugs": {
-    "url": "https://github.com/Deltares/fews-web-oc-components/issues"
-  },
-  "publishConfig": {
-    "access": "public",
-    "registry": "https://registry.npmjs.org"
+  "peerDependencies": {
+    "@deltares/fews-pi-requests": "^3.5.0",
+    "@deltares/fews-wms-requests": "^4.3.0",
+    "@vueuse/core": "^14.0.0 || ^15.0.0",
+    "vue": "^3.5.0"
   }
 }

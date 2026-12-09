@@ -49,8 +49,7 @@ const landGeoJson = land as FeatureCollection<Geometry, Record<string, unknown>>
 function getLocations(): LocationFeature[] {
   return (
     props.geojson?.features.filter(
-      (feature): feature is LocationFeature =>
-        feature.geometry?.type === 'Point',
+      (feature): feature is LocationFeature => feature.geometry?.type === 'Point',
     ) ?? []
   )
 }
@@ -66,13 +65,9 @@ function getLocationCenter(locations: LocationFeature[]): [number, number] {
    * Coordinates are GeoJSON:
    * [longitude, latitude]
    */
-  const longitudes = locations.map(
-    (location) => location.geometry.coordinates[0],
-  )
+  const longitudes = locations.map((location) => location.geometry.coordinates[0])
 
-  const latitudes = locations.map(
-    (location) => location.geometry.coordinates[1],
-  )
+  const latitudes = locations.map((location) => location.geometry.coordinates[1])
 
   return [d3.mean(longitudes) ?? 0, d3.mean(latitudes) ?? 0]
 }
@@ -158,11 +153,7 @@ function render() {
    * ----------------------------------------------------------
    */
 
-  svg
-    .append('path')
-    .datum(d3.geoGraticule10())
-    .attr('class', 'graticule')
-    .attr('d', path)
+  svg.append('path').datum(d3.geoGraticule10()).attr('class', 'graticule').attr('d', path)
 
   /*
    * ----------------------------------------------------------
@@ -177,9 +168,7 @@ function render() {
     .data(locations, (d) => d.properties.locationId)
     .join('circle')
     .attr('class', (d) =>
-      d.properties.locationId === selectedLocationId.value
-        ? 'location selected'
-        : 'location',
+      d.properties.locationId === selectedLocationId.value ? 'location selected' : 'location',
     )
     .attr('r', 6)
     .style('cursor', 'pointer')
@@ -195,8 +184,7 @@ function render() {
 
       locationSelection.classed(
         'selected',
-        (location) =>
-          location.properties.locationId === selectedLocationId.value,
+        (location) => location.properties.locationId === selectedLocationId.value,
       )
     })
 

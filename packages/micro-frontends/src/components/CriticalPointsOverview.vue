@@ -5,10 +5,7 @@
         {{ topologyNode.name ?? 'Critical points' }} — forecast overview
       </v-toolbar-title>
 
-      <span
-        v-if="lastRefreshAt"
-        class="text-body-small text-medium-emphasis mr-2"
-      >
+      <span v-if="lastRefreshAt" class="text-body-small text-medium-emphasis mr-2">
         Updated {{ lastRefreshAt.toLocaleTimeString() }}
       </span>
 
@@ -25,13 +22,7 @@
     <v-progress-linear :indeterminate="loading" :active="loading" height="3" />
 
     <div class="d-flex flex-wrap align-center ga-2 pa-2">
-      <v-chip-group
-        v-model="selectedCategories"
-        class="py-0"
-        multiple
-        filter
-        column
-      >
+      <v-chip-group v-model="selectedCategories" class="py-0" multiple filter column>
         <v-chip
           v-for="item in summary"
           :key="item.key"
@@ -61,13 +52,7 @@
       />
     </div>
 
-    <v-alert
-      v-if="error"
-      class="mx-2 mb-2"
-      type="error"
-      density="compact"
-      :text="error.message"
-    />
+    <v-alert v-if="error" class="mx-2 mb-2" type="error" density="compact" :text="error.message" />
 
     <v-data-table
       class="flex-1-1"
@@ -206,11 +191,7 @@ import {
   type PiTimeSeriesRequest,
 } from '@deltares/fews-web-oc-composables'
 
-import {
-  levelColor,
-  toCriticalPoints,
-  type CriticalPoint,
-} from './criticalPoints'
+import { levelColor, toCriticalPoints, type CriticalPoint } from './criticalPoints'
 
 interface Props {
   selectedDate?: Date
@@ -274,17 +255,14 @@ const requests = computed<PiTimeSeriesRequest[]>(() => {
   ]
 })
 
-const { responses, errors, loading, refreshing, fetch, lastRefreshAt } =
-  usePiTimeSeries({
-    requests,
-    query: { useDisplayUnits: true, convertDatum: true },
-  })
+const { responses, errors, loading, refreshing, fetch, lastRefreshAt } = usePiTimeSeries({
+  requests,
+  query: { useDisplayUnits: true, convertDatum: true },
+})
 
 const error = computed(() => errors.value[REQUEST_KEY])
 
-const criticalPoints = computed(() =>
-  toCriticalPoints(responses.value[REQUEST_KEY], now.value),
-)
+const criticalPoints = computed(() => toCriticalPoints(responses.value[REQUEST_KEY], now.value))
 
 const selectedIds = computed(() => new Set(locationIds.split(',')))
 
@@ -325,10 +303,7 @@ const visiblePoints = computed(() => {
 })
 
 const summary = computed(() => {
-  const counts = new Map<
-    string,
-    { label: string; count: number; color: string; rank: number }
-  >([
+  const counts = new Map<string, { label: string; count: number; color: string; rank: number }>([
     [
       BELOW,
       {
@@ -338,10 +313,7 @@ const summary = computed(() => {
         rank: -1,
       },
     ],
-    [
-      NO_THRESHOLDS,
-      { label: 'No thresholds', count: 0, color: 'grey', rank: -2 },
-    ],
+    [NO_THRESHOLDS, { label: 'No thresholds', count: 0, color: 'grey', rank: -2 }],
   ])
 
   for (const point of criticalPoints.value) {

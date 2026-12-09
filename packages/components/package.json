@@ -1,8 +1,19 @@
 {
   "name": "@deltares/fews-web-oc-components",
   "version": "0.4.1",
+  "private": false,
   "description": "Library for components used in the FEWS Web OC",
+  "bugs": {
+    "url": "https://github.com/Deltares/fews-web-oc-components/issues"
+  },
   "license": "AGPL",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Deltares/fews-web-oc-components.git"
+  },
+  "files": [
+    "dist/*"
+  ],
   "type": "module",
   "main": "./dist/fews-web-oc-components.umd.cjs",
   "module": "./dist/fews-web-oc-components.js",
@@ -14,7 +25,10 @@
     },
     "./style.css": "./dist/fews-web-oc-components.css"
   },
-  "private": false,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
   "scripts": {
     "dev": "vp dev",
     "serve": "npm run dev",
@@ -65,22 +79,8 @@
     "typescript": "~6.0.3",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
     "vite-plugin-dts": "^5.1.2",
+    "vite-plus": "1.8.0",
     "vitest": "5.1.1",
-    "vue-tsc": "^3.3.14",
-    "vite-plus": "1.8.0"
-  },
-  "files": [
-    "dist/*"
-  ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Deltares/fews-web-oc-components.git"
-  },
-  "bugs": {
-    "url": "https://github.com/Deltares/fews-web-oc-components/issues"
-  },
-  "publishConfig": {
-    "access": "public",
-    "registry": "https://registry.npmjs.org"
+    "vue-tsc": "^3.3.14"
   }
 }

@@ -32,10 +32,7 @@ export function findClosestIndex<T>(
       right = mid - 1
     }
 
-    if (
-      Math.abs(comparator(array[mid], target)) <
-      Math.abs(comparator(array[closest], target))
-    ) {
+    if (Math.abs(comparator(array[mid], target)) < Math.abs(comparator(array[closest], target))) {
       closest = mid
     }
   }

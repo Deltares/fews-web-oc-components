@@ -18,10 +18,7 @@ import {
   type TimeSeriesResponse,
 } from '@deltares/fews-pi-requests'
 
-import {
-  type RefreshPolicy,
-  useRefreshCoordinator,
-} from '../useRefreshCoordinator/index.js'
+import { type RefreshPolicy, useRefreshCoordinator } from '../useRefreshCoordinator/index.js'
 import {
   type PiWebserviceOptions,
   resolveWebserviceContext,
@@ -33,10 +30,7 @@ import {
   type PiTimeSeriesQueryOptions,
 } from '../lib/timeseries/applyTimeSeriesQueryOptions.js'
 
-const DEFAULT_REFRESH_POLICIES: RefreshPolicy[] = [
-  'onSystemTick',
-  'onVisibilityResume',
-]
+const DEFAULT_REFRESH_POLICIES: RefreshPolicy[] = ['onSystemTick', 'onVisibilityResume']
 
 const DEFAULT_REFRESH_INTERVAL_MS = 30_000
 
@@ -243,13 +237,10 @@ function toError(cause: unknown): Error {
  * ```
  * @group Composables
  */
-export function usePiTimeSeries(
-  options: UsePiTimeSeriesOptions,
-): UsePiTimeSeriesReturn {
+export function usePiTimeSeries(options: UsePiTimeSeriesOptions): UsePiTimeSeriesReturn {
   const { requests, query, enabled = ref(true), webservice } = options
 
-  const { baseUrl, getAuthorizationHeaders } =
-    resolveWebserviceContext(webservice)
+  const { baseUrl, getAuthorizationHeaders } = resolveWebserviceContext(webservice)
 
   const urlProvider = new PiWebserviceProvider(baseUrl)
   const absoluteBaseUrl = new URL(
@@ -278,12 +269,8 @@ export function usePiTimeSeries(
       (key) => entries.value[key].loading || entries.value[key].refreshing,
     ),
   )
-  const loading = computed(() =>
-    Object.values(entries.value).some((entry) => entry.loading),
-  )
-  const refreshing = computed(() =>
-    Object.values(entries.value).some((entry) => entry.refreshing),
-  )
+  const loading = computed(() => Object.values(entries.value).some((entry) => entry.loading))
+  const refreshing = computed(() => Object.values(entries.value).some((entry) => entry.refreshing))
 
   const resolvedRequests = computed<ResolvedRequest[]>(() => {
     const queryOptions = toValue(query) ?? {}
@@ -323,18 +310,12 @@ export function usePiTimeSeries(
     entries.value = { ...entries.value, [key]: { ...current, ...patch } }
   }
 
-  function requestTimeSeries(
-    url: string,
-    signal: AbortSignal,
-  ): Promise<TimeSeriesResponse> {
+  function requestTimeSeries(url: string, signal: AbortSignal): Promise<TimeSeriesResponse> {
     return sharedRequest(
       url,
       (sharedSignal) => {
         const provider = new PiWebserviceProvider(baseUrl, {
-          transformRequestFn: createTransformRequestFn(
-            getAuthorizationHeaders,
-            () => sharedSignal,
-          ),
+          transformRequestFn: createTransformRequestFn(getAuthorizationHeaders, () => sharedSignal),
         })
         return provider.getTimeSeriesWithRelativeUrl(url)
       },
@@ -372,8 +353,7 @@ export function usePiTimeSeries(
     }
     entries.value = next
 
-    const isCurrent = () =>
-      !controller.signal.aborted && currentRequestId === requestId
+    const isCurrent = () => !controller.signal.aborted && currentRequestId === requestId
 
     await Promise.all(
       resolved.map(async ({ key, url }) => {

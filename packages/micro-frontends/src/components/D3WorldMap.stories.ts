@@ -43,8 +43,7 @@ const geojson: FeatureCollection<Geometry, Location> = {
   features,
 }
 
-const onNavigate =
-  fn<(route: { name: string; params?: { locationIds?: string } }) => void>()
+const onNavigate = fn<(route: { name: string; params?: { locationIds?: string } }) => void>()
 
 const meta = {
   title: 'MicroFrontends/D3WorldMap',
@@ -119,12 +118,8 @@ export const DifferentSelection: Story = {
     expect(circle0).toBeDefined()
     expect(circle1).toBeDefined()
     expect(circle2).toBeDefined()
-    expect((circle0 as SVGCircleElement).getAttribute('fill')).toBe(
-      'rgb(33, 150, 243)',
-    )
-    expect((circle1 as SVGCircleElement).getAttribute('fill')).toBe(
-      'rgb(33, 150, 243)',
-    )
+    expect((circle0 as SVGCircleElement).getAttribute('fill')).toBe('rgb(33, 150, 243)')
+    expect((circle1 as SVGCircleElement).getAttribute('fill')).toBe('rgb(33, 150, 243)')
     expect((circle2 as SVGCircleElement).getAttribute('fill')).toBe('orange')
 
     await userEvent.click(circle2 as SVGCircleElement)

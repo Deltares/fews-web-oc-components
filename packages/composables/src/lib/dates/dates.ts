@@ -37,9 +37,7 @@ export function getSortedDates(dates: Date[]): Date[] {
  * // Returns [new Date('2021-01-01'), new Date('2021-01-02')]
  */
 export function getUniqueDates(dates: Date[]): Date[] {
-  return Array.from(new Set(dates.map((date) => date.getTime()))).map(
-    (time) => new Date(time),
-  )
+  return Array.from(new Set(dates.map((date) => date.getTime()))).map((time) => new Date(time))
 }
 
 /**

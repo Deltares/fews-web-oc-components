@@ -3,12 +3,8 @@ import type { PiWebserviceOptions } from '../lib/requests/resolveWebserviceConte
 import { resolveWebserviceContext } from '../lib/requests/resolveWebserviceContext.js'
 import { createWmsProvider } from './createWmsProvider.js'
 
-type GetLegendGraphicResponse = Awaited<
-  ReturnType<WMSProvider['getLegendGraphic']>
->
-type GetCapabilitiesResponse = Awaited<
-  ReturnType<WMSProvider['getCapabilities']>
->
+type GetLegendGraphicResponse = Awaited<ReturnType<WMSProvider['getLegendGraphic']>>
+type GetCapabilitiesResponse = Awaited<ReturnType<WMSProvider['getCapabilities']>>
 type Layer = GetCapabilitiesResponse['layers'][number]
 type Style = NonNullable<Layer['styles']>[number]
 

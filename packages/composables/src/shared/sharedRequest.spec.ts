@@ -131,9 +131,9 @@ describe('sharedRequest', () => {
     const controller = new AbortController()
     controller.abort()
 
-    await expect(
-      sharedRequest('pre-aborted', run, controller.signal),
-    ).rejects.toMatchObject({ name: 'AbortError' })
+    await expect(sharedRequest('pre-aborted', run, controller.signal)).rejects.toMatchObject({
+      name: 'AbortError',
+    })
     expect(run).not.toHaveBeenCalled()
   })
 })
@@ -189,11 +189,7 @@ describe('shared request registrations', () => {
     const first = sharedRequest('concurrent', () => pending.promise)
     const second = sharedRequest('concurrent', () => pending.promise)
 
-    expect(snapshots.map((s) => s.map((r) => r.subscriberCount))).toEqual([
-      [],
-      [1],
-      [2],
-    ])
+    expect(snapshots.map((s) => s.map((r) => r.subscriberCount))).toEqual([[], [1], [2]])
     expect(snapshots[2][0].startedAt).toBe(snapshots[1][0].startedAt)
 
     pending.resolve('result')
@@ -204,11 +200,7 @@ describe('shared request registrations', () => {
   it('decrements the subscriber count when a subscriber aborts', async () => {
     const pending = deferred<string>()
     const controller = new AbortController()
-    const aborted = sharedRequest(
-      'detach',
-      () => pending.promise,
-      controller.signal,
-    )
+    const aborted = sharedRequest('detach', () => pending.promise, controller.signal)
     const remaining = sharedRequest('detach', () => pending.promise)
     const { snapshots, unsubscribe } = record()
 
@@ -216,9 +208,7 @@ describe('shared request registrations', () => {
     await expect(aborted).rejects.toMatchObject({ name: 'AbortError' })
 
     expect(snapshots).toHaveLength(2)
-    expect(snapshots[1]).toEqual([
-      expect.objectContaining({ key: 'detach', subscriberCount: 1 }),
-    ])
+    expect(snapshots[1]).toEqual([expect.objectContaining({ key: 'detach', subscriberCount: 1 })])
 
     pending.resolve('result')
     await remaining
@@ -237,10 +227,7 @@ describe('shared request registrations', () => {
     controller.abort()
     await expect(result).rejects.toMatchObject({ name: 'AbortError' })
 
-    expect(snapshots).toEqual([
-      [expect.objectContaining({ key: 'abort-all' })],
-      [],
-    ])
+    expect(snapshots).toEqual([[expect.objectContaining({ key: 'abort-all' })], []])
     expect(getSharedRequestRegistrations()).toEqual([])
     unsubscribe()
   })
@@ -290,11 +277,7 @@ describe('shared request registrations', () => {
     expect(before).not.toBe(after)
     expect(before[0].subscriberCount).toBe(1)
     expect(after[0].subscriberCount).toBe(2)
-    expect(Object.keys(after[0]).sort()).toEqual([
-      'key',
-      'startedAt',
-      'subscriberCount',
-    ])
+    expect(Object.keys(after[0]).sort()).toEqual(['key', 'startedAt', 'subscriberCount'])
 
     pending.resolve('result')
     await Promise.all([first, second])
@@ -321,9 +304,7 @@ describe('shared request registrations', () => {
     })
     const { snapshots, unsubscribe } = record()
 
-    await expect(
-      sharedRequest('faulty-listener', async () => 'result'),
-    ).resolves.toBe('result')
+    await expect(sharedRequest('faulty-listener', async () => 'result')).resolves.toBe('result')
 
     expect(snapshots.map((s) => s.length)).toEqual([0, 1, 0])
     expect(consoleError).toHaveBeenCalled()

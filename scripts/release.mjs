@@ -33,10 +33,7 @@ function writeJson(filePath, value) {
   const newline = original.includes('\r\n') ? '\r\n' : '\n'
   const hasTrailingNewline = original.endsWith('\n')
   const serialized = JSON.stringify(value, null, 2).replaceAll('\n', newline)
-  fs.writeFileSync(
-    absolutePath,
-    hasTrailingNewline ? `${serialized}${newline}` : serialized,
-  )
+  fs.writeFileSync(absolutePath, hasTrailingNewline ? `${serialized}${newline}` : serialized)
 }
 
 function isValidVersion(version) {
@@ -55,14 +52,9 @@ function isValidVersion(version) {
   const versionAndPrerelease = buildParts[0]
   const prereleaseIndex = versionAndPrerelease.indexOf('-')
   const coreVersion =
-    prereleaseIndex === -1
-      ? versionAndPrerelease
-      : versionAndPrerelease.slice(0, prereleaseIndex)
+    prereleaseIndex === -1 ? versionAndPrerelease : versionAndPrerelease.slice(0, prereleaseIndex)
   const coreParts = coreVersion.split('.')
-  if (
-    coreParts.length !== 3 ||
-    coreParts.some((part) => !/^(0|[1-9]\d*)$/.test(part))
-  ) {
+  if (coreParts.length !== 3 || coreParts.some((part) => !/^(0|[1-9]\d*)$/.test(part))) {
     return false
   }
 
@@ -78,10 +70,7 @@ function isValidIdentifiers(value, prerelease) {
       return false
     }
     return (
-      !prerelease ||
-      !/^\d+$/.test(identifier) ||
-      identifier === '0' ||
-      !identifier.startsWith('0')
+      !prerelease || !/^\d+$/.test(identifier) || identifier === '0' || !identifier.startsWith('0')
     )
   })
 }
@@ -101,13 +90,8 @@ function setVersion(version) {
     throw new Error(`Invalid semantic version: ${version}`)
   }
 
-  const manifests = manifestPaths.map((filePath) => [
-    filePath,
-    readJson(filePath),
-  ])
-  const workspaceNames = new Set(
-    manifests.slice(1).map(([, manifest]) => manifest.name),
-  )
+  const manifests = manifestPaths.map((filePath) => [filePath, readJson(filePath)])
+  const workspaceNames = new Set(manifests.slice(1).map(([, manifest]) => manifest.name))
   for (const [filePath, manifest] of manifests) {
     manifest.version = version
     setLocalDependencyVersions(manifest, workspaceNames, version)
@@ -119,9 +103,7 @@ function setVersion(version) {
   for (const packagePath of lockPackagePaths) {
     const entry = lock.packages[packagePath]
     if (!entry) {
-      throw new Error(
-        `Missing workspace entry in package-lock.json: ${packagePath || '<root>'}`,
-      )
+      throw new Error(`Missing workspace entry in package-lock.json: ${packagePath || '<root>'}`)
     }
     entry.version = version
     setLocalDependencyVersions(entry, workspaceNames, version)
@@ -130,9 +112,7 @@ function setVersion(version) {
 }
 
 function describeManifestVersions(manifests) {
-  return manifests
-    .map(([filePath, manifest]) => `${filePath}=${manifest.version}`)
-    .join(', ')
+  return manifests.map(([filePath, manifest]) => `${filePath}=${manifest.version}`).join(', ')
 }
 
 function checkLocalDependencies(filePath, manifest, workspaceNames, version) {
@@ -150,15 +130,10 @@ function checkLocalDependencies(filePath, manifest, workspaceNames, version) {
 }
 
 function checkVersion(expectedTag) {
-  const manifests = manifestPaths.map((filePath) => [
-    filePath,
-    readJson(filePath),
-  ])
+  const manifests = manifestPaths.map((filePath) => [filePath, readJson(filePath)])
   const versions = new Set(manifests.map(([, manifest]) => manifest.version))
   if (versions.size !== 1) {
-    throw new Error(
-      `Workspace versions do not match: ${describeManifestVersions(manifests)}`,
-    )
+    throw new Error(`Workspace versions do not match: ${describeManifestVersions(manifests)}`)
   }
 
   const version = manifests[0][1].version
@@ -166,25 +141,19 @@ function checkVersion(expectedTag) {
     throw new Error(`Invalid semantic version in package manifests: ${version}`)
   }
   if (expectedTag && expectedTag !== `v${version}`) {
-    throw new Error(
-      `Release tag ${expectedTag} does not match expected tag v${version}`,
-    )
+    throw new Error(`Release tag ${expectedTag} does not match expected tag v${version}`)
   }
 
   const lock = readJson(lockPath)
   const lockVersions = [
     lock.version,
-    ...lockPackagePaths.map(
-      (packagePath) => lock.packages[packagePath]?.version,
-    ),
+    ...lockPackagePaths.map((packagePath) => lock.packages[packagePath]?.version),
   ]
   if (lockVersions.some((lockVersion) => lockVersion !== version)) {
     throw new Error(`package-lock.json versions do not all match ${version}`)
   }
 
-  const workspaceNames = new Set(
-    manifests.slice(1).map(([, manifest]) => manifest.name),
-  )
+  const workspaceNames = new Set(manifests.slice(1).map(([, manifest]) => manifest.name))
   const filesToCheck = [
     ...manifests,
     ...lockPackagePaths.map((packagePath) => [
@@ -211,9 +180,7 @@ try {
   } else if (command === 'check' && process.argv.length <= 4) {
     checkVersion(argument)
   } else {
-    throw new Error(
-      'Usage: node scripts/release.mjs set <version> | check [v<version>]',
-    )
+    throw new Error('Usage: node scripts/release.mjs set <version> | check [v<version>]')
   }
 } catch (error) {
   console.error(error.message)

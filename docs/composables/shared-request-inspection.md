@@ -17,10 +17,7 @@ import { useSharedRequestRegistrations } from '@deltares/fews-web-oc-composables
 const registrations = useSharedRequestRegistrations()
 const activeRequestCount = computed(() => registrations.value.length)
 const attachedCallerCount = computed(() =>
-  registrations.value.reduce(
-    (total, registration) => total + registration.subscriberCount,
-    0,
-  ),
+  registrations.value.reduce((total, registration) => total + registration.subscriberCount, 0),
 )
 ```
 

@@ -11,12 +11,7 @@ export default defineConfig({
       entryRoot: 'src',
       outDirs: 'dist/types',
       include: ['src'],
-      exclude: [
-        'src/**/*.spec.ts',
-        'src/**/*.stories.ts',
-        'src/**/*.story.ts',
-        'src/**/*.test.ts',
-      ],
+      exclude: ['src/**/*.spec.ts', 'src/**/*.stories.ts', 'src/**/*.story.ts', 'src/**/*.test.ts'],
     }),
   ]),
   resolve: {
@@ -32,12 +27,7 @@ export default defineConfig({
       fileName: 'fews-web-oc-components',
     },
     rolldownOptions: {
-      external: [
-        'vue',
-        '@deltares/fews-web-oc-charts',
-        'd3',
-        'vuetify/components',
-      ],
+      external: ['vue', '@deltares/fews-web-oc-charts', 'd3', 'vuetify/components'],
       output: {
         globals: {
           vue: 'Vue',

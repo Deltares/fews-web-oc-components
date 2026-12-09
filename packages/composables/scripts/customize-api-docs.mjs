@@ -30,28 +30,20 @@ export function load(app) {
 
         const link = `[\`${reflection.name}\`](../interfaces/${reflection.name}.md)`
         const marker = `### ${parameter.name}\n\n${link}\n`
-        page.contents = page.contents.replace(
-          marker,
-          `${marker}${interfaceSummary(reflection)}`,
-        )
+        page.contents = page.contents.replace(marker, `${marker}${interfaceSummary(reflection)}`)
       }
 
       const result = signature?.type?.reflection
       if (result?.kind === ReflectionKind.Interface) {
         const link = `[\`${result.name}\`](../interfaces/${result.name}.md)`
         const marker = `## Returns\n\n${link}\n`
-        page.contents = page.contents.replace(
-          marker,
-          `${marker}${interfaceSummary(result)}`,
-        )
+        page.contents = page.contents.replace(marker, `${marker}${interfaceSummary(result)}`)
       }
     }
 
     if (page.url !== 'index.md') return
 
-    for (const reflection of page.project.getReflectionsByKind(
-      ReflectionKind.Function,
-    )) {
+    for (const reflection of page.project.getReflectionsByKind(ReflectionKind.Function)) {
       const comment = reflection.comment ?? reflection.signatures?.[0]?.comment
       let status
       if (comment?.hasModifier('@alpha')) {

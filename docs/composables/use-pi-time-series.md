@@ -16,19 +16,14 @@ Each request has a stable, unique key and either a FEWS PI `filter` or a `relati
 
 ```ts
 import { computed, ref } from 'vue'
-import {
-  usePiTimeSeries,
-  type PiTimeSeriesRequest,
-} from '@deltares/fews-web-oc-composables'
+import { usePiTimeSeries, type PiTimeSeriesRequest } from '@deltares/fews-web-oc-composables'
 
 const filterId = ref<string | undefined>('example-filter')
 const startTime = ref(new Date(Date.now() - 24 * 60 * 60 * 1000))
 const endTime = ref(new Date())
 
 const requests = computed<PiTimeSeriesRequest[] | undefined>(() =>
-  filterId.value
-    ? [{ key: 'forecast', filter: { filterId: filterId.value } }]
-    : undefined,
+  filterId.value ? [{ key: 'forecast', filter: { filterId: filterId.value } }] : undefined,
 )
 
 const query = computed(() => ({
@@ -39,16 +34,8 @@ const query = computed(() => ({
   useDisplayUnits: true,
 }))
 
-const {
-  responses,
-  errors,
-  loading,
-  refreshing,
-  fetch,
-  cancel,
-  pauseRefresh,
-  resumeRefresh,
-} = usePiTimeSeries({ requests, query })
+const { responses, errors, loading, refreshing, fetch, cancel, pauseRefresh, resumeRefresh } =
+  usePiTimeSeries({ requests, query })
 
 const timeSeries = computed(() => responses.value.forecast?.timeSeries ?? [])
 ```

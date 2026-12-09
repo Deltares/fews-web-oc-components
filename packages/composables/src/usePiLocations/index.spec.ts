@@ -89,15 +89,7 @@ describe('usePiLocations', () => {
   })
 
   it('fetches locations using the current filter and exposes the response', async () => {
-    const {
-      fetch,
-      locations,
-      geojson,
-      loading,
-      refreshing,
-      hasLoaded,
-      isEmpty,
-    } = setup()
+    const { fetch, locations, geojson, loading, refreshing, hasLoaded, isEmpty } = setup()
 
     const fetchPromise = fetch()
     expect(loading.value).toBe(true)
@@ -193,9 +185,7 @@ describe('usePiLocations', () => {
     await flush()
 
     const refreshedRequest = pending[1].request
-    expect(new URL(refreshedRequest.url).searchParams.get('filterId')).toBe(
-      'second',
-    )
+    expect(new URL(refreshedRequest.url).searchParams.get('filterId')).toBe('second')
     expect(geojson.value).toEqual({ type: 'FeatureCollection', features: [] })
     expect(hasLoaded.value).toBe(false)
     expect(hasAttempted.value).toBe(false)
@@ -357,9 +347,7 @@ describe('usePiLocations', () => {
     await flush()
 
     expect(fetchMock).toHaveBeenCalledTimes(2)
-    expect(new URL(pending[1].request.url).searchParams.get('filterId')).toBe(
-      'other',
-    )
+    expect(new URL(pending[1].request.url).searchParams.get('filterId')).toBe('other')
     pending[1].respond(locationResponse)
     await changedPromise
     expect(geojson.value).toEqual(locationResponse)
@@ -367,10 +355,7 @@ describe('usePiLocations', () => {
 
   it('preserves array ordering and snapshots parameters before starting a request', async () => {
     const filter = ref<LocationsFilter>({ locationIds: ['first', 'second'] })
-    const getLocations = vi.spyOn(
-      PiWebserviceProvider.prototype,
-      'getLocations',
-    )
+    const getLocations = vi.spyOn(PiWebserviceProvider.prototype, 'getLocations')
     const { fetch } = setup({ filter })
     const firstPromise = fetch()
     filter.value.locationIds = ['second', 'first']
@@ -451,8 +436,7 @@ describe('usePiLocations', () => {
   })
 
   it('permits retry after failure', async () => {
-    const { fetch, error, loading, refreshing, hasLoaded, hasAttempted } =
-      setup()
+    const { fetch, error, loading, refreshing, hasLoaded, hasAttempted } = setup()
     const firstPromise = fetch()
     await flush()
     pending[0].respond({}, 500)
@@ -473,10 +457,7 @@ describe('usePiLocations', () => {
   })
 
   it('permits retry after a synchronous provider failure', async () => {
-    vi.spyOn(
-      PiWebserviceProvider.prototype,
-      'getLocations',
-    ).mockImplementationOnce(() => {
+    vi.spyOn(PiWebserviceProvider.prototype, 'getLocations').mockImplementationOnce(() => {
       throw new Error('Synchronous failure')
     })
     const { fetch } = setup()
@@ -504,9 +485,7 @@ describe('usePiLocations', () => {
 
   it('clears loaded data and cancels pending work for an undefined filter without fetching', async () => {
     const filter = ref<LocationsFilter>({ filterId: 'example' })
-    const { fetch, locations, geojson, hasLoaded, loading, refreshing } = setup(
-      { filter },
-    )
+    const { fetch, locations, geojson, hasLoaded, loading, refreshing } = setup({ filter })
     const firstPromise = fetch()
     await flush()
     pending[0].respond(locationResponse)
@@ -622,8 +601,7 @@ describe('usePiLocations', () => {
     const { fetch } = setup({
       webservice: {
         baseUrl,
-        getAuthorizationHeaders: async () =>
-          new Headers({ Authorization: 'Bearer token' }),
+        getAuthorizationHeaders: async () => new Headers({ Authorization: 'Bearer token' }),
       },
     })
     const fetchPromise = fetch()

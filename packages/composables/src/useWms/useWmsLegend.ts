@@ -1,9 +1,6 @@
 import { type MaybeRefOrGetter, ref, type Ref, toValue, watch } from 'vue'
 import { WMSProvider } from '@deltares/fews-wms-requests'
-import {
-  type RefreshPolicy,
-  useRefreshCoordinator,
-} from '../useRefreshCoordinator/index.js'
+import { type RefreshPolicy, useRefreshCoordinator } from '../useRefreshCoordinator/index.js'
 import { createRequestRunner } from '../lib/requests/createRequestRunner.js'
 import { resolveWebserviceContext } from '../lib/requests/resolveWebserviceContext.js'
 import {
@@ -13,12 +10,8 @@ import {
 } from './options.js'
 import { createWmsProvider } from './createWmsProvider.js'
 
-type GetLegendGraphicResponse = Awaited<
-  ReturnType<WMSProvider['getLegendGraphic']>
->
-type GetCapabilitiesResponse = Awaited<
-  ReturnType<WMSProvider['getCapabilities']>
->
+type GetLegendGraphicResponse = Awaited<ReturnType<WMSProvider['getLegendGraphic']>>
+type GetCapabilitiesResponse = Awaited<ReturnType<WMSProvider['getCapabilities']>>
 type Layer = GetCapabilitiesResponse['layers'][number]
 type Style = NonNullable<Layer['styles']>[number]
 

@@ -1,7 +1,4 @@
-import type {
-  TimeSeriesResponse,
-  TimeSeriesResult,
-} from '@deltares/fews-pi-requests'
+import type { TimeSeriesResponse, TimeSeriesResult } from '@deltares/fews-pi-requests'
 
 export interface CriticalPointValue {
   time: number
@@ -38,10 +35,7 @@ function parsePiTime(date: string, time: string, offsetHours: number): number {
   return Date.parse(`${date}T${time}Z`) - offsetHours * HOUR_MS
 }
 
-function toValues(
-  series: TimeSeriesResult,
-  offsetHours: number,
-): CriticalPointValue[] {
+function toValues(series: TimeSeriesResult, offsetHours: number): CriticalPointValue[] {
   const missVal = series.header?.missVal
   const values: CriticalPointValue[] = []
   for (const event of series.events ?? []) {
@@ -77,11 +71,7 @@ function summarize(
   const levels = toLevels(series)
 
   const forecastTime = header.forecastDate
-    ? parsePiTime(
-        header.forecastDate.date,
-        header.forecastDate.time,
-        offsetHours,
-      )
+    ? parsePiTime(header.forecastDate.date, header.forecastDate.time, offsetHours)
     : undefined
   const reference = referenceTime ?? forecastTime
 
@@ -93,8 +83,7 @@ function summarize(
   }
 
   const peakValue = peak?.value ?? -Infinity
-  const levelIndex =
-    levels.filter((level) => peakValue >= level.value).length - 1
+  const levelIndex = levels.filter((level) => peakValue >= level.value).length - 1
   const next = levels[levelIndex + 1]
   const lowestLevel = levels[0]
 
@@ -162,7 +151,5 @@ const LEVEL_COLORS = ['#fbc02d', '#fb8c00', '#e53935'] as const
 export function levelColor(index: number, count: number): string {
   if (index < 0) return '#43a047'
   const offset = Math.max(0, LEVEL_COLORS.length - count)
-  return (
-    LEVEL_COLORS[Math.min(index + offset, LEVEL_COLORS.length - 1)] ?? '#e53935'
-  )
+  return LEVEL_COLORS[Math.min(index + offset, LEVEL_COLORS.length - 1)] ?? '#e53935'
 }

@@ -44,10 +44,7 @@ The webservice context is stored by the composables package. Configure both host
 Use this approach if you want full control over requests and response mapping.
 
 ```ts
-import {
-  PiWebserviceProvider,
-  type TimeSeriesFilter,
-} from '@deltares/fews-pi-requests'
+import { PiWebserviceProvider, type TimeSeriesFilter } from '@deltares/fews-pi-requests'
 import { useHostWebserviceContext } from '@deltares/fews-web-oc-composables'
 
 function createProvider(): PiWebserviceProvider {
@@ -66,11 +63,7 @@ function createProvider(): PiWebserviceProvider {
   })
 }
 
-export async function loadTimeSeriesDirect(
-  filterId: string,
-  startTime: Date,
-  endTime: Date,
-) {
+export async function loadTimeSeriesDirect(filterId: string, startTime: Date, endTime: Date) {
   const provider = createProvider()
 
   const filter: TimeSeriesFilter = {

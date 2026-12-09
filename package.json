@@ -1,10 +1,11 @@
 {
   "name": "fews-web-oc-sdk",
-  "type": "module",
+  "version": "0.4.1",
   "private": true,
   "workspaces": [
     "packages/*"
   ],
+  "type": "module",
   "scripts": {
     "dev:components": "npm run -w @deltares/fews-web-oc-components dev",
     "dev:mf": "npm run -w @deltares/fews-web-oc-micro-frontends dev",
@@ -28,15 +29,14 @@
     "lint:package": "npm run --workspaces --if-present lint:package"
   },
   "devDependencies": {
-    "vitepress": "^2.0.0-alpha.20",
-    "vite-plus": "1.8.0"
+    "vite-plus": "1.8.0",
+    "vitepress": "^2.0.0-alpha.20"
   },
   "overrides": {
     "adm-zip": "^0.6.1",
-    "undici": "^7.30.1",
     "glob": "^14.0.3",
+    "undici": "^7.30.1",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
     "vitest": "5.1.1"
-  },
-  "version": "0.4.1"
+  }
 }

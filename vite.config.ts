@@ -9,8 +9,5 @@ export default defineConfig({
   fmt: {
     semi: false,
     singleQuote: true,
-    printWidth: 80,
-    sortPackageJson: false,
-    ignorePatterns: [],
   },
 })

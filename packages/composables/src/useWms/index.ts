@@ -3,11 +3,7 @@ export {
   type UseWmsLayerCapabilitiesOptions,
   type UseWmsReturn,
 } from './useWmsLayerCapabilities.js'
-export {
-  useWmsLegend,
-  type UseWmsLegendOptions,
-  type UseWmsLegendReturn,
-} from './useWmsLegend.js'
+export { useWmsLegend, type UseWmsLegendOptions, type UseWmsLegendReturn } from './useWmsLegend.js'
 export { fetchWmsLegend, type FetchWmsLegendOptions } from './fetchWmsLegend.js'
 export {
   useWmsCapabilities,
