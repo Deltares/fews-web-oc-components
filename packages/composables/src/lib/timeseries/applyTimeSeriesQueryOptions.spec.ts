@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 import { applyTimeSeriesQueryOptions } from './applyTimeSeriesQueryOptions.js'
 
 const baseUrl =
@@ -10,8 +10,14 @@ describe('applyTimeSeriesQueryOptions', () => {
   })
 
   it('sorts search parameters so equivalent URLs are identical', () => {
-    const a = applyTimeSeriesQueryOptions(new URL('https://x.localhost/?b=2&a=1'), {})
-    const b = applyTimeSeriesQueryOptions(new URL('https://x.localhost/?a=1&b=2'), {})
+    const a = applyTimeSeriesQueryOptions(
+      new URL('https://x.localhost/?b=2&a=1'),
+      {},
+    )
+    const b = applyTimeSeriesQueryOptions(
+      new URL('https://x.localhost/?a=1&b=2'),
+      {},
+    )
 
     expect(a.toString()).toBe(b.toString())
     expect(a.search).toBe('?a=1&b=2')
@@ -106,7 +112,9 @@ describe('applyTimeSeriesQueryOptions', () => {
   })
 
   it('skips thinning when the period is unknown', () => {
-    const url = applyTimeSeriesQueryOptions(new URL(baseUrl), { thinning: true })
+    const url = applyTimeSeriesQueryOptions(new URL(baseUrl), {
+      thinning: true,
+    })
 
     expect(url.searchParams.has('thinning')).toBe(false)
   })

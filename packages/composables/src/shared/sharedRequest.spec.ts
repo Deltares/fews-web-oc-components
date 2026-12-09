@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 import {
   getInFlightRequestCount,
   getSharedRequestRegistrations,
@@ -313,9 +313,7 @@ describe('shared request registrations', () => {
   })
 
   it('keeps notifying other listeners when one throws', async () => {
-    const consoleError = vi
-      .spyOn(console, 'error')
-      .mockImplementation(() => {})
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
     const failing = vi.fn()
     const unsubscribeFailing = subscribeSharedRequestRegistrations(failing)
     failing.mockImplementation(() => {

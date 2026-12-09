@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 import { effectScope, ref, type EffectScope } from 'vue'
 import {
   DocumentFormat,
@@ -89,8 +89,15 @@ describe('usePiLocations', () => {
   })
 
   it('fetches locations using the current filter and exposes the response', async () => {
-    const { fetch, locations, geojson, loading, refreshing, hasLoaded, isEmpty } =
-      setup()
+    const {
+      fetch,
+      locations,
+      geojson,
+      loading,
+      refreshing,
+      hasLoaded,
+      isEmpty,
+    } = setup()
 
     const fetchPromise = fetch()
     expect(loading.value).toBe(true)
@@ -128,7 +135,9 @@ describe('usePiLocations', () => {
 
   it('does not request locations when the filter is undefined', async () => {
     const filter = ref<LocationsFilter | undefined>(undefined)
-    const { fetch, geojson, hasLoaded, hasAttempted, isEmpty } = setup({ filter })
+    const { fetch, geojson, hasLoaded, hasAttempted, isEmpty } = setup({
+      filter,
+    })
 
     await fetch()
 
@@ -302,7 +311,10 @@ describe('usePiLocations', () => {
   })
 
   it('ignores property ordering, undefined options and an explicit default format', async () => {
-    const filter = ref<LocationsFilter>({ filterId: 'example', showAttributes: true })
+    const filter = ref<LocationsFilter>({
+      filterId: 'example',
+      showAttributes: true,
+    })
     const { fetch, loading } = setup({ filter })
     const promise = fetch()
     await flush()
@@ -315,7 +327,11 @@ describe('usePiLocations', () => {
     }
     await flush()
     expect(fetch()).toBe(promise)
-    filter.value = { filterId: 'example', showAttributes: true, documentFormat: undefined }
+    filter.value = {
+      filterId: 'example',
+      showAttributes: true,
+      documentFormat: undefined,
+    }
     await flush()
 
     expect(fetchMock).toHaveBeenCalledTimes(1)
@@ -341,7 +357,9 @@ describe('usePiLocations', () => {
     await flush()
 
     expect(fetchMock).toHaveBeenCalledTimes(2)
-    expect(new URL(pending[1].request.url).searchParams.get('filterId')).toBe('other')
+    expect(new URL(pending[1].request.url).searchParams.get('filterId')).toBe(
+      'other',
+    )
     pending[1].respond(locationResponse)
     await changedPromise
     expect(geojson.value).toEqual(locationResponse)
@@ -349,7 +367,10 @@ describe('usePiLocations', () => {
 
   it('preserves array ordering and snapshots parameters before starting a request', async () => {
     const filter = ref<LocationsFilter>({ locationIds: ['first', 'second'] })
-    const getLocations = vi.spyOn(PiWebserviceProvider.prototype, 'getLocations')
+    const getLocations = vi.spyOn(
+      PiWebserviceProvider.prototype,
+      'getLocations',
+    )
     const { fetch } = setup({ filter })
     const firstPromise = fetch()
     filter.value.locationIds = ['second', 'first']
@@ -370,13 +391,14 @@ describe('usePiLocations', () => {
   })
 
   it('supersedes changed parameters and ignores stale responses without clearing a newer request', async () => {
-    fetchMock.mockImplementationOnce((request: Request) =>
-      new Promise<Response>((resolve) => {
-        pending.push({
-          request,
-          respond: (body) => resolve(new Response(JSON.stringify(body))),
-        })
-      }),
+    fetchMock.mockImplementationOnce(
+      (request: Request) =>
+        new Promise<Response>((resolve) => {
+          pending.push({
+            request,
+            respond: (body) => resolve(new Response(JSON.stringify(body))),
+          })
+        }),
     )
     const filter = ref<LocationsFilter>({ filterId: 'example' })
     const { fetch, geojson, loading, error } = setup({ filter })
@@ -403,13 +425,14 @@ describe('usePiLocations', () => {
   })
 
   it('does not let a stale response overwrite a completed newer request', async () => {
-    fetchMock.mockImplementationOnce((request: Request) =>
-      new Promise<Response>((resolve) => {
-        pending.push({
-          request,
-          respond: (body) => resolve(new Response(JSON.stringify(body))),
-        })
-      }),
+    fetchMock.mockImplementationOnce(
+      (request: Request) =>
+        new Promise<Response>((resolve) => {
+          pending.push({
+            request,
+            respond: (body) => resolve(new Response(JSON.stringify(body))),
+          })
+        }),
     )
     const filter = ref<LocationsFilter>({ filterId: 'example' })
     const { fetch, geojson } = setup({ filter })
@@ -428,7 +451,8 @@ describe('usePiLocations', () => {
   })
 
   it('permits retry after failure', async () => {
-    const { fetch, error, loading, refreshing, hasLoaded, hasAttempted } = setup()
+    const { fetch, error, loading, refreshing, hasLoaded, hasAttempted } =
+      setup()
     const firstPromise = fetch()
     await flush()
     pending[0].respond({}, 500)
@@ -449,7 +473,10 @@ describe('usePiLocations', () => {
   })
 
   it('permits retry after a synchronous provider failure', async () => {
-    vi.spyOn(PiWebserviceProvider.prototype, 'getLocations').mockImplementationOnce(() => {
+    vi.spyOn(
+      PiWebserviceProvider.prototype,
+      'getLocations',
+    ).mockImplementationOnce(() => {
       throw new Error('Synchronous failure')
     })
     const { fetch } = setup()
@@ -477,7 +504,9 @@ describe('usePiLocations', () => {
 
   it('clears loaded data and cancels pending work for an undefined filter without fetching', async () => {
     const filter = ref<LocationsFilter>({ filterId: 'example' })
-    const { fetch, locations, geojson, hasLoaded, loading, refreshing } = setup({ filter })
+    const { fetch, locations, geojson, hasLoaded, loading, refreshing } = setup(
+      { filter },
+    )
     const firstPromise = fetch()
     await flush()
     pending[0].respond(locationResponse)

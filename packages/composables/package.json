@@ -12,7 +12,7 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test:unit": "vitest",
+    "test:unit": "vp test",
     "docs:api": "typedoc && node scripts/generate-api-sidebar.mjs"
   },
   "peerDependencies": {
@@ -28,8 +28,8 @@
     "typedoc": "^0.28.20",
     "typedoc-plugin-markdown": "^4.13.1",
     "typescript": "~6.0.3",
-    "vitest": "^5.0.5",
-    "vue": "^3.5.44"
+    "vue": "^3.5.44",
+    "vite-plus": "1.8.0"
   },
   "repository": {
     "type": "git",

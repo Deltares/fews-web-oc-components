@@ -2,10 +2,10 @@
  * @vitest-environment jsdom
  */
 
-import { expect, test } from 'vitest'
+import { expect, test } from 'vite-plus/test'
 import { absoluteUrl } from '.'
 
-test('absolute url from \'/\'', () => {
+test("absolute url from '/'", () => {
   expect(absoluteUrl('/')).toEqual(new URL('http://localhost:3000/'))
 })
 

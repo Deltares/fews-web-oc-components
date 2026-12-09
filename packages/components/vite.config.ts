@@ -1,11 +1,11 @@
-import { defineConfig } from 'vite'
+import { defineConfig, lazyPlugins } from 'vite-plus'
 import vue from '@vitejs/plugin-vue'
 import dts from 'vite-plugin-dts'
 import { resolve } from 'node:path'
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [
+  plugins: lazyPlugins(() => [
     vue(),
     dts({
       entryRoot: 'src',
@@ -18,11 +18,11 @@ export default defineConfig({
         'src/**/*.test.ts',
       ],
     }),
-  ],
+  ]),
   resolve: {
     alias: {
-      '@': resolve(import.meta.dirname, 'src')
-    }
+      '@': resolve(import.meta.dirname, 'src'),
+    },
   },
   build: {
     copyPublicDir: false,
@@ -32,7 +32,12 @@ export default defineConfig({
       fileName: 'fews-web-oc-components',
     },
     rolldownOptions: {
-      external: ['vue', '@deltares/fews-web-oc-charts', 'd3', 'vuetify/components'],
+      external: [
+        'vue',
+        '@deltares/fews-web-oc-charts',
+        'd3',
+        'vuetify/components',
+      ],
       output: {
         globals: {
           vue: 'Vue',

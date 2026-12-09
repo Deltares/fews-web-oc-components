@@ -1,4 +1,4 @@
-import { describe, expect, it, beforeEach, vi } from 'vitest'
+import { describe, expect, it, beforeEach, vi } from 'vite-plus/test'
 import type { HostNotifications } from './hostNotifications.js'
 
 describe('hostNotifications', () => {
@@ -9,9 +9,8 @@ describe('hostNotifications', () => {
   })
 
   it('returns the provided host notifications instance', async () => {
-    const { provideHostNotifications, useHostNotifications } = await import(
-      './hostNotifications.js'
-    )
+    const { provideHostNotifications, useHostNotifications } =
+      await import('./hostNotifications.js')
 
     const notifications: HostNotifications = {
       addAlert: vi.fn(),
@@ -23,9 +22,8 @@ describe('hostNotifications', () => {
   })
 
   it('allows calling addNotification on the provided instance', async () => {
-    const { provideHostNotifications, useHostNotifications } = await import(
-      './hostNotifications.js'
-    )
+    const { provideHostNotifications, useHostNotifications } =
+      await import('./hostNotifications.js')
 
     const notifications: HostNotifications = {
       addAlert: vi.fn(),

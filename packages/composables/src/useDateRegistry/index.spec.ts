@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 import {
   createSSRApp,
   defineComponent,
@@ -31,7 +31,11 @@ async function renderRegistry(
     defineComponent({
       setup() {
         ;({ combinedDates } = createDateRegistry())
-        return () => h('div', children.map((child) => h(child)))
+        return () =>
+          h(
+            'div',
+            children.map((child) => h(child)),
+          )
       },
     }),
   )
