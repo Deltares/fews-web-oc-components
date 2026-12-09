@@ -1,6 +1,7 @@
 {
   "name": "fews-web-oc-sdk",
   "version": "0.4.1",
+  "packageManager": "npm@11.21.3",
   "private": true,
   "workspaces": [
     "packages/*"
@@ -29,14 +30,14 @@
     "lint:package": "npm run --workspaces --if-present lint:package"
   },
   "devDependencies": {
-    "vite-plus": "1.8.0",
+    "vite-plus": "1.10.0",
     "vitepress": "^2.0.0-alpha.20"
   },
   "overrides": {
     "adm-zip": "^0.6.1",
     "glob": "^14.0.3",
     "undici": "^7.30.1",
-    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
-    "vitest": "5.1.1"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
+    "vitest": "5.1.2"
   }
 }
