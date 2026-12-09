@@ -15,13 +15,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: voidzero-dev/setup-vp@v1.22.0
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
-          run-install: false
-      - run: vp run release:check "${{ github.event.release.tag_name }}"
-      - run: vp install --frozen-lockfile --ignore-scripts
-      - run: vp run test:unit
+      - run: npm run release:check -- "${{ github.event.release.tag_name }}"
+      - run: npm ci --ignore-scripts
+      - run: npm run test:unit
 
   publish-npm:
     needs: build
@@ -31,13 +30,12 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
-      - uses: voidzero-dev/setup-vp@v1.22.0
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org/
-          run-install: false
-      - run: vp install --frozen-lockfile --ignore-scripts
-      - run: vp run build
-      - run: vp run publish:packages
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npm run publish:packages
         env:
           NPM_CONFIG_PROVENANCE: true

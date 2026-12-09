@@ -10,17 +10,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: voidzero-dev/setup-vp@v1.22.0
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
-          cache: true
-          run-install: false
       - name: Install dependencies
-        run: vp install --frozen-lockfile --ignore-scripts
+        run: npm ci --ignore-scripts
       - name: Install Playwright Browsers
-        run: vp run playwright:install
+        run: npm run playwright:install --workspace=packages/components
       - name: Run Playwright E2E tests
-        run: vp run test:e2e
+        run: npm run test:e2e
       - uses: actions/upload-artifact@v7
         if: always()
         with:

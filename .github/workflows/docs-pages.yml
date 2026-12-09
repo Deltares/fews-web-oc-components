@@ -24,41 +24,40 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Vite+
-        uses: voidzero-dev/setup-vp@v1.22.0
+      - name: Setup Node
+        uses: actions/setup-node@v7
         with:
           node-version: 24
-          cache: true
-          run-install: false
+          cache: npm
 
       - name: Install dependencies
-        run: vp install --frozen-lockfile --ignore-scripts
+        run: npm ci --ignore-scripts
 
       - name: Generate composable API docs
-        run: vp run docs:api
+        run: npm run docs:api
 
       - name: Build VitePress docs
         env:
           VITEPRESS_BASE: /fews-web-oc-components/
-        run: vp run docs:build
+        run: npm run docs:build
 
       - name: Build Storybook
         env:
           STORYBOOK_BASE: /fews-web-oc-components/storybook/components/
-        run: vp run -F @deltares/fews-web-oc-components build-storybook --output-dir storybook-static
+        run: npm run -w @deltares/fews-web-oc-components build-storybook -- --output-dir storybook-static
 
       - name: Build Storybook (micro-frontends)
         env:
           STORYBOOK_BASE: /fews-web-oc-components/storybook/micro-frontends/
-        run: vp run -F @deltares/fews-web-oc-micro-frontends build-storybook --output-dir storybook-static
+        run: npm run -w @deltares/fews-web-oc-micro-frontends build-storybook -- --output-dir storybook-static
 
       - name: Build composables
-        run: vp run -F @deltares/fews-web-oc-composables build
+        run: npm run -w @deltares/fews-web-oc-composables build
 
       - name: Build micro-frontends
         env:
           MICRO_FRONTEND_BASE: https://deltares.github.io/fews-web-oc-components/micro-frontend-demos/
-        run: vp run -F @deltares/fews-web-oc-micro-frontends build
+        run: npm run -w @deltares/fews-web-oc-micro-frontends build
 
       - name: Compose static site artifact
         run: |
