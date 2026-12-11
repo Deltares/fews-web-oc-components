@@ -16,9 +16,6 @@ jobs:
       - name: Run unit tests
         run: npm run test:unit
 
-      - name: Run linter
-        run: npm run lint
-
       - name: Check formatting, lint and types
         run: npm run check
 
