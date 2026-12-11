@@ -15,6 +15,9 @@
     "dist/*"
   ],
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
   "main": "./dist/fews-web-oc-components.umd.cjs",
   "module": "./dist/fews-web-oc-components.js",
   "types": "./dist/types/index.d.ts",
@@ -54,15 +57,15 @@
     "vuetify": "^4.1.5"
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "^0.18.5",
+    "@arethetypeswrong/cli": "^0.18.2",
     "@chromatic-com/storybook": "^5.2.1",
     "@mdi/font": "^7.4.47",
     "@playwright/test": "^1.62.1",
-    "@storybook/addon-a11y": "10.6.5",
-    "@storybook/addon-docs": "10.6.5",
-    "@storybook/addon-onboarding": "10.6.5",
-    "@storybook/addon-vitest": "10.6.5",
-    "@storybook/vue3-vite": "10.6.5",
+    "@storybook/addon-a11y": "11.0.4",
+    "@storybook/addon-docs": "11.0.4",
+    "@storybook/addon-onboarding": "11.0.4",
+    "@storybook/addon-vitest": "11.0.4",
+    "@storybook/vue3-vite": "11.0.4",
     "@types/node": "^24.13.3",
     "@vitejs/plugin-vue": "^6.0.8",
     "@vitest/browser-playwright": "5.1.2",
@@ -70,7 +73,7 @@
     "playwright": "^1.62.1",
     "publint": "^0.3.25",
     "sass-embedded": "^1.93.2",
-    "storybook": "10.6.5",
+    "storybook": "11.0.4",
     "typescript": "~6.0.3",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
     "vite-plugin-dts": "^5.1.2",
