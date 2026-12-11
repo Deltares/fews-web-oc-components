@@ -16,6 +16,9 @@ jobs:
       - name: Run unit tests
         run: npm run test:unit
 
+      - name: Generate composable API docs
+        run: npm run docs:api
+
       - name: Check formatting, lint and types
         run: npm run check
 
