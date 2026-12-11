@@ -5,6 +5,7 @@ import {
   sharedRequest,
   subscribeSharedRequestRegistrations,
   type SharedRequestRegistration,
+  type SharedRequestRegistrationsListener,
 } from './sharedRequest.js'
 
 function deferred<T>() {
@@ -20,7 +21,7 @@ function deferred<T>() {
 describe('sharedRequest', () => {
   it('runs concurrent requests with the same key once', async () => {
     const pending = deferred<string>()
-    const run = vi.fn(() => pending.promise)
+    const run = vi.fn<() => Promise<string>>(() => pending.promise)
 
     const first = sharedRequest('same', run)
     const second = sharedRequest('same', run)
@@ -32,7 +33,7 @@ describe('sharedRequest', () => {
   })
 
   it('runs requests with different keys separately', async () => {
-    const run = vi.fn(async (_signal: AbortSignal) => 'result')
+    const run = vi.fn<(signal: AbortSignal) => Promise<string>>(async (_signal) => 'result')
 
     await Promise.all([sharedRequest('a', run), sharedRequest('b', run)])
 
@@ -40,7 +41,7 @@ describe('sharedRequest', () => {
   })
 
   it('starts a new request once the previous one has settled', async () => {
-    const run = vi.fn(async () => 'result')
+    const run = vi.fn<() => Promise<string>>(async () => 'result')
 
     await sharedRequest('settled', run)
     await sharedRequest('settled', run)
@@ -51,7 +52,7 @@ describe('sharedRequest', () => {
 
   it('rejects all subscribers when the request fails', async () => {
     const pending = deferred<string>()
-    const run = vi.fn(() => pending.promise)
+    const run = vi.fn<() => Promise<string>>(() => pending.promise)
     const error = new Error('failed')
 
     const first = sharedRequest('failing', run)
@@ -76,7 +77,7 @@ describe('sharedRequest', () => {
   it('detaches an aborted subscriber without aborting the shared request', async () => {
     const pending = deferred<string>()
     let sharedSignal: AbortSignal | undefined
-    const run = vi.fn((signal: AbortSignal) => {
+    const run = vi.fn<(signal: AbortSignal) => Promise<string>>((signal) => {
       sharedSignal = signal
       return pending.promise
     })
@@ -95,7 +96,7 @@ describe('sharedRequest', () => {
 
   it('aborts the shared request when all subscribers have aborted', async () => {
     let sharedSignal: AbortSignal | undefined
-    const run = vi.fn((signal: AbortSignal) => {
+    const run = vi.fn<(signal: AbortSignal) => Promise<string>>((signal) => {
       sharedSignal = signal
       return new Promise<string>(() => {})
     })
@@ -116,7 +117,7 @@ describe('sharedRequest', () => {
   })
 
   it('starts a new request after all subscribers have aborted', async () => {
-    const run = vi.fn(async () => 'result')
+    const run = vi.fn<() => Promise<string>>(async () => 'result')
 
     const controller = new AbortController()
     const aborted = sharedRequest('restart', run, controller.signal)
@@ -127,7 +128,7 @@ describe('sharedRequest', () => {
   })
 
   it('rejects immediately when the signal is already aborted', async () => {
-    const run = vi.fn(async () => 'result')
+    const run = vi.fn<() => Promise<string>>(async () => 'result')
     const controller = new AbortController()
     controller.abort()
 
@@ -152,7 +153,7 @@ describe('shared request registrations', () => {
   }
 
   it('delivers the current snapshot on subscribe', () => {
-    const listener = vi.fn()
+    const listener = vi.fn<SharedRequestRegistrationsListener>()
 
     const unsubscribe = subscribeSharedRequestRegistrations(listener)
 
@@ -285,7 +286,7 @@ describe('shared request registrations', () => {
   })
 
   it('stops notifying after unsubscribe', async () => {
-    const listener = vi.fn()
+    const listener = vi.fn<SharedRequestRegistrationsListener>()
     const unsubscribe = subscribeSharedRequestRegistrations(listener)
     unsubscribe()
     unsubscribe()
@@ -297,7 +298,7 @@ describe('shared request registrations', () => {
 
   it('keeps notifying other listeners when one throws', async () => {
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
-    const failing = vi.fn()
+    const failing = vi.fn<SharedRequestRegistrationsListener>()
     const unsubscribeFailing = subscribeSharedRequestRegistrations(failing)
     failing.mockImplementation(() => {
       throw new Error('listener failed')

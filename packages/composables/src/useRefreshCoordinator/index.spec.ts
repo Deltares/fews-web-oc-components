@@ -23,7 +23,7 @@ afterEach(() => {
 
 describe('useRefreshCoordinator', () => {
   it('calls the callback immediately when requested', async () => {
-    const callback = vi.fn()
+    const callback = vi.fn<() => void>()
     const { coordinator, scope } = createCoordinator(callback, {
       policies: [],
       immediateCallback: true,
@@ -39,7 +39,7 @@ describe('useRefreshCoordinator', () => {
 
   it('refreshes when the system tick changes to a new date', async () => {
     const systemTick = ref<Date>()
-    const callback = vi.fn()
+    const callback = vi.fn<() => void>()
     const { scope } = createCoordinator(callback, {
       policies: ['onSystemTick'],
       systemTick,
@@ -63,7 +63,7 @@ describe('useRefreshCoordinator', () => {
 
   it('ignores triggers while paused or disabled', async () => {
     const enabled = ref(true)
-    const callback = vi.fn()
+    const callback = vi.fn<() => void>()
     const { coordinator, scope } = createCoordinator(callback, {
       policies: [],
       enabled,
@@ -87,7 +87,7 @@ describe('useRefreshCoordinator', () => {
 
   it('coalesces triggers during a running callback into one refresh', async () => {
     let resolveFirst!: () => void
-    const callback = vi.fn(() => {
+    const callback = vi.fn<() => Promise<void> | undefined>(() => {
       if (callback.mock.calls.length === 1) {
         return new Promise<void>((resolve) => {
           resolveFirst = resolve
@@ -110,7 +110,7 @@ describe('useRefreshCoordinator', () => {
 
   it('uses the most recent policy for the coalesced refresh', async () => {
     let resolveFirst!: () => void
-    const callback = vi.fn(() => {
+    const callback = vi.fn<() => Promise<void> | undefined>(() => {
       if (callback.mock.calls.length === 1) {
         return new Promise<void>((resolve) => {
           resolveFirst = resolve
@@ -134,7 +134,7 @@ describe('useRefreshCoordinator', () => {
 
   it('pauses and resumes its interval with the active state', async () => {
     vi.useFakeTimers()
-    const callback = vi.fn()
+    const callback = vi.fn<() => void>()
     const { coordinator, scope } = createCoordinator(callback, {
       policies: ['onInterval'],
       intervalMs: 100,

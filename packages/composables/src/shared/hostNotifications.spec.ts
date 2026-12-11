@@ -13,7 +13,7 @@ describe('hostNotifications', () => {
       await import('./hostNotifications.js')
 
     const notifications: HostNotifications = {
-      addAlert: vi.fn(),
+      addAlert: vi.fn<HostNotifications['addAlert']>(),
     }
 
     provideHostNotifications(notifications)
@@ -25,9 +25,8 @@ describe('hostNotifications', () => {
     const { provideHostNotifications, useHostNotifications } =
       await import('./hostNotifications.js')
 
-    const notifications: HostNotifications = {
-      addAlert: vi.fn(),
-    }
+    const addAlert = vi.fn<HostNotifications['addAlert']>()
+    const notifications: HostNotifications = { addAlert }
 
     provideHostNotifications(notifications)
 
@@ -39,7 +38,7 @@ describe('hostNotifications', () => {
       message: 'Operation completed',
     })
 
-    expect(notifications.addAlert).toHaveBeenCalledWith({
+    expect(addAlert).toHaveBeenCalledWith({
       id: '1',
       type: 'success',
       message: 'Operation completed',

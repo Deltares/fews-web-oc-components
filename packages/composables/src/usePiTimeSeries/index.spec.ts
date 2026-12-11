@@ -62,8 +62,8 @@ describe('usePiTimeSeries', () => {
   beforeEach(() => {
     pending = []
     scopes = []
-    fetchMock = vi.fn(
-      (request: Request) =>
+    fetchMock = vi.fn<(request: Request) => Promise<Response>>(
+      (request) =>
         new Promise<Response>((resolve, reject) => {
           request.signal.addEventListener('abort', () =>
             reject(new DOMException('Aborted', 'AbortError')),

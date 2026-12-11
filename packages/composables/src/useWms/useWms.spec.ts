@@ -7,8 +7,8 @@ import { useWmsLayerCapabilities } from './useWmsLayerCapabilities.js'
 import { useWmsLegend } from './useWmsLegend.js'
 
 const mocks = vi.hoisted(() => ({
-  getCapabilities: vi.fn(),
-  getLegendGraphic: vi.fn(),
+  getCapabilities: vi.fn<(...args: unknown[]) => Promise<unknown>>(),
+  getLegendGraphic: vi.fn<(...args: unknown[]) => Promise<unknown>>(),
   providerUrls: [] as string[],
 }))
 

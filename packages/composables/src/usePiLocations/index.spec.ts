@@ -56,8 +56,8 @@ describe('usePiLocations', () => {
   beforeEach(() => {
     pending = []
     scopes = []
-    fetchMock = vi.fn(
-      (request: Request) =>
+    fetchMock = vi.fn<(request: Request) => Promise<Response>>(
+      (request) =>
         new Promise<Response>((resolve, reject) => {
           if (request.signal.aborted) {
             reject(new DOMException('Aborted', 'AbortError'))
@@ -146,7 +146,7 @@ describe('usePiLocations', () => {
     await flush()
     pending[0].respond({}, 500)
 
-    await expect(fetchPromise).rejects.toThrow()
+    await expect(fetchPromise).rejects.toThrow(Error)
     expect(error.value).toBeInstanceOf(Error)
     expect(hasLoaded.value).toBe(false)
     expect(hasAttempted.value).toBe(true)
@@ -165,7 +165,7 @@ describe('usePiLocations', () => {
     await flush()
     pending[1].respond({}, 500)
 
-    await expect(refresh).rejects.toThrow()
+    await expect(refresh).rejects.toThrow(Error)
     expect(geojson.value.features).toEqual([])
     expect(hasLoaded.value).toBe(true)
     expect(hasAttempted.value).toBe(true)
@@ -235,7 +235,7 @@ describe('usePiLocations', () => {
 
   it('keeps overlapping requests tied to their own signal while authorization resolves', async () => {
     const authorizationResolvers: Array<(headers: Headers) => void> = []
-    const getAuthorizationHeaders = vi.fn(
+    const getAuthorizationHeaders = vi.fn<() => Promise<Headers>>(
       () =>
         new Promise<Headers>((resolve) => {
           authorizationResolvers.push(resolve)
@@ -440,7 +440,7 @@ describe('usePiLocations', () => {
     const firstPromise = fetch()
     await flush()
     pending[0].respond({}, 500)
-    await expect(firstPromise).rejects.toThrow()
+    await expect(firstPromise).rejects.toThrow(Error)
 
     const retryPromise = fetch()
     expect(loading.value).toBe(true)

@@ -77,21 +77,21 @@ export const Default: Story = {
     onNavigate.mockClear()
 
     const circles = canvasElement.querySelectorAll('circle')
-    expect(circles.length).toBeGreaterThan(0)
+    await expect(circles.length).toBeGreaterThan(0)
 
     const firstCircle = circles[0]
-    expect(firstCircle).toBeDefined()
+    await expect(firstCircle).toBeDefined()
     await userEvent.click(firstCircle as SVGCircleElement)
 
-    await waitFor(() => {
-      expect(onNavigate).toHaveBeenCalledTimes(1)
+    await waitFor(async () => {
+      await expect(onNavigate).toHaveBeenCalledTimes(1)
     })
 
-    expect(onNavigate).toHaveBeenLastCalledWith({
+    await expect(onNavigate).toHaveBeenLastCalledWith({
       name: 'MicroFrontendTimeSeriesDisplay',
       params: { locationIds: 'durban-central' },
     })
-    expect(canvasElement.querySelector('svg')).toBeTruthy()
+    await expect(canvasElement.querySelector('svg')).toBeTruthy()
   },
 }
 
@@ -111,24 +111,24 @@ export const DifferentSelection: Story = {
 
     const circles = canvasElement.querySelectorAll('circle')
 
-    expect(circles).toHaveLength(3)
+    await expect(circles).toHaveLength(3)
     const circle0 = circles[0]
     const circle1 = circles[1]
     const circle2 = circles[2]
-    expect(circle0).toBeDefined()
-    expect(circle1).toBeDefined()
-    expect(circle2).toBeDefined()
-    expect((circle0 as SVGCircleElement).getAttribute('fill')).toBe('rgb(33, 150, 243)')
-    expect((circle1 as SVGCircleElement).getAttribute('fill')).toBe('rgb(33, 150, 243)')
-    expect((circle2 as SVGCircleElement).getAttribute('fill')).toBe('orange')
+    await expect(circle0).toBeDefined()
+    await expect(circle1).toBeDefined()
+    await expect(circle2).toBeDefined()
+    await expect((circle0 as SVGCircleElement).getAttribute('fill')).toBe('rgb(33, 150, 243)')
+    await expect((circle1 as SVGCircleElement).getAttribute('fill')).toBe('rgb(33, 150, 243)')
+    await expect((circle2 as SVGCircleElement).getAttribute('fill')).toBe('orange')
 
     await userEvent.click(circle2 as SVGCircleElement)
 
-    await waitFor(() => {
-      expect(onNavigate).toHaveBeenCalledTimes(1)
+    await waitFor(async () => {
+      await expect(onNavigate).toHaveBeenCalledTimes(1)
     })
 
-    expect(onNavigate).toHaveBeenLastCalledWith({
+    await expect(onNavigate).toHaveBeenLastCalledWith({
       name: 'MicroFrontendTimeSeriesDisplay',
       params: { locationIds: 'bluff' },
     })
