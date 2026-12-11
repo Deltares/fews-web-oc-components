@@ -39,19 +39,9 @@
       </div>
       <v-spacer />
       <div class="play-controls">
-        <v-menu
-          v-if="speedControl !== false"
-          offset="25"
-          transition="fade-transition"
-        >
+        <v-menu v-if="speedControl !== false" offset="25" transition="fade-transition">
           <template v-slot:activator="{ props }">
-            <v-btn
-              v-bind="props"
-              density="compact"
-              variant="text"
-              icon
-              :color="colors?.primary"
-            >
+            <v-btn v-bind="props" density="compact" variant="text" icon :color="colors?.primary">
               <v-icon>mdi-play-speed</v-icon>
               <v-tooltip location="top" activator="parent">
                 <span>Playback speed</span>
@@ -177,10 +167,7 @@ const marks = computed(() => {
 
   let tickIndex = 0
   props.dates.forEach((date, i) => {
-    if (
-      tickIndex < ticks.length &&
-      date.getTime() >= ticks[tickIndex].getTime()
-    ) {
+    if (tickIndex < ticks.length && date.getTime() >= ticks[tickIndex].getTime()) {
       dayMarks[i] = formattedTicks[tickIndex]
       tickIndex++
     }
@@ -198,11 +185,7 @@ watch(
   () => props.selectedDate,
   (selectedDate) => {
     if (selectedDate === undefined) return
-    const index = findClosestIndex(
-      props.dates,
-      selectedDate,
-      props.dateComparator,
-    )
+    const index = findClosestIndex(props.dates, selectedDate, props.dateComparator)
     if (index === dateIndex.value) return
     dateIndex.value = index
   },
@@ -228,19 +211,12 @@ watch(
   () => {
     if (doFollowNow.value) {
       setDateToNow()
-      if (
-        props.selectedDate?.getTime() !==
-        props.dates[dateIndex.value]?.getTime()
-      ) {
+      if (props.selectedDate?.getTime() !== props.dates[dateIndex.value]?.getTime()) {
         emit('update:selectedDate', props.dates[dateIndex.value])
       }
     } else if (props.selectedDate) {
       const oldDate = props.selectedDate
-      dateIndex.value = findClosestIndex(
-        props.dates,
-        oldDate,
-        props.dateComparator,
-      )
+      dateIndex.value = findClosestIndex(props.dates, oldDate, props.dateComparator)
     }
   },
 )
@@ -253,12 +229,8 @@ const maxIndex = computed(() => {
 })
 
 // Now and play button styling is dependent on properties.
-const nowButtonIcon = computed(() =>
-  props.isLoading ? 'mdi-loading mdi-spin' : 'mdi-clock',
-)
-const playButtonIcon = computed(() =>
-  playTimeoutTimer.value ? 'mdi-pause' : 'mdi-play',
-)
+const nowButtonIcon = computed(() => (props.isLoading ? 'mdi-loading mdi-spin' : 'mdi-clock'))
+const playButtonIcon = computed(() => (playTimeoutTimer.value ? 'mdi-pause' : 'mdi-play'))
 const nowButtonColor = computed(() =>
   doFollowNow.value ? props.colors?.accent : props.colors?.primary,
 )
@@ -267,9 +239,7 @@ const playButtonColor = computed(() =>
 )
 
 const dateString = computed(() =>
-  props.dates[dateIndex.value]
-    ? props.dateFormatter(props.dates[dateIndex.value])
-    : '',
+  props.dates[dateIndex.value] ? props.dateFormatter(props.dates[dateIndex.value]) : '',
 )
 
 function toggleFollowNow(): void {
@@ -325,10 +295,7 @@ function play(): void {
   } else {
     increment(playIncrement)
   }
-  playTimeoutTimer.value = setTimeout(
-    play,
-    props.playInterval * (1 / currentSpeed.value),
-  )
+  playTimeoutTimer.value = setTimeout(play, props.playInterval * (1 / currentSpeed.value))
 }
 
 function stepBackward(): void {

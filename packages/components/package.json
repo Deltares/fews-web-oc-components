@@ -1,8 +1,19 @@
 {
   "name": "@deltares/fews-web-oc-components",
   "version": "0.4.1",
+  "private": false,
   "description": "Library for components used in the FEWS Web OC",
+  "bugs": {
+    "url": "https://github.com/Deltares/fews-web-oc-components/issues"
+  },
   "license": "AGPL",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Deltares/fews-web-oc-components.git"
+  },
+  "files": [
+    "dist/*"
+  ],
   "type": "module",
   "main": "./dist/fews-web-oc-components.umd.cjs",
   "module": "./dist/fews-web-oc-components.js",
@@ -14,22 +25,25 @@
     },
     "./style.css": "./dist/fews-web-oc-components.css"
   },
-  "private": false,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
   "scripts": {
-    "dev": "vite",
+    "dev": "vp dev",
     "serve": "npm run dev",
-    "preview": "vite preview",
-    "build": "npm run typecheck && vite build",
+    "preview": "vp preview",
+    "build": "npm run typecheck && vp build",
     "typecheck": "vue-tsc --noEmit -p tsconfig.json",
     "lint:package": "publint --strict && attw --pack . --profile esm-only --ignore-rules internal-resolution-error --exclude-entrypoints ./style.css",
-    "test": "vitest run",
-    "test:component": "vitest run",
-    "test:unit:watch": "vitest",
+    "test": "vp test run",
+    "test:component": "vp test run",
+    "test:unit:watch": "vp test",
     "playwright:install": "playwright install --with-deps",
     "test:e2e": "playwright test --project=components",
     "test:e2e:ui": "playwright test --project=components --ui",
-    "lint": "eslint --ext .js,.ts,.vue src tests",
-    "lint:fix": "eslint --ext .js,.ts,.vue src tests --fix",
+    "lint": "vp lint",
+    "lint:fix": "vp lint --fix",
     "sonar": "sonar-scanner -Dsonar.host.url=$SONAR_URL -Dsonar.login=$SONAR_TOKEN -Dsonar.projectKey=$SONAR_KEY -Dsonar.projectName='Delft-FEWS Web OC Components'",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
@@ -51,36 +65,17 @@
     "@storybook/vue3-vite": "10.6.5",
     "@types/node": "^24.13.3",
     "@vitejs/plugin-vue": "^6.0.8",
-    "@vitest/browser-playwright": "^5.0.5",
-    "@vitest/coverage-v8": "^5.0.5",
-    "@vue/eslint-config-typescript": "^14.9.0",
-    "eslint": "^10.11.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-storybook": "10.6.5",
-    "eslint-plugin-vue": "^10.9.0",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vitest/coverage-v8": "5.1.2",
     "playwright": "^1.62.1",
-    "prettier": "^3.9.10",
     "publint": "^0.3.25",
     "sass-embedded": "^1.93.2",
     "storybook": "10.6.5",
     "typescript": "~6.0.3",
-    "vite": "^8.0.0",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
     "vite-plugin-dts": "^5.1.2",
-    "vitest": "^5.0.5",
+    "vite-plus": "1.10.0",
+    "vitest": "5.1.2",
     "vue-tsc": "^3.3.14"
-  },
-  "files": [
-    "dist/*"
-  ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Deltares/fews-web-oc-components.git"
-  },
-  "bugs": {
-    "url": "https://github.com/Deltares/fews-web-oc-components/issues"
-  },
-  "publishConfig": {
-    "access": "public",
-    "registry": "https://registry.npmjs.org"
   }
 }

@@ -1,11 +1,7 @@
 <template>
   <div id="legend">
     <svg id="colourbar" class="colourbar" data-testid="colourbar" aria-label="Colour bar legend">
-      <g
-        ref="group"
-        transform="translate(25, 25)"
-        style="pointer-events: visiblePainted"
-      />
+      <g ref="group" transform="translate(25, 25)" style="pointer-events: visiblePainted" />
     </svg>
   </div>
 </template>
@@ -50,13 +46,7 @@ function updateColourBar() {
     ...props.options,
   }
 
-  new ColourBar( // NOSONAR(S1848) - creates DOM element on group.value element
-    group.value,
-    props.colourMap,
-    props.width,
-    props.height,
-    options,
-  )
+  new ColourBar(group.value, props.colourMap, props.width, props.height, options) // NOSONAR(S1848) - creates DOM element on group.value element
 }
 </script>
 

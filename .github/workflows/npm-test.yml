@@ -16,8 +16,11 @@ jobs:
       - name: Run unit tests
         run: npm run test:unit
 
-      - name: Run linter
-        run: npm run lint
+      - name: Generate composable API docs
+        run: npm run docs:api
+
+      - name: Check formatting, lint and types
+        run: npm run check
 
       - run: npm run playwright:install --workspace=packages/components
 
@@ -31,5 +34,3 @@ jobs:
       #     name: JEST Tests # Name of the check run which will be created
       #     path: reports/junit.xml # Path to test results
       #     reporter: jest-junit # Format of test results
-
-

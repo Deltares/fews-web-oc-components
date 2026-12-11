@@ -45,9 +45,7 @@ const sidebar = [
   },
   {
     text: 'Other Functions',
-    items: functions.filter(
-      ({ text }) => !text.startsWith('use') && !text.startsWith('provide'),
-    ),
+    items: functions.filter(({ text }) => !text.startsWith('use') && !text.startsWith('provide')),
   },
   {
     text: 'Interfaces',

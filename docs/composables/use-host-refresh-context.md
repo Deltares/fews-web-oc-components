@@ -35,10 +35,10 @@ const { systemTick } = useHostRefreshContext()
 
 ## Parameters
 
-| Function/Option                    | Description                                                                 | Default |
-| ------------------------------------ | ------------------------------------------------------------------------------ | --------- |
-| `provideHostRefreshContext(context)` | `context.systemTick` is a `Ref<Date \| undefined>` updated by the host.        | —        |
-| `useHostRefreshContext()`            | Returns the previously provided context, or throws if none was provided.      | —        |
+| Function/Option                      | Description                                                              | Default |
+| ------------------------------------ | ------------------------------------------------------------------------ | ------- |
+| `provideHostRefreshContext(context)` | `context.systemTick` is a `Ref<Date \| undefined>` updated by the host.  | —       |
+| `useHostRefreshContext()`            | Returns the previously provided context, or throws if none was provided. | —       |
 
 ## Behavior
 

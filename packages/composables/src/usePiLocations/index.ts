@@ -1,11 +1,4 @@
-import {
-  computed,
-  ref,
-  shallowRef,
-  type ComputedRef,
-  type Ref,
-  watch,
-} from 'vue'
+import { computed, ref, shallowRef, type ComputedRef, type Ref, watch } from 'vue'
 
 import {
   DocumentFormat,
@@ -14,10 +7,7 @@ import {
   type LocationsFilter as PiLocationsFilter,
 } from '@deltares/fews-pi-requests'
 
-import {
-  type RefreshPolicy,
-  useRefreshCoordinator,
-} from '../useRefreshCoordinator/index.js'
+import { type RefreshPolicy, useRefreshCoordinator } from '../useRefreshCoordinator/index.js'
 import {
   type PiWebserviceOptions,
   resolveWebserviceContext,
@@ -112,12 +102,12 @@ export interface UsePiLocationsReturn {
   geojson: Readonly<Ref<FeatureCollection<Geometry, PiLocation>>>
 
   /**
-    * Whether a request is in progress without a successful result for the current filter.
+   * Whether a request is in progress without a successful result for the current filter.
    */
   loading: Readonly<Ref<boolean>>
 
   /**
-    * Whether a request is in progress with a successful result for the current filter.
+   * Whether a request is in progress with a successful result for the current filter.
    */
   refreshing: Readonly<Ref<boolean>>
 
@@ -140,9 +130,9 @@ export interface UsePiLocationsReturn {
   /**
    * Fetches locations immediately using the current filter.
    *
-    * Identical pending requests within this instance share the same promise.
-    *
-    * @returns A promise that resolves when the request completes or is cancelled.
+   * Identical pending requests within this instance share the same promise.
+   *
+   * @returns A promise that resolves when the request completes or is cancelled.
    */
   fetch: () => Promise<void>
 
@@ -218,21 +208,15 @@ const emptyFeatureCollection: FeatureCollection<Geometry, PiLocation> = {
  * ```
  * @group Composables
  */
-export function usePiLocations(
-  options: UsePiLocationsOptions,
-): UsePiLocationsReturn {
+export function usePiLocations(options: UsePiLocationsOptions): UsePiLocationsReturn {
   const { filter, enabled = ref(true), webservice } = options
 
   const webserviceContext = resolveWebserviceContext(webservice)
 
-  const geojson = shallowRef<FeatureCollection<Geometry, PiLocation>>(
-    emptyFeatureCollection,
-  )
+  const geojson = shallowRef<FeatureCollection<Geometry, PiLocation>>(emptyFeatureCollection)
   const request = createRequestRunner(enabled)
 
-  const isEmpty = computed(
-    () => request.hasLoaded.value && geojson.value.features.length === 0,
-  )
+  const isEmpty = computed(() => request.hasLoaded.value && geojson.value.features.length === 0)
 
   const requestKey = computed(() => {
     if (filter.value === undefined) return undefined
@@ -287,10 +271,7 @@ export function usePiLocations(
         return provider.getLocations(locationsFilter)
       },
       (response) => {
-        geojson.value = response as unknown as FeatureCollection<
-          Geometry,
-          PiLocation
-        >
+        geojson.value = response as unknown as FeatureCollection<Geometry, PiLocation>
       },
       undefined,
       key,

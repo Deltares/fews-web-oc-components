@@ -30,8 +30,7 @@ const options = {
   },
 }
 
-const { capabilities, layerCapabilities, times, loading, error } =
-  useWmsLayerCapabilities(options)
+const { capabilities, layerCapabilities, times, loading, error } = useWmsLayerCapabilities(options)
 
 const hasLayer = computed(() => layerCapabilities.value !== undefined)
 

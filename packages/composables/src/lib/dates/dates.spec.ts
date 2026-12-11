@@ -1,10 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import {
-  getCombinedDates,
-  getSortedDates,
-  getUniqueDates,
-  findDateIndex,
-} from './dates.js'
+import { describe, expect, it } from 'vite-plus/test'
+import { getCombinedDates, getSortedDates, getUniqueDates, findDateIndex } from './dates.js'
 
 describe('getCombinedDates', () => {
   it.each([
@@ -23,11 +18,7 @@ describe('getCombinedDates', () => {
       name: 'combines dates without duplicates',
       dates1: [new Date('2021-01-01'), new Date('2021-01-02')],
       dates2: [new Date('2021-01-02'), new Date('2021-01-03')],
-      expected: [
-        new Date('2021-01-01'),
-        new Date('2021-01-02'),
-        new Date('2021-01-03'),
-      ],
+      expected: [new Date('2021-01-01'), new Date('2021-01-02'), new Date('2021-01-03')],
     },
     {
       name: 'combines dates with an empty array',
@@ -55,16 +46,8 @@ describe('getSortedDates', () => {
   it.each([
     {
       name: 'sorts dates',
-      dates: [
-        new Date('2021-01-02'),
-        new Date('2021-01-01'),
-        new Date('2021-01-03'),
-      ],
-      expected: [
-        new Date('2021-01-01'),
-        new Date('2021-01-02'),
-        new Date('2021-01-03'),
-      ],
+      dates: [new Date('2021-01-02'), new Date('2021-01-01'), new Date('2021-01-03')],
+      expected: [new Date('2021-01-01'), new Date('2021-01-02'), new Date('2021-01-03')],
     },
     {
       name: 'sorts an empty array',
@@ -80,11 +63,7 @@ describe('getUniqueDates', () => {
   it.each([
     {
       name: 'returns unique dates',
-      dates: [
-        new Date('2021-01-01'),
-        new Date('2021-01-02'),
-        new Date('2021-01-01'),
-      ],
+      dates: [new Date('2021-01-01'), new Date('2021-01-02'), new Date('2021-01-01')],
       expected: [new Date('2021-01-01'), new Date('2021-01-02')],
     },
     {
@@ -134,11 +113,7 @@ describe('findDateIndex', () => {
     },
     {
       name: 'returns 0 when target date is before first date',
-      dates: [
-        new Date('2022-02-01'),
-        new Date('2022-03-01'),
-        new Date('2022-04-01'),
-      ],
+      dates: [new Date('2022-02-01'), new Date('2022-03-01'), new Date('2022-04-01')],
       targetDate: new Date('2022-01-01'),
       expected: 0,
     },

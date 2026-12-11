@@ -6,8 +6,8 @@ export const DEFAULT_WMS_REFRESH_INTERVAL_MS = 300_000
 
 export interface UseWmsRefreshOptions {
   /**
-  * Policies that trigger a scheduled automatic refresh. The default varies
-  * by composable.
+   * Policies that trigger a scheduled automatic refresh. The default varies
+   * by composable.
    */
   policies?: RefreshPolicy[]
 

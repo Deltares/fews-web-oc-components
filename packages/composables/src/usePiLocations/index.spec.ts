@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 import { effectScope, ref, type EffectScope } from 'vue'
 import {
   DocumentFormat,
@@ -56,8 +56,8 @@ describe('usePiLocations', () => {
   beforeEach(() => {
     pending = []
     scopes = []
-    fetchMock = vi.fn(
-      (request: Request) =>
+    fetchMock = vi.fn<(request: Request) => Promise<Response>>(
+      (request) =>
         new Promise<Response>((resolve, reject) => {
           if (request.signal.aborted) {
             reject(new DOMException('Aborted', 'AbortError'))
@@ -89,8 +89,7 @@ describe('usePiLocations', () => {
   })
 
   it('fetches locations using the current filter and exposes the response', async () => {
-    const { fetch, locations, geojson, loading, refreshing, hasLoaded, isEmpty } =
-      setup()
+    const { fetch, locations, geojson, loading, refreshing, hasLoaded, isEmpty } = setup()
 
     const fetchPromise = fetch()
     expect(loading.value).toBe(true)
@@ -128,7 +127,9 @@ describe('usePiLocations', () => {
 
   it('does not request locations when the filter is undefined', async () => {
     const filter = ref<LocationsFilter | undefined>(undefined)
-    const { fetch, geojson, hasLoaded, hasAttempted, isEmpty } = setup({ filter })
+    const { fetch, geojson, hasLoaded, hasAttempted, isEmpty } = setup({
+      filter,
+    })
 
     await fetch()
 
@@ -145,7 +146,7 @@ describe('usePiLocations', () => {
     await flush()
     pending[0].respond({}, 500)
 
-    await expect(fetchPromise).rejects.toThrow()
+    await expect(fetchPromise).rejects.toThrow(Error)
     expect(error.value).toBeInstanceOf(Error)
     expect(hasLoaded.value).toBe(false)
     expect(hasAttempted.value).toBe(true)
@@ -164,7 +165,7 @@ describe('usePiLocations', () => {
     await flush()
     pending[1].respond({}, 500)
 
-    await expect(refresh).rejects.toThrow()
+    await expect(refresh).rejects.toThrow(Error)
     expect(geojson.value.features).toEqual([])
     expect(hasLoaded.value).toBe(true)
     expect(hasAttempted.value).toBe(true)
@@ -184,9 +185,7 @@ describe('usePiLocations', () => {
     await flush()
 
     const refreshedRequest = pending[1].request
-    expect(new URL(refreshedRequest.url).searchParams.get('filterId')).toBe(
-      'second',
-    )
+    expect(new URL(refreshedRequest.url).searchParams.get('filterId')).toBe('second')
     expect(geojson.value).toEqual({ type: 'FeatureCollection', features: [] })
     expect(hasLoaded.value).toBe(false)
     expect(hasAttempted.value).toBe(false)
@@ -236,7 +235,7 @@ describe('usePiLocations', () => {
 
   it('keeps overlapping requests tied to their own signal while authorization resolves', async () => {
     const authorizationResolvers: Array<(headers: Headers) => void> = []
-    const getAuthorizationHeaders = vi.fn(
+    const getAuthorizationHeaders = vi.fn<() => Promise<Headers>>(
       () =>
         new Promise<Headers>((resolve) => {
           authorizationResolvers.push(resolve)
@@ -302,7 +301,10 @@ describe('usePiLocations', () => {
   })
 
   it('ignores property ordering, undefined options and an explicit default format', async () => {
-    const filter = ref<LocationsFilter>({ filterId: 'example', showAttributes: true })
+    const filter = ref<LocationsFilter>({
+      filterId: 'example',
+      showAttributes: true,
+    })
     const { fetch, loading } = setup({ filter })
     const promise = fetch()
     await flush()
@@ -315,7 +317,11 @@ describe('usePiLocations', () => {
     }
     await flush()
     expect(fetch()).toBe(promise)
-    filter.value = { filterId: 'example', showAttributes: true, documentFormat: undefined }
+    filter.value = {
+      filterId: 'example',
+      showAttributes: true,
+      documentFormat: undefined,
+    }
     await flush()
 
     expect(fetchMock).toHaveBeenCalledTimes(1)
@@ -370,13 +376,14 @@ describe('usePiLocations', () => {
   })
 
   it('supersedes changed parameters and ignores stale responses without clearing a newer request', async () => {
-    fetchMock.mockImplementationOnce((request: Request) =>
-      new Promise<Response>((resolve) => {
-        pending.push({
-          request,
-          respond: (body) => resolve(new Response(JSON.stringify(body))),
-        })
-      }),
+    fetchMock.mockImplementationOnce(
+      (request: Request) =>
+        new Promise<Response>((resolve) => {
+          pending.push({
+            request,
+            respond: (body) => resolve(new Response(JSON.stringify(body))),
+          })
+        }),
     )
     const filter = ref<LocationsFilter>({ filterId: 'example' })
     const { fetch, geojson, loading, error } = setup({ filter })
@@ -403,13 +410,14 @@ describe('usePiLocations', () => {
   })
 
   it('does not let a stale response overwrite a completed newer request', async () => {
-    fetchMock.mockImplementationOnce((request: Request) =>
-      new Promise<Response>((resolve) => {
-        pending.push({
-          request,
-          respond: (body) => resolve(new Response(JSON.stringify(body))),
-        })
-      }),
+    fetchMock.mockImplementationOnce(
+      (request: Request) =>
+        new Promise<Response>((resolve) => {
+          pending.push({
+            request,
+            respond: (body) => resolve(new Response(JSON.stringify(body))),
+          })
+        }),
     )
     const filter = ref<LocationsFilter>({ filterId: 'example' })
     const { fetch, geojson } = setup({ filter })
@@ -432,7 +440,7 @@ describe('usePiLocations', () => {
     const firstPromise = fetch()
     await flush()
     pending[0].respond({}, 500)
-    await expect(firstPromise).rejects.toThrow()
+    await expect(firstPromise).rejects.toThrow(Error)
 
     const retryPromise = fetch()
     expect(loading.value).toBe(true)
@@ -593,8 +601,7 @@ describe('usePiLocations', () => {
     const { fetch } = setup({
       webservice: {
         baseUrl,
-        getAuthorizationHeaders: async () =>
-          new Headers({ Authorization: 'Bearer token' }),
+        getAuthorizationHeaders: async () => new Headers({ Authorization: 'Bearer token' }),
       },
     })
     const fetchPromise = fetch()

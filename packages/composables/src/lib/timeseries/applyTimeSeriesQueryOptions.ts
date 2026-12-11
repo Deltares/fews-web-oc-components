@@ -45,10 +45,7 @@ function estimateChartWidth(): number {
  * Applies the query options to a time series URL and sorts the search
  * parameters, so equivalent requests result in identical URLs.
  */
-export function applyTimeSeriesQueryOptions(
-  url: URL,
-  options: PiTimeSeriesQueryOptions,
-): URL {
+export function applyTimeSeriesQueryOptions(url: URL, options: PiTimeSeriesQueryOptions): URL {
   const result = new URL(url)
   const params = result.searchParams
 

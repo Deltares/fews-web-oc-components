@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 import { effectScope, nextTick, ref, type EffectScope } from 'vue'
 import { provideHostWebserviceContext } from '../shared/hostWebserviceContext.js'
 import { fetchWmsLegend } from './fetchWmsLegend.js'
@@ -7,8 +7,8 @@ import { useWmsLayerCapabilities } from './useWmsLayerCapabilities.js'
 import { useWmsLegend } from './useWmsLegend.js'
 
 const mocks = vi.hoisted(() => ({
-  getCapabilities: vi.fn(),
-  getLegendGraphic: vi.fn(),
+  getCapabilities: vi.fn<(...args: unknown[]) => Promise<unknown>>(),
+  getLegendGraphic: vi.fn<(...args: unknown[]) => Promise<unknown>>(),
   providerUrls: [] as string[],
 }))
 
@@ -99,9 +99,7 @@ describe('useWms composables', () => {
   it('reloads layer capabilities when reactive options change', async () => {
     mocks.getCapabilities.mockResolvedValue(capabilitiesResponse)
     const layerName = ref('waterlevel')
-    const result = inScope(() =>
-      useWmsLayerCapabilities({ layerName, webservice, refresh }),
-    )
+    const result = inScope(() => useWmsLayerCapabilities({ layerName, webservice, refresh }))
 
     layerName.value = 'rainfall'
     expect(result.capabilities.value).toBeUndefined()
@@ -120,14 +118,12 @@ describe('useWms composables', () => {
   it('loads a legend and exposes request state', async () => {
     const legendResponse = { image: 'legend-data' }
     let resolveNextLegend: (response: unknown) => void = () => {}
-    mocks.getLegendGraphic
-      .mockResolvedValueOnce(legendResponse)
-      .mockImplementationOnce(
-        () =>
-          new Promise((resolve) => {
-            resolveNextLegend = resolve
-          }),
-      )
+    mocks.getLegendGraphic.mockResolvedValueOnce(legendResponse).mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          resolveNextLegend = resolve
+        }),
+    )
     const layerName = ref('waterlevel')
     const result = inScope(() =>
       useWmsLegend({
@@ -205,9 +201,7 @@ describe('useWms composables', () => {
 
   it('loads all capabilities and exposes request state', async () => {
     mocks.getCapabilities.mockResolvedValue(capabilitiesResponse)
-    const result = inScope(() =>
-      useWmsCapabilities({ webservice, refresh }),
-    )
+    const result = inScope(() => useWmsCapabilities({ webservice, refresh }))
 
     await result.fetch()
 
@@ -222,15 +216,19 @@ describe('useWms composables', () => {
     let resolveFirst: (response: unknown) => void = () => {}
     let resolveSecond: (response: unknown) => void = () => {}
     mocks.getCapabilities
-      .mockImplementationOnce(() => new Promise((resolve) => {
-        resolveFirst = resolve
-      }))
-      .mockImplementationOnce(() => new Promise((resolve) => {
-        resolveSecond = resolve
-      }))
-    const result = inScope(() =>
-      useWmsCapabilities({ webservice, refresh }),
-    )
+      .mockImplementationOnce(
+        () =>
+          new Promise((resolve) => {
+            resolveFirst = resolve
+          }),
+      )
+      .mockImplementationOnce(
+        () =>
+          new Promise((resolve) => {
+            resolveSecond = resolve
+          }),
+      )
+    const result = inScope(() => useWmsCapabilities({ webservice, refresh }))
 
     const firstFetch = result.fetch()
     const secondFetch = result.fetch()
@@ -298,9 +296,7 @@ describe('useWms composables', () => {
   it('exposes request errors and rethrows them', async () => {
     const requestError = new Error('WMS request failed')
     mocks.getCapabilities.mockRejectedValue(requestError)
-    const result = inScope(() =>
-      useWmsCapabilities({ webservice, refresh }),
-    )
+    const result = inScope(() => useWmsCapabilities({ webservice, refresh }))
 
     await expect(result.fetch()).rejects.toBe(requestError)
 

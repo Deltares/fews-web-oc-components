@@ -1,9 +1,6 @@
 import { WMSProvider } from '@deltares/fews-wms-requests'
 import { ref, type Ref } from 'vue'
-import {
-  type RefreshPolicy,
-  useRefreshCoordinator,
-} from '../useRefreshCoordinator/index.js'
+import { type RefreshPolicy, useRefreshCoordinator } from '../useRefreshCoordinator/index.js'
 import { createRequestRunner } from '../lib/requests/createRequestRunner.js'
 import { resolveWebserviceContext } from '../lib/requests/resolveWebserviceContext.js'
 import {
@@ -46,9 +43,7 @@ export interface UseWmsCapabilitiesReturn extends UseWmsRequestReturn {
  * ```
  * @group Composables
  */
-export function useWmsCapabilities(
-  options: UseWmsCapabilitiesOptions,
-): UseWmsCapabilitiesReturn {
+export function useWmsCapabilities(options: UseWmsCapabilitiesOptions): UseWmsCapabilitiesReturn {
   const enabled = options.enabled ?? ref(true)
   const webserviceContext = resolveWebserviceContext(options.webservice)
   const capabilities = ref<GetCapabilitiesResponse>()

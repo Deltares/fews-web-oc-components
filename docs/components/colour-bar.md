@@ -13,10 +13,6 @@ const colors = ['#2c7bb6', '#abd9e9', '#ffffbf', '#fdae61', '#d7191c']
 </script>
 
 <template>
-  <ColourBar
-    :ticks="ticks"
-    :colors="colors"
-    unit="m"
-  />
+  <ColourBar :ticks="ticks" :colors="colors" unit="m" />
 </template>
 ```

@@ -4,9 +4,9 @@
  * @returns The absolute URL.
  * @example
  * ```
-  * absoluteUrl('/url') // => new URL('http://localhost:3000/url')
-  * ```
-  */
+ * absoluteUrl('/url') // => new URL('http://localhost:3000/url')
+ * ```
+ */
 export function absoluteUrl(urlString: string): URL {
   let url!: URL
   try {

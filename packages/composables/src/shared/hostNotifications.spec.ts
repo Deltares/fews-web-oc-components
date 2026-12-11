@@ -1,4 +1,4 @@
-import { describe, expect, it, beforeEach, vi } from 'vitest'
+import { describe, expect, it, beforeEach, vi } from 'vite-plus/test'
 import type { HostNotifications } from './hostNotifications.js'
 
 describe('hostNotifications', () => {
@@ -9,12 +9,11 @@ describe('hostNotifications', () => {
   })
 
   it('returns the provided host notifications instance', async () => {
-    const { provideHostNotifications, useHostNotifications } = await import(
-      './hostNotifications.js'
-    )
+    const { provideHostNotifications, useHostNotifications } =
+      await import('./hostNotifications.js')
 
     const notifications: HostNotifications = {
-      addAlert: vi.fn(),
+      addAlert: vi.fn<HostNotifications['addAlert']>(),
     }
 
     provideHostNotifications(notifications)
@@ -23,13 +22,11 @@ describe('hostNotifications', () => {
   })
 
   it('allows calling addNotification on the provided instance', async () => {
-    const { provideHostNotifications, useHostNotifications } = await import(
-      './hostNotifications.js'
-    )
+    const { provideHostNotifications, useHostNotifications } =
+      await import('./hostNotifications.js')
 
-    const notifications: HostNotifications = {
-      addAlert: vi.fn(),
-    }
+    const addAlert = vi.fn<HostNotifications['addAlert']>()
+    const notifications: HostNotifications = { addAlert }
 
     provideHostNotifications(notifications)
 
@@ -41,7 +38,7 @@ describe('hostNotifications', () => {
       message: 'Operation completed',
     })
 
-    expect(notifications.addAlert).toHaveBeenCalledWith({
+    expect(addAlert).toHaveBeenCalledWith({
       id: '1',
       type: 'success',
       message: 'Operation completed',

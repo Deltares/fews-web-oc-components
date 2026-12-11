@@ -1,15 +1,6 @@
-import {
-  type MaybeRefOrGetter,
-  ref,
-  type Ref,
-  toValue,
-  watch,
-} from 'vue'
+import { type MaybeRefOrGetter, ref, type Ref, toValue, watch } from 'vue'
 import { WMSProvider } from '@deltares/fews-wms-requests'
-import {
-  type RefreshPolicy,
-  useRefreshCoordinator,
-} from '../useRefreshCoordinator/index.js'
+import { type RefreshPolicy, useRefreshCoordinator } from '../useRefreshCoordinator/index.js'
 import { createRequestRunner } from '../lib/requests/createRequestRunner.js'
 import { resolveWebserviceContext } from '../lib/requests/resolveWebserviceContext.js'
 import {
@@ -73,9 +64,7 @@ export interface UseWmsLegendReturn extends UseWmsRequestReturn {
  * ```
  * @group Composables
  */
-export function useWmsLegend(
-  options: UseWmsLegendOptions
-): UseWmsLegendReturn {
+export function useWmsLegend(options: UseWmsLegendOptions): UseWmsLegendReturn {
   const enabled = options.enabled ?? ref(true)
   const webserviceContext = resolveWebserviceContext(options.webservice)
   const legendGraphic = ref<GetLegendGraphicResponse>()

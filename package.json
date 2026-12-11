@@ -1,10 +1,11 @@
 {
   "name": "fews-web-oc-sdk",
-  "type": "module",
+  "version": "0.4.1",
   "private": true,
   "workspaces": [
     "packages/*"
   ],
+  "type": "module",
   "scripts": {
     "dev:components": "npm run -w @deltares/fews-web-oc-components dev",
     "dev:mf": "npm run -w @deltares/fews-web-oc-micro-frontends dev",
@@ -23,19 +24,22 @@
     "test:component:ui": "npm run --workspaces --if-present test:component:ui",
     "test:e2e": "npm run --workspaces --if-present test:e2e",
     "ci:test:e2e": "npm run --workspaces --if-present ci:test:e2e",
-    "lint": "npm run --workspaces --if-present lint",
+    "lint": "vp lint",
+    "lint:fix": "vp lint --fix",
+    "check": "vp check",
     "lint:package": "npm run --workspaces --if-present lint:package"
   },
   "devDependencies": {
+    "@vitest/browser-playwright": "5.1.2",
+    "vite-plus": "1.10.0",
     "vitepress": "^2.0.0-alpha.20"
   },
   "overrides": {
     "adm-zip": "^0.6.1",
+    "glob": "^14.0.3",
     "undici": "^7.30.1",
-    "glob": "^14.0.3"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
+    "vitest": "5.1.2"
   },
-  "version": "0.4.1",
-  "volta": {
-    "node": "24.21.0"
-  }
+  "packageManager": "npm@11.21.3"
 }

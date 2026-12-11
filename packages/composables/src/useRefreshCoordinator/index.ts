@@ -2,8 +2,7 @@ import { useDocumentVisibility, useIntervalFn } from '@vueuse/core'
 import { onScopeDispose, ref, watch, type Ref } from 'vue'
 import { useHostRefreshContext } from '../shared/hostRefreshContext.js'
 
-export type RefreshPolicy =
-  'onSystemTick' | 'onInterval' | 'onVisibilityResume' | 'manual'
+export type RefreshPolicy = 'onSystemTick' | 'onInterval' | 'onVisibilityResume' | 'manual'
 
 export interface UseRefreshCoordinatorOptions {
   /**
@@ -153,9 +152,7 @@ export function useRefreshCoordinator(
     systemTick = useHostRefreshContext().systemTick
   }
 
-  async function invoke(
-    triggerPolicy: RefreshPolicy = 'manual',
-  ): Promise<void> {
+  async function invoke(triggerPolicy: RefreshPolicy = 'manual'): Promise<void> {
     if (!isActive.value) return
 
     if (!enabled.value) return
@@ -206,10 +203,7 @@ export function useRefreshCoordinator(
   }
 
   if (policySet.has('onInterval')) {
-    intervalPausable = useIntervalFn(
-      () => trigger('onInterval'),
-      options.intervalMs ?? 1000,
-    )
+    intervalPausable = useIntervalFn(() => trigger('onInterval'), options.intervalMs ?? 1000)
   }
 
   if (policySet.has('onVisibilityResume')) {

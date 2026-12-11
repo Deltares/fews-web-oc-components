@@ -1,28 +1,23 @@
-import { defineConfig } from 'vite'
+import { defineConfig, lazyPlugins } from 'vite-plus'
 import vue from '@vitejs/plugin-vue'
 import dts from 'vite-plugin-dts'
 import { resolve } from 'node:path'
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [
+  plugins: lazyPlugins(() => [
     vue(),
     dts({
       entryRoot: 'src',
       outDirs: 'dist/types',
       include: ['src'],
-      exclude: [
-        'src/**/*.spec.ts',
-        'src/**/*.stories.ts',
-        'src/**/*.story.ts',
-        'src/**/*.test.ts',
-      ],
+      exclude: ['src/**/*.spec.ts', 'src/**/*.stories.ts', 'src/**/*.story.ts', 'src/**/*.test.ts'],
     }),
-  ],
+  ]),
   resolve: {
     alias: {
-      '@': resolve(import.meta.dirname, 'src')
-    }
+      '@': resolve(import.meta.dirname, 'src'),
+    },
   },
   build: {
     copyPublicDir: false,

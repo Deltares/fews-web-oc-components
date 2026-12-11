@@ -6,7 +6,6 @@
 
 Use the shared-request inspection APIs to build diagnostics or monitoring views for requests currently being deduplicated by `sharedRequest`. They are not a general network monitor: settled requests and requests that do not use `sharedRequest` are not included.
 
-
 ## Reactive Inspection in a Component
 
 `useSharedRequestRegistrations` returns a read-only reactive list and unsubscribes automatically when the current component or effect scope is disposed:
@@ -18,10 +17,7 @@ import { useSharedRequestRegistrations } from '@deltares/fews-web-oc-composables
 const registrations = useSharedRequestRegistrations()
 const activeRequestCount = computed(() => registrations.value.length)
 const attachedCallerCount = computed(() =>
-  registrations.value.reduce(
-    (total, registration) => total + registration.subscriberCount,
-    0,
-  ),
+  registrations.value.reduce((total, registration) => total + registration.subscriberCount, 0),
 )
 ```
 

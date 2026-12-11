@@ -56,8 +56,7 @@ provideHostNotifications({
 provideHostRefreshContext({ systemTick: ref<Date>() })
 provideHostWebserviceContext({
   getBaseUrl: () =>
-    new URL('sample/', new URL(import.meta.env.BASE_URL, window.location.origin))
-      .href,
+    new URL('sample/', new URL(import.meta.env.BASE_URL, window.location.origin)).href,
   getAuthorizationHeaders: async () => new Headers(),
 })
 </script>
@@ -68,9 +67,7 @@ provideHostWebserviceContext({
       <template v-if="route.name !== 'landing'" #prepend>
         <v-btn icon="mdi-arrow-left" to="/" aria-label="Back to demos" />
       </template>
-      <v-app-bar-title class="text-title-medium"
-        >FEWS WebOC Micro Frontend Demo</v-app-bar-title
-      >
+      <v-app-bar-title class="text-title-medium">FEWS WebOC Micro Frontend Demo</v-app-bar-title>
       <v-select
         v-if="route.name === 'critical-points'"
         v-model="selectedTime"
@@ -94,10 +91,7 @@ provideHostWebserviceContext({
       />
     </v-app-bar>
 
-    <v-main
-      class="demo-main"
-      :class="{ 'overflow-y-auto': route.name === 'landing' }"
-    >
+    <v-main class="demo-main" :class="{ 'overflow-y-auto': route.name === 'landing' }">
       <RouterView v-slot="{ Component }">
         <component :is="Component" @navigate="onNavigate" />
       </RouterView>

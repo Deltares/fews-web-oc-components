@@ -1,7 +1,4 @@
-import type {
-  TimeSeriesResponse,
-  TimeSeriesResult,
-} from '@deltares/fews-pi-requests'
+import type { TimeSeriesResponse, TimeSeriesResult } from '@deltares/fews-pi-requests'
 
 export interface CriticalPointValue {
   time: number
@@ -38,10 +35,7 @@ function parsePiTime(date: string, time: string, offsetHours: number): number {
   return Date.parse(`${date}T${time}Z`) - offsetHours * HOUR_MS
 }
 
-function toValues(
-  series: TimeSeriesResult,
-  offsetHours: number,
-): CriticalPointValue[] {
+function toValues(series: TimeSeriesResult, offsetHours: number): CriticalPointValue[] {
   const missVal = series.header?.missVal
   const values: CriticalPointValue[] = []
   for (const event of series.events ?? []) {
@@ -89,8 +83,7 @@ function summarize(
   }
 
   const peakValue = peak?.value ?? -Infinity
-  const levelIndex =
-    levels.filter((level) => peakValue >= level.value).length - 1
+  const levelIndex = levels.filter((level) => peakValue >= level.value).length - 1
   const next = levels[levelIndex + 1]
   const lowestLevel = levels[0]
 
