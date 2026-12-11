@@ -24,7 +24,8 @@
     "test:component:ui": "npm run --workspaces --if-present test:component:ui",
     "test:e2e": "npm run --workspaces --if-present test:e2e",
     "ci:test:e2e": "npm run --workspaces --if-present ci:test:e2e",
-    "lint": "npm run --workspaces --if-present lint",
+    "lint": "vp lint",
+    "lint:fix": "vp lint --fix",
     "check": "vp check",
     "lint:package": "npm run --workspaces --if-present lint:package"
   },
