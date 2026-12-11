@@ -30,6 +30,7 @@
     "lint:package": "npm run --workspaces --if-present lint:package"
   },
   "devDependencies": {
+    "@vitest/browser-playwright": "5.1.2",
     "vite-plus": "1.10.0",
     "vitepress": "^2.0.0-alpha.20"
   },
