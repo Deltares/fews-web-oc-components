@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vp dev",
     "demo": "vp dev --mode demo",
-    "build": "run-p type-check \"build-only {@}\" --",
+    "build": "npm run type-check && npm run build-only",
     "preview": "vp preview --port 2010",
     "build-only": "vp build",
     "type-check": "vue-tsc --build",
@@ -45,7 +45,6 @@
     "@vue/tsconfig": "^0.9.1",
     "jiti": "^2.7.0",
     "jsdom": "^30.1.3",
-    "npm-run-all2": "^9.0.4",
     "storybook": "10.6.5",
     "typescript": "~6.0.3",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
