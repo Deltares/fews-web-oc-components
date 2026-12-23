@@ -13,7 +13,6 @@ import {
 
 import {
   DocumentFormat,
-  PiWebserviceProvider,
   type TimeSeriesFilter,
   type TimeSeriesResponse,
 } from '@deltares/fews-pi-requests'
@@ -23,7 +22,7 @@ import {
   type PiWebserviceOptions,
   resolveWebserviceContext,
 } from '../lib/requests/resolveWebserviceContext.js'
-import { createTransformRequestFn } from '../lib/requests/createTransformRequestFn.js'
+import { createPiWebserviceProvider } from '../lib/requests/createPiWebserviceProvider.js'
 import { sharedRequest } from '../shared/sharedRequest.js'
 import {
   applyTimeSeriesQueryOptions,
@@ -240,11 +239,13 @@ function toError(cause: unknown): Error {
 export function usePiTimeSeries(options: UsePiTimeSeriesOptions): UsePiTimeSeriesReturn {
   const { requests, query, enabled = ref(true), webservice } = options
 
-  const { baseUrl, getAuthorizationHeaders } = resolveWebserviceContext(webservice)
+  const webserviceContext = resolveWebserviceContext(webservice)
 
-  const urlProvider = new PiWebserviceProvider(baseUrl)
+  const urlProvider = createPiWebserviceProvider(webserviceContext)
   const absoluteBaseUrl = new URL(
-    baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`,
+    webserviceContext.baseUrl.endsWith('/')
+      ? webserviceContext.baseUrl
+      : `${webserviceContext.baseUrl}/`,
     (globalThis as { location?: Location }).location?.href,
   )
 
@@ -314,9 +315,7 @@ export function usePiTimeSeries(options: UsePiTimeSeriesOptions): UsePiTimeSerie
     return sharedRequest(
       url,
       (sharedSignal) => {
-        const provider = new PiWebserviceProvider(baseUrl, {
-          transformRequestFn: createTransformRequestFn(getAuthorizationHeaders, () => sharedSignal),
-        })
+        const provider = createPiWebserviceProvider(webserviceContext, () => sharedSignal)
         return provider.getTimeSeriesWithRelativeUrl(url)
       },
       signal,

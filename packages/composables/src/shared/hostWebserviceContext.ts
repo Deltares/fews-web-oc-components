@@ -8,6 +8,19 @@ export interface HostWebserviceContext {
    * Returns the headers to attach to authenticate outgoing requests.
    */
   getAuthorizationHeaders: () => Promise<Headers>
+
+  /**
+   * Maximum length of a request URL before `PiWebserviceProvider` splits
+   * requests. When omitted, `PiWebserviceProvider` uses its default.
+   */
+  maxUrlLength?: number
+
+  /**
+   * Controls how `PiWebserviceProvider` serializes array query parameters
+   * such as `taskRunIds`. When omitted, `PiWebserviceProvider` uses its
+   * default.
+   */
+  explodeQueryParameters?: boolean
 }
 
 let hostWebserviceContext: HostWebserviceContext | null = null

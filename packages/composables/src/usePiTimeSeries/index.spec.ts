@@ -330,4 +330,27 @@ describe('usePiTimeSeries', () => {
     const request = fetchMock.mock.calls[0][0] as Request
     expect(request.headers.get('Authorization')).toBe('Bearer token')
   })
+
+  it('forwards explodeQueryParameters to PiWebserviceProvider when building filter URLs', async () => {
+    setup({
+      requests: [
+        {
+          key: 'a',
+          filter: {
+            filterId: 'a',
+            taskRunIds: ['run-1', 'run-2'],
+          },
+        },
+      ],
+      webservice: {
+        baseUrl,
+        explodeQueryParameters: false,
+      },
+    })
+    await flush()
+
+    expect(pending).toHaveLength(1)
+    const url = new URL(pending[0].url)
+    expect(url.searchParams.getAll('taskRunIds')).toEqual(['run-1,run-2'])
+  })
 })

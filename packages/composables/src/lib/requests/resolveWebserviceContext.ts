@@ -16,11 +16,26 @@ export interface PiWebserviceOptions {
    * If omitted, requests are sent without authentication.
    */
   getAuthorizationHeaders?: () => Promise<Headers>
+
+  /**
+   * Maximum length of a request URL before `PiWebserviceProvider` splits
+   * requests. When omitted, `PiWebserviceProvider` uses its default.
+   */
+  maxUrlLength?: number
+
+  /**
+   * Controls how `PiWebserviceProvider` serializes array query parameters
+   * such as `taskRunIds`. When omitted, `PiWebserviceProvider` uses its
+   * default.
+   */
+  explodeQueryParameters?: boolean
 }
 
 export interface ResolvedWebserviceOptions {
   baseUrl: string
   getAuthorizationHeaders: () => Promise<Headers>
+  maxUrlLength?: number
+  explodeQueryParameters?: boolean
 }
 
 /**
@@ -37,6 +52,8 @@ export function resolveWebserviceContext(
       baseUrl: override.baseUrl,
       getAuthorizationHeaders:
         override.getAuthorizationHeaders ?? (() => Promise.resolve(new Headers())),
+      maxUrlLength: override.maxUrlLength,
+      explodeQueryParameters: override.explodeQueryParameters,
     }
   }
 
@@ -45,5 +62,7 @@ export function resolveWebserviceContext(
   return {
     baseUrl: hostContext.getBaseUrl(),
     getAuthorizationHeaders: hostContext.getAuthorizationHeaders,
+    maxUrlLength: hostContext.maxUrlLength,
+    explodeQueryParameters: hostContext.explodeQueryParameters,
   }
 }
