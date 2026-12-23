@@ -32,6 +32,12 @@ export {
 } from './usePiForecastTimes/index.js'
 
 export {
+  usePiLocationTooltip,
+  type UsePiLocationTooltipOptions,
+  type UsePiLocationTooltipReturn,
+} from './usePiLocationTooltip/index.js'
+
+export {
   usePiLocations,
   type UsePiLocationsOptions,
   type UsePiLocationsReturn,
