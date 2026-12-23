@@ -6,7 +6,14 @@ import {
   type ForecastTimesFilter,
   type WorkflowForecastTimesResponse,
 } from '@deltares/fews-pi-requests'
-import { provideHostWebserviceContext } from '../shared/hostWebserviceContext.js'
+import {
+  provideHostRefreshContext,
+  type HostRefreshContext,
+} from '../shared/hostRefreshContext.js'
+import {
+  provideHostWebserviceContext,
+  type HostWebserviceContext,
+} from '../shared/hostWebserviceContext.js'
 import {
   usePiForecastTimes,
   type UsePiForecastTimesOptions,
@@ -93,6 +100,8 @@ describe('usePiForecastTimes', () => {
   afterEach(async () => {
     scopes.forEach((scope) => scope.stop())
     await flush()
+    provideHostWebserviceContext(null as unknown as HostWebserviceContext)
+    provideHostRefreshContext(null as unknown as HostRefreshContext)
     vi.unstubAllGlobals()
     vi.restoreAllMocks()
   })
@@ -600,6 +609,80 @@ describe('usePiForecastTimes', () => {
     expect(pending[0].request.headers.get('Authorization')).toBe('Bearer token')
     pending[0].respond(forecastTimesResponse)
     await fetchPromise
+  })
+
+  it('enforces PI_JSON documentFormat even when a different format is provided', async () => {
+    const filter = ref<ForecastTimesFilter>({
+      workflowId: 'workflow-1',
+      timeZero: '2026-01-01T12:00:00Z',
+      documentFormat: DocumentFormat.PI_XML,
+    })
+    const { fetch } = setup({ filter })
+    const promise = fetch()
+    await flush()
+
+    expect(new URL(pending[0].request.url).searchParams.get('documentFormat')).toBe(
+      DocumentFormat.PI_JSON,
+    )
+    pending[0].respond(forecastTimesResponse)
+    await promise
+  })
+
+  it('fetches when enabled toggles false -> true and cancels when true -> false', async () => {
+    const enabled = ref(false)
+    const filter = ref<ForecastTimesFilter | undefined>({
+      workflowId: 'workflow-1',
+      timeZero: '2026-01-01T12:00:00Z',
+    })
+    const { forecastTimes, loading, error } = setup({ enabled, filter })
+
+    await flush()
+    expect(fetchMock).not.toHaveBeenCalled()
+
+    enabled.value = true
+    await flush()
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(loading.value).toBe(true)
+
+    const inFlightRequest = pending[0].request
+    enabled.value = false
+    await flush()
+    expect(inFlightRequest.signal.aborted).toBe(true)
+    expect(loading.value).toBe(false)
+    expect(error.value).toBeNull()
+
+    enabled.value = true
+    await flush()
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+    pending[1].respond(forecastTimesResponse)
+    await flush()
+    expect(forecastTimes.value).toEqual(forecastTimesResponse)
+
+    enabled.value = false
+    filter.value = undefined
+    enabled.value = true
+    await flush()
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
+  it('uses default refresh policies with the host refresh context when refresh is omitted', async () => {
+    const systemTick = ref<Date | undefined>(undefined)
+    provideHostRefreshContext({ systemTick })
+
+    const { forecastTimes, lastTriggerPolicy } = setup({ refresh: undefined })
+    await flush()
+
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    pending[0].respond(forecastTimesResponse)
+    await flush()
+    expect(forecastTimes.value).toEqual(forecastTimesResponse)
+
+    systemTick.value = new Date(1_000)
+    await flush()
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+    pending[1].respond(forecastTimesResponse)
+    await flush()
+    expect(lastTriggerPolicy.value).toBe('onSystemTick')
   })
 
   it('uses the host-provided webservice context when webservice option is omitted', async () => {

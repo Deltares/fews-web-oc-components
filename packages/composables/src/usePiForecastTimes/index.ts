@@ -48,9 +48,11 @@ export interface UsePiForecastTimesOptions {
   filter: MaybeRefOrGetter<ForecastTimesFilter | undefined>
 
   /**
-   * Controls whether forecast times may be fetched automatically.
+   * Controls whether forecast times may be fetched.
    *
-   * When false, refresh-coordinator triggers are ignored.
+   * When false, requests are skipped, in-flight requests are cancelled,
+   * and refresh-coordinator triggers are ignored. Flipping from false to
+   * true fetches forecast times for the current filter automatically.
    *
    * @default ref(true)
    */
@@ -243,10 +245,10 @@ export function usePiForecastTimes(
     if (currentFilter === undefined) return undefined
 
     const parameters = {
-      documentFormat: DocumentFormat.PI_JSON,
       ...Object.fromEntries(
         Object.entries(currentFilter).filter(([, value]) => value !== undefined),
       ),
+      documentFormat: DocumentFormat.PI_JSON,
     }
 
     return JSON.stringify(parameters, (_key, value) => {
@@ -312,6 +314,14 @@ export function usePiForecastTimes(
     immediateCallback: immediate,
     enabled,
     systemTick,
+  })
+
+  watch(enabled, (isEnabled) => {
+    if (isEnabled) {
+      void fetch().catch(() => {})
+    } else {
+      request.cancel()
+    }
   })
 
   return {
