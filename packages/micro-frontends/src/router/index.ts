@@ -2,11 +2,7 @@ import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import MainComponent from '../components/MainComponent.vue'
 import CriticalPointsOverview from '../components/CriticalPointsOverview.vue'
 import DemoLanding from '../components/DemoLanding.vue'
-import {
-  criticalPointsTopologyNode,
-  mainTopologyNode,
-  resolveSelectedTime,
-} from '../demoConfig.js'
+import { criticalPointsTopologyNode, mainTopologyNode, resolveSelectedTime } from '../demoConfig.js'
 
 const routes: RouteRecordRaw[] = [
   {
@@ -21,9 +17,7 @@ const routes: RouteRecordRaw[] = [
     props: (route) => ({
       topologyNode: mainTopologyNode,
       locationIds:
-        typeof route.query.locationIds === 'string'
-          ? route.query.locationIds
-          : undefined,
+        typeof route.query.locationIds === 'string' ? route.query.locationIds : undefined,
     }),
   },
   {
@@ -34,9 +28,7 @@ const routes: RouteRecordRaw[] = [
       topologyNode: criticalPointsTopologyNode,
       selectedDate: new Date(resolveSelectedTime(route.query.selectedTime)),
       locationIds:
-        typeof route.query.locationIds === 'string'
-          ? route.query.locationIds
-          : undefined,
+        typeof route.query.locationIds === 'string' ? route.query.locationIds : undefined,
     }),
   },
 ]

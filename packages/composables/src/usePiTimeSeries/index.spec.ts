@@ -1,11 +1,7 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 import { effectScope, ref, type EffectScope } from 'vue'
 import type { TimeSeriesFilter } from '@deltares/fews-pi-requests'
-import {
-  usePiTimeSeries,
-  type PiTimeSeriesRequest,
-  type UsePiTimeSeriesOptions,
-} from './index.js'
+import { usePiTimeSeries, type PiTimeSeriesRequest, type UsePiTimeSeriesOptions } from './index.js'
 
 const baseUrl = 'https://example.localhost/fewswebservices'
 const timeSeriesUrl = `${baseUrl}/rest/fewspiservice/v1/timeseries`
@@ -66,8 +62,8 @@ describe('usePiTimeSeries', () => {
   beforeEach(() => {
     pending = []
     scopes = []
-    fetchMock = vi.fn(
-      (request: Request) =>
+    fetchMock = vi.fn<(request: Request) => Promise<Response>>(
+      (request) =>
         new Promise<Response>((resolve, reject) => {
           request.signal.addEventListener('abort', () =>
             reject(new DOMException('Aborted', 'AbortError')),
@@ -326,13 +322,35 @@ describe('usePiTimeSeries', () => {
       requests: [requestA],
       webservice: {
         baseUrl,
-        getAuthorizationHeaders: async () =>
-          new Headers({ Authorization: 'Bearer token' }),
+        getAuthorizationHeaders: async () => new Headers({ Authorization: 'Bearer token' }),
       },
     })
     await flush()
 
     const request = fetchMock.mock.calls[0][0] as Request
     expect(request.headers.get('Authorization')).toBe('Bearer token')
+  })
+
+  it('forwards explodeQueryParameters to PiWebserviceProvider when building filter URLs', async () => {
+    setup({
+      requests: [
+        {
+          key: 'a',
+          filter: {
+            filterId: 'a',
+            taskRunIds: ['run-1', 'run-2'],
+          },
+        },
+      ],
+      webservice: {
+        baseUrl,
+        explodeQueryParameters: false,
+      },
+    })
+    await flush()
+
+    expect(pending).toHaveLength(1)
+    const url = new URL(pending[0].url)
+    expect(url.searchParams.getAll('taskRunIds')).toEqual(['run-1,run-2'])
   })
 })

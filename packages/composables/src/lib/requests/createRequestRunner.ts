@@ -62,8 +62,7 @@ export function createRequestRunner(enabled: Ref<boolean>) {
       } catch (cause) {
         if (controller.signal.aborted || currentRequestId !== requestId) return
 
-        const requestError =
-          cause instanceof Error ? cause : new Error(String(cause))
+        const requestError = cause instanceof Error ? cause : new Error(String(cause))
         error.value = requestError
         hasAttempted.value = true
         throw requestError

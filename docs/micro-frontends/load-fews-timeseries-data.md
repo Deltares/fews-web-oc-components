@@ -63,11 +63,7 @@ function createProvider(): PiWebserviceProvider {
   })
 }
 
-export async function loadTimeSeriesDirect(
-  filterId: string,
-  startTime: Date,
-  endTime: Date,
-) {
+export async function loadTimeSeriesDirect(filterId: string, startTime: Date, endTime: Date) {
   const provider = createProvider()
 
   const filter: TimeSeriesFilter = {
@@ -89,7 +85,6 @@ export async function loadTimeSeriesDirect(
 - You are responsible for mapping FEWS PI response objects to your chart/table model.
 - Reuse one provider instance per component where possible.
 
-
 ## 2. Load Data with usePiTimeSeries
 
 Use `usePiTimeSeries` for reactive, keyed requests, request cancellation, shared in-flight request handling, and configurable automatic refresh.
@@ -109,9 +104,7 @@ const startTime = ref(new Date(Date.now() - 24 * 60 * 60 * 1000))
 const endTime = ref(new Date())
 
 const requests = computed(() =>
-  filterId.value
-    ? [{ key: 'main', filter: { filterId: filterId.value } }]
-    : [],
+  filterId.value ? [{ key: 'main', filter: { filterId: filterId.value } }] : [],
 )
 
 const query = computed(() => ({
@@ -144,7 +137,6 @@ const mainTimeSeries = computed(() => responses.value.main?.timeSeries ?? [])
 - `fetch()` loads requests immediately; `cancel()` cancels requests from this composable instance.
 - Automatic refresh defaults to host system ticks and visibility resume. Configure `refresh.policies`, `refresh.intervalMs`, or `refresh.immediate` as needed.
 - Derive `requests` and `query` reactively so changes to the selected filter or time range trigger a new load.
-
 
 ## Which Option to Choose?
 

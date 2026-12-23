@@ -62,7 +62,10 @@ export default defineConfig({
         {
           text: 'Send Information to WebOC',
           items: [
-            { text: 'useNotifications', link: '/composables/use-notifications' },
+            {
+              text: 'useNotifications',
+              link: '/composables/use-notifications',
+            },
             {
               text: 'useDateRegistry',
               link: '/composables/use-date-registry',
@@ -140,5 +143,3 @@ export default defineConfig({
     ],
   },
 })
-
-

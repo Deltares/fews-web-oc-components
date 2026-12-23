@@ -25,9 +25,7 @@ import { computed } from 'vue'
 import { useDateRegistry } from '@deltares/fews-web-oc-composables'
 
 const availableDates = computed(() =>
-  criticalPoints.value.flatMap((point) =>
-    point.values.map(({ time }) => new Date(time)),
-  ),
+  criticalPoints.value.flatMap((point) => point.values.map(({ time }) => new Date(time))),
 )
 
 useDateRegistry(availableDates)

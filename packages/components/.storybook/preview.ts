@@ -32,8 +32,7 @@ const preview: Preview = {
       setup() {
         return { theme: context.globals.theme ?? 'light' }
       },
-      template:
-        '<v-app :theme="theme" class="storybook-app"><story /></v-app>',
+      template: '<v-app :theme="theme" class="storybook-app"><story /></v-app>',
     }),
   ],
   parameters: {

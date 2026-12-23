@@ -71,10 +71,10 @@ WebOC passes a view its configured inputs as props and responds to events emitte
 
 ```vue
 <MainComponent
-	:topologyNode="topologyNode"
-	:locationIds="locationIds"
-	:selectedDate="selectedDate"
-	@navigate="onNavigate"
+  :topologyNode="topologyNode"
+  :locationIds="locationIds"
+  :selectedDate="selectedDate"
+  @navigate="onNavigate"
 />
 ```
 
@@ -84,20 +84,20 @@ The component declares the shape of those inputs and events:
 import type { TopologyNode } from '@deltares/fews-pi-requests'
 
 interface Props {
-	topologyNode: TopologyNode
-	locationIds?: string
-	selectedDate?: Date
+  topologyNode: TopologyNode
+  locationIds?: string
+  selectedDate?: Date
 }
 
 interface NavigationRoute {
-	name: string
-	params?: {
-		locationIds: string
-	}
+  name: string
+  params?: {
+    locationIds: string
+  }
 }
 
 interface Emits {
-	(event: 'navigate', route: NavigationRoute): void
+  (event: 'navigate', route: NavigationRoute): void
 }
 ```
 
@@ -116,8 +116,8 @@ Before mounting a view that requests FEWS data, WebOC provides its service conne
 import { provideHostWebserviceContext } from '@deltares/fews-web-oc-composables'
 
 provideHostWebserviceContext({
-	getBaseUrl: () => webservicesUrl,
-	getAuthorizationHeaders: () => getHeaders(),
+  getBaseUrl: () => webservicesUrl,
+  getAuthorizationHeaders: () => getHeaders(),
 })
 ```
 

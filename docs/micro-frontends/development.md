@@ -22,13 +22,13 @@ Configure the WebOC remote as follows:
 
 ```json
 {
-	"name": "delft-fews-weboc",
-	"remotes": [
-		{
-			"name": "test-micro-frontend",
-			"entry": "https://deltares.github.io/fews-web-oc-components/micro-frontend-demos/mf-manifest.json"
-		}
-	]
+  "name": "delft-fews-weboc",
+  "remotes": [
+    {
+      "name": "test-micro-frontend",
+      "entry": "https://deltares.github.io/fews-web-oc-components/micro-frontend-demos/mf-manifest.json"
+    }
+  ]
 }
 ```
 
@@ -87,15 +87,15 @@ Create `module-federation.config.ts` in the project root. This example exposes t
 import { createModuleFederationConfig } from '@module-federation/vite'
 
 export default createModuleFederationConfig({
-	name: 'my-micro-frontend',
-	filename: 'remoteEntry.js',
-	manifest: true,
-	exposes: {
-		'./hello_world': './src/components/HelloWorld.vue',
-	},
-	shared: {
-		vue: { singleton: true },
-	},
+  name: 'my-micro-frontend',
+  filename: 'remoteEntry.js',
+  manifest: true,
+  exposes: {
+    './hello_world': './src/components/HelloWorld.vue',
+  },
+  shared: {
+    vue: { singleton: true },
+  },
 })
 ```
 
@@ -108,11 +108,11 @@ import { federation } from '@module-federation/vite'
 import mfConfig from './module-federation.config.ts'
 
 export default defineConfig({
-	plugins: [vue(), federation(mfConfig)],
-	server: {
-		port: 2010,
-		strictPort: true,
-	},
+  plugins: [vue(), federation(mfConfig)],
+  server: {
+    port: 2010,
+    strictPort: true,
+  },
 })
 ```
 

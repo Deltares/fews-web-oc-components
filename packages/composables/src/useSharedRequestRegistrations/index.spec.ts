@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 import { effectScope } from 'vue'
 import { sharedRequest } from '../shared/sharedRequest.js'
 import { useSharedRequestRegistrations } from './index.js'

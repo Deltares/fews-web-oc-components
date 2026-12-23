@@ -1,15 +1,6 @@
 import { WMSProvider } from '@deltares/fews-wms-requests'
-import {
-  type MaybeRefOrGetter,
-  ref,
-  type Ref,
-  toValue,
-  watch,
-} from 'vue'
-import {
-  type RefreshPolicy,
-  useRefreshCoordinator,
-} from '../useRefreshCoordinator/index.js'
+import { type MaybeRefOrGetter, ref, type Ref, toValue, watch } from 'vue'
+import { type RefreshPolicy, useRefreshCoordinator } from '../useRefreshCoordinator/index.js'
 import { createRequestRunner } from '../lib/requests/createRequestRunner.js'
 import { resolveWebserviceContext } from '../lib/requests/resolveWebserviceContext.js'
 import {
@@ -23,10 +14,7 @@ type GetCapabilitiesResponse = Awaited<ReturnType<WMSProvider['getCapabilities']
 type GetCapabilitiesFilter = Parameters<WMSProvider['getCapabilities']>[0]
 type Layer = GetCapabilitiesResponse['layers'][number]
 
-const DEFAULT_REFRESH_POLICIES: RefreshPolicy[] = [
-  'onSystemTick',
-  'onVisibilityResume',
-]
+const DEFAULT_REFRESH_POLICIES: RefreshPolicy[] = ['onSystemTick', 'onVisibilityResume']
 
 export interface UseWmsLayerCapabilitiesOptions extends UseWmsOptions {
   /** Name of the WMS layer to load. */
@@ -101,9 +89,7 @@ export interface UseWmsReturn extends UseWmsRequestReturn {
  * ```
  * @group Composables
  */
-export function useWmsLayerCapabilities(
-  options: UseWmsLayerCapabilitiesOptions
-): UseWmsReturn {
+export function useWmsLayerCapabilities(options: UseWmsLayerCapabilitiesOptions): UseWmsReturn {
   const enabled = options.enabled ?? ref(true)
   const webserviceContext = resolveWebserviceContext(options.webservice)
   const times = ref<Date[]>()
@@ -141,8 +127,7 @@ export function useWmsLayerCapabilities(
       (response) => {
         capabilities.value = response
         layerCapabilities.value =
-          response.layers?.find((layer) => layer.name === layerName) ??
-          response.layers?.[0]
+          response.layers?.find((layer) => layer.name === layerName) ?? response.layers?.[0]
         loadTimes()
       },
     )
@@ -170,9 +155,7 @@ export function useWmsLayerCapabilities(
       lastValueDate = new Date(layerCapabilities.value.lastValueTime)
     }
 
-    times.value = dates.filter(
-      (date) => date >= firstValueDate && date <= lastValueDate,
-    )
+    times.value = dates.filter((date) => date >= firstValueDate && date <= lastValueDate)
   }
 
   const {

@@ -1,21 +1,12 @@
-import { describe, expect, it } from 'vitest'
-import {
-  createSSRApp,
-  defineComponent,
-  effectScope,
-  h,
-  ref,
-  type ComputedRef,
-} from 'vue'
+import { describe, expect, it } from 'vite-plus/test'
+import { createSSRApp, defineComponent, effectScope, h, ref, type ComputedRef } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { createDateRegistry, useDateRegistry } from './index.js'
 
 /**
  * Renders a parent with a date registry and one child per setup function.
  */
-async function renderRegistry(
-  ...childSetups: (() => void)[]
-): Promise<ComputedRef<Date[]>> {
+async function renderRegistry(...childSetups: (() => void)[]): Promise<ComputedRef<Date[]>> {
   let combinedDates!: ComputedRef<Date[]>
 
   const children = childSetups.map((setup) =>
@@ -31,7 +22,11 @@ async function renderRegistry(
     defineComponent({
       setup() {
         ;({ combinedDates } = createDateRegistry())
-        return () => h('div', children.map((child) => h(child)))
+        return () =>
+          h(
+            'div',
+            children.map((child) => h(child)),
+          )
       },
     }),
   )
@@ -43,10 +38,8 @@ async function renderRegistry(
 describe('createDateRegistry', () => {
   it('combines, de-duplicates and sorts the registered dates', async () => {
     const combinedDates = await renderRegistry(
-      () =>
-        useDateRegistry(ref([new Date('2024-01-03'), new Date('2024-01-01')])),
-      () =>
-        useDateRegistry(() => [new Date('2024-01-02'), new Date('2024-01-01')]),
+      () => useDateRegistry(ref([new Date('2024-01-03'), new Date('2024-01-01')])),
+      () => useDateRegistry(() => [new Date('2024-01-02'), new Date('2024-01-01')]),
     )
 
     expect(combinedDates.value).toEqual([

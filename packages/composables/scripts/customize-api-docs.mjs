@@ -2,17 +2,19 @@ import { ReflectionKind } from 'typedoc'
 import { MarkdownPageEvent } from 'typedoc-plugin-markdown'
 
 function interfaceSummary(reflection) {
-  const rows = reflection.children?.map((member) => {
-    const name = `${member.name}${member.flags.isOptional ? '?' : ''}`
-    const type = member.type?.toString().replaceAll('|', String.raw`\|`) ?? ''
-    const description = member.comment?.summary
-      .map((part) => part.text)
-      .join('')
-      .replace(/\s+/g, ' ')
-      .replaceAll('|', String.raw`\|`) ?? ''
+  const rows =
+    reflection.children?.map((member) => {
+      const name = `${member.name}${member.flags.isOptional ? '?' : ''}`
+      const type = member.type?.toString().replaceAll('|', String.raw`\|`) ?? ''
+      const description =
+        member.comment?.summary
+          .map((part) => part.text)
+          .join('')
+          .replace(/\s+/g, ' ')
+          .replaceAll('|', String.raw`\|`) ?? ''
 
-    return `| \`${name}\` | \`${type}\` | ${description} |`
-  }) ?? []
+      return `| \`${name}\` | \`${type}\` | ${description} |`
+    }) ?? []
 
   return `\n| Member | Type | Description |\n| --- | --- | --- |\n${rows.join('\n')}\n`
 }

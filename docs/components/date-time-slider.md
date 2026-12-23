@@ -14,15 +14,12 @@ const availableDates = [
   new Date('2026-08-01T00:00:00Z'),
   new Date('2026-08-01T06:00:00Z'),
   new Date('2026-08-01T12:00:00Z'),
-  new Date('2026-08-01T18:00:00Z')
+  new Date('2026-08-01T18:00:00Z'),
 ]
 </script>
 
 <template>
-  <DateTimeSlider
-    v-model="selectedDate"
-    :dates="availableDates"
-  />
+  <DateTimeSlider v-model="selectedDate" :dates="availableDates" />
 </template>
 ```
 

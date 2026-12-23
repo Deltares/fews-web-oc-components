@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 import { applyTimeSeriesQueryOptions } from './applyTimeSeriesQueryOptions.js'
 
 const baseUrl =
@@ -35,11 +35,29 @@ describe('applyTimeSeriesQueryOptions', () => {
     expect(url.searchParams.get('endTime')).toBe('2024-01-02T00:00:00Z')
   })
 
+  it('does not serialize an invalid start time or throw', () => {
+    const options = { startTime: new Date('invalid') }
+
+    expect(() => applyTimeSeriesQueryOptions(new URL(baseUrl), options)).not.toThrow()
+
+    const url = applyTimeSeriesQueryOptions(new URL(baseUrl), options)
+    expect(url.searchParams.has('startTime')).toBe(false)
+  })
+
+  it('does not serialize an invalid end time or throw', () => {
+    const options = { endTime: new Date('invalid') }
+
+    expect(() => applyTimeSeriesQueryOptions(new URL(baseUrl), options)).not.toThrow()
+
+    const url = applyTimeSeriesQueryOptions(new URL(baseUrl), options)
+    expect(url.searchParams.has('endTime')).toBe(false)
+  })
+
   it('ignores null start and end times', () => {
-    const url = applyTimeSeriesQueryOptions(
-      new URL(`${baseUrl}&startTime=2024-01-01T00:00:00Z`),
-      { startTime: null, endTime: null },
-    )
+    const url = applyTimeSeriesQueryOptions(new URL(`${baseUrl}&startTime=2024-01-01T00:00:00Z`), {
+      startTime: null,
+      endTime: null,
+    })
 
     expect(url.searchParams.get('startTime')).toBe('2024-01-01T00:00:00Z')
     expect(url.searchParams.has('endTime')).toBe(false)
@@ -74,9 +92,7 @@ describe('applyTimeSeriesQueryOptions', () => {
     vi.stubGlobal('outerWidth', 2000)
 
     const url = applyTimeSeriesQueryOptions(
-      new URL(
-        `${baseUrl}&startTime=2024-01-01T00:00:00Z&endTime=2024-01-01T01:00:00Z`,
-      ),
+      new URL(`${baseUrl}&startTime=2024-01-01T00:00:00Z&endTime=2024-01-01T01:00:00Z`),
       { thinning: true },
     )
 
@@ -84,7 +100,9 @@ describe('applyTimeSeriesQueryOptions', () => {
   })
 
   it('skips thinning when the period is unknown', () => {
-    const url = applyTimeSeriesQueryOptions(new URL(baseUrl), { thinning: true })
+    const url = applyTimeSeriesQueryOptions(new URL(baseUrl), {
+      thinning: true,
+    })
 
     expect(url.searchParams.has('thinning')).toBe(false)
   })

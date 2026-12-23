@@ -42,4 +42,3 @@ export const NowActive: Story = {
     doFollowNow: true,
   },
 }
-

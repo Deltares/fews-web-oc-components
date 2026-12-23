@@ -13,30 +13,23 @@ import {
 
 import {
   DocumentFormat,
-  PiWebserviceProvider,
   type TimeSeriesFilter,
   type TimeSeriesResponse,
 } from '@deltares/fews-pi-requests'
 
-import {
-  type RefreshPolicy,
-  useRefreshCoordinator,
-} from '../useRefreshCoordinator/index.js'
+import { type RefreshPolicy, useRefreshCoordinator } from '../useRefreshCoordinator/index.js'
 import {
   type PiWebserviceOptions,
   resolveWebserviceContext,
 } from '../lib/requests/resolveWebserviceContext.js'
-import { createTransformRequestFn } from '../lib/requests/createTransformRequestFn.js'
+import { createPiWebserviceProvider } from '../lib/requests/createPiWebserviceProvider.js'
 import { sharedRequest } from '../shared/sharedRequest.js'
 import {
   applyTimeSeriesQueryOptions,
   type PiTimeSeriesQueryOptions,
 } from '../lib/timeseries/applyTimeSeriesQueryOptions.js'
 
-const DEFAULT_REFRESH_POLICIES: RefreshPolicy[] = [
-  'onSystemTick',
-  'onVisibilityResume',
-]
+const DEFAULT_REFRESH_POLICIES: RefreshPolicy[] = ['onSystemTick', 'onVisibilityResume']
 
 const DEFAULT_REFRESH_INTERVAL_MS = 30_000
 
@@ -77,8 +70,8 @@ export interface PiTimeSeriesEntry {
 
 export interface UsePiTimeSeriesOptions {
   /**
-  * The time series requests, identified by a unique key. When undefined or
-  * empty, in-flight requests are cancelled and no new requests are made.
+   * The time series requests, identified by a unique key. When undefined or
+   * empty, in-flight requests are cancelled and no new requests are made.
    */
   requests: MaybeRefOrGetter<PiTimeSeriesRequest[] | undefined>
 
@@ -243,17 +236,16 @@ function toError(cause: unknown): Error {
  * ```
  * @group Composables
  */
-export function usePiTimeSeries(
-  options: UsePiTimeSeriesOptions,
-): UsePiTimeSeriesReturn {
+export function usePiTimeSeries(options: UsePiTimeSeriesOptions): UsePiTimeSeriesReturn {
   const { requests, query, enabled = ref(true), webservice } = options
 
-  const { baseUrl, getAuthorizationHeaders } =
-    resolveWebserviceContext(webservice)
+  const webserviceContext = resolveWebserviceContext(webservice)
 
-  const urlProvider = new PiWebserviceProvider(baseUrl)
+  const urlProvider = createPiWebserviceProvider(webserviceContext)
   const absoluteBaseUrl = new URL(
-    baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`,
+    webserviceContext.baseUrl.endsWith('/')
+      ? webserviceContext.baseUrl
+      : `${webserviceContext.baseUrl}/`,
     (globalThis as { location?: Location }).location?.href,
   )
 
@@ -278,12 +270,8 @@ export function usePiTimeSeries(
       (key) => entries.value[key].loading || entries.value[key].refreshing,
     ),
   )
-  const loading = computed(() =>
-    Object.values(entries.value).some((entry) => entry.loading),
-  )
-  const refreshing = computed(() =>
-    Object.values(entries.value).some((entry) => entry.refreshing),
-  )
+  const loading = computed(() => Object.values(entries.value).some((entry) => entry.loading))
+  const refreshing = computed(() => Object.values(entries.value).some((entry) => entry.refreshing))
 
   const resolvedRequests = computed<ResolvedRequest[]>(() => {
     const queryOptions = toValue(query) ?? {}
@@ -323,19 +311,11 @@ export function usePiTimeSeries(
     entries.value = { ...entries.value, [key]: { ...current, ...patch } }
   }
 
-  function requestTimeSeries(
-    url: string,
-    signal: AbortSignal,
-  ): Promise<TimeSeriesResponse> {
+  function requestTimeSeries(url: string, signal: AbortSignal): Promise<TimeSeriesResponse> {
     return sharedRequest(
       url,
       (sharedSignal) => {
-        const provider = new PiWebserviceProvider(baseUrl, {
-          transformRequestFn: createTransformRequestFn(
-            getAuthorizationHeaders,
-            () => sharedSignal,
-          ),
-        })
+        const provider = createPiWebserviceProvider(webserviceContext, () => sharedSignal)
         return provider.getTimeSeriesWithRelativeUrl(url)
       },
       signal,
@@ -372,8 +352,7 @@ export function usePiTimeSeries(
     }
     entries.value = next
 
-    const isCurrent = () =>
-      !controller.signal.aborted && currentRequestId === requestId
+    const isCurrent = () => !controller.signal.aborted && currentRequestId === requestId
 
     await Promise.all(
       resolved.map(async ({ key, url }) => {

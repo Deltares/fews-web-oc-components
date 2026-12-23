@@ -2,8 +2,9 @@
 
 > **Beta** — this API is functional but may still change before it is considered stable.
 
-Lets a host application provide the FEWS webservice base URL and
-authorization headers that micro-frontends use for requests.
+Lets a host application provide the FEWS webservice base URL,
+authorization headers, and optional `PiWebserviceProvider` options that
+micro-frontends use for requests.
 
 ## Exported APIs
 
@@ -23,6 +24,8 @@ provideHostWebserviceContext({
     headers.set('Authorization', `Bearer ${await getAccessToken()}`)
     return headers
   },
+  maxUrlLength: 2048,
+  explodeQueryParameters: false,
 })
 ```
 
@@ -46,16 +49,18 @@ const { locations } = usePiLocations({
   filter,
   webservice: {
     baseUrl: 'https://example.localhost/fewswebservices',
+    maxUrlLength: 2048,
+    explodeQueryParameters: false,
   },
 })
 ```
 
 ## Parameters
 
-| Function/Option                         | Description                                                              | Default |
-| --------------------------------------- | ------------------------------------------------------------------------ | ------- |
-| `provideHostWebserviceContext(context)` | `context.getBaseUrl` and `context.getAuthorizationHeaders` functions.    | —       |
-| `useHostWebserviceContext()`            | Returns the previously provided context, or throws if none was provided. | —       |
+| Function/Option                         | Description                                                                                                                                   | Default |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `provideHostWebserviceContext(context)` | `context.getBaseUrl`, `context.getAuthorizationHeaders`, and optional `maxUrlLength` and `explodeQueryParameters` for `PiWebserviceProvider`. | —       |
+| `useHostWebserviceContext()`            | Returns the previously provided context, or throws if none was provided.                                                                      | —       |
 
 ## Behavior
 
@@ -64,3 +69,5 @@ const { locations } = usePiLocations({
 - Data-fetching composables use the `webservice` option when given, and fall
   back to the host context otherwise. `getAuthorizationHeaders` defaults to
   sending no authorization headers.
+- When `maxUrlLength` or `explodeQueryParameters` are omitted, they are not
+  passed to `PiWebserviceProvider`, preserving the provider's built-in defaults.

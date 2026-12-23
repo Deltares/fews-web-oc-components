@@ -1,6 +1,6 @@
 import { fileURLToPath, URL } from 'node:url'
 
-import { defineConfig } from 'vite'
+import { defineConfig, lazyPlugins } from 'vite-plus'
 import vue from '@vitejs/plugin-vue'
 import { federation } from '@module-federation/vite'
 import vuetify from 'vite-plugin-vuetify'
@@ -11,9 +11,7 @@ const isStorybookRun =
   Boolean(process.env.STORYBOOK_BASE) ||
   process.env.npm_lifecycle_event?.includes('storybook') === true
 
-const base =
-  process.env.MICRO_FRONTEND_BASE ??
-  'http://localhost:2010/'
+const base = process.env.MICRO_FRONTEND_BASE ?? 'http://localhost:2010/'
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -23,13 +21,13 @@ export default defineConfig(({ mode }) => ({
     port: 2010,
   },
   base,
-  plugins: [
+  plugins: lazyPlugins(() => [
     vue(),
     ...(isStorybookRun || mode === 'demo' ? [] : [federation(mfConfig)]),
     vuetify({
       autoImport: true,
     }),
-  ],
+  ]),
   optimizeDeps: {
     exclude: ['vuetify'],
   },
