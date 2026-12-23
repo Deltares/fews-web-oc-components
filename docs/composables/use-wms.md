@@ -2,7 +2,7 @@
 
 > **Alpha** — this API is not yet fully functional; in particular, it does not yet support refresh coordination through `useRefreshCoordinator` or the host-provided `useHostRefreshContext`.
 
-Utilities for loading WMS capabilities, layer time values, and legend graphics.
+Utilities for loading WMS capabilities, layer time values, legend graphics, and grid maximum values time series.
 
 ## Exported APIs
 
@@ -10,14 +10,19 @@ Utilities for loading WMS capabilities, layer time values, and legend graphics.
 - `useWmsLegend(options)`
 - `fetchWmsLegend(options)`
 - `useWmsCapabilities(options)`
+- `useWmsMaxValuesTimeSeries(options)`
 
-Default refresh policies differ by composable: `useWmsLayerCapabilities` refreshes on system-time ticks and visibility resume; `useWmsLegend` and `useWmsCapabilities` have no scheduled policies by default. All perform the initial fetch by default.
+Default refresh policies differ by composable: `useWmsLayerCapabilities` and `useWmsMaxValuesTimeSeries` refresh on system-time ticks and visibility resume; `useWmsLegend` and `useWmsCapabilities` have no scheduled policies by default. All perform the initial fetch by default.
 
 ## Example
 
 ```ts
 import { computed, ref } from 'vue'
-import { useWmsLayerCapabilities, useWmsLegend } from '@deltares/fews-web-oc-composables'
+import {
+  useWmsLayerCapabilities,
+  useWmsLegend,
+  useWmsMaxValuesTimeSeries,
+} from '@deltares/fews-web-oc-composables'
 
 const enabled = ref(true)
 const options = {
@@ -39,11 +44,27 @@ const { legendGraphic } = useWmsLegend({
   useDisplayUnits: true,
   style: computed(() => layerCapabilities.value?.styles?.[0]),
 })
+
+const { timeSeries } = useWmsMaxValuesTimeSeries({
+  filter: computed(() => {
+    const start = times.value?.at(0)
+    const end = times.value?.at(-1)
+    if (!start || !end) return undefined
+    return {
+      layers: 'waterlevel',
+      startTime: start.toISOString(),
+      endTime: end.toISOString(),
+    }
+  }),
+  enabled,
+  webservice: options.webservice,
+  refresh: options.refresh,
+})
 ```
 
 ## Behavior
 
-- Layer capabilities and legends reload when their reactive options change.
+- Layer capabilities, legends, and max values time series reload when their reactive options change.
 - All composables accept `enabled`, `webservice`, and `refresh` options.
 - Scheduled refresh defaults are component-specific; legend/layer option changes remain reactive.
 - Request state includes `loading`, `refreshing`, `error`, `hasLoaded`, and
