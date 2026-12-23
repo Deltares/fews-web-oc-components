@@ -46,6 +46,12 @@ export {
 } from './usePiTimeSeries/index.js'
 
 export {
+  usePiTopologyThresholds,
+  type UsePiTopologyThresholdsOptions,
+  type UsePiTopologyThresholdsReturn,
+} from './usePiTopologyThresholds/index.js'
+
+export {
   useWmsLayerCapabilities,
   type UseWmsLayerCapabilitiesOptions,
   useWmsLegend,

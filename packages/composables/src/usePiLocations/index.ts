@@ -1,4 +1,4 @@
-import { computed, ref, shallowRef, type Ref, watch } from 'vue'
+import { computed, shallowRef, type Ref } from 'vue'
 
 import {
   DocumentFormat,
@@ -6,21 +6,10 @@ import {
   type LocationsFilter as PiLocationsFilter,
 } from '@deltares/fews-pi-requests'
 
-import { type RefreshPolicy, useRefreshCoordinator } from '../useRefreshCoordinator/index.js'
-import { resolveWebserviceContext } from '../lib/requests/resolveWebserviceContext.js'
-import { createPiWebserviceProvider } from '../lib/requests/createPiWebserviceProvider.js'
-import { createRequestRunner } from '../lib/requests/createRequestRunner.js'
 import type { UsePiRequestOptions, UsePiRequestReturn } from '../lib/requests/piRequestTypes.js'
+import { usePiFilterRequest } from '../lib/requests/usePiFilterRequest.js'
 import type { FeatureCollection, Geometry } from 'geojson'
 import { convertGeoJsonToPiLocations } from '../lib/locations/convertGeoJsonToPiLocations.js'
-
-const DEFAULT_REFRESH_POLICIES: RefreshPolicy[] = [
-  'onSystemTick',
-  'onInterval',
-  'onVisibilityResume',
-]
-
-const DEFAULT_REFRESH_INTERVAL_MS = 300_000
 
 export interface UsePiLocationsOptions extends UsePiRequestOptions {
   /**
@@ -88,83 +77,22 @@ const emptyFeatureCollection: FeatureCollection<Geometry, PiLocation> = {
  * @group Composables
  */
 export function usePiLocations(options: UsePiLocationsOptions): UsePiLocationsReturn {
-  const { filter, enabled = ref(true), webservice } = options
-
-  const webserviceContext = resolveWebserviceContext(webservice)
-
   const geojson = shallowRef<FeatureCollection<Geometry, PiLocation>>(emptyFeatureCollection)
-  const request = createRequestRunner(enabled)
 
-  const isEmpty = computed(() => request.hasLoaded.value && geojson.value.features.length === 0)
-
-  const requestKey = computed(() => {
-    if (filter.value === undefined) return undefined
-
-    const parameters = {
-      documentFormat: DocumentFormat.GEO_JSON,
-      ...Object.fromEntries(
-        Object.entries(filter.value).filter(([, value]) => value !== undefined),
-      ),
-    }
-
-    return JSON.stringify(parameters, (_key, value) => {
-      if (value && typeof value === 'object' && !Array.isArray(value)) {
-        return Object.fromEntries(
-          Object.keys(value)
-            .sort((leftKey, rightKey) => leftKey.localeCompare(rightKey))
-            .map((key) => [key, value[key]]),
-        )
-      }
-      return value
-    })
-  })
-
-  watch(
-    requestKey,
-    () => {
-      request.reset()
-      geojson.value = emptyFeatureCollection
-      void fetch().catch(() => {})
+  const requestState = usePiFilterRequest({
+    filter: options.filter,
+    options,
+    documentFormat: DocumentFormat.GEO_JSON,
+    overrideDocumentFormat: false,
+    watchEnabled: false,
+    execute: (provider, locationsFilter) => provider.getLocations(locationsFilter),
+    onSuccess: (response) => {
+      geojson.value = response as unknown as FeatureCollection<Geometry, PiLocation>
     },
-    { flush: 'sync' },
-  )
-
-  function fetch(): Promise<void> {
-    const key = requestKey.value
-    if (key === undefined) {
-      request.reset()
+    onReset: () => {
       geojson.value = emptyFeatureCollection
-      return Promise.resolve()
-    }
-    if (!enabled.value) return Promise.resolve()
-
-    const locationsFilter: PiLocationsFilter = JSON.parse(key)
-    return request.run(
-      (signal) => {
-        const provider = createPiWebserviceProvider(webserviceContext, () => signal)
-        return provider.getLocations(locationsFilter)
-      },
-      (response) => {
-        geojson.value = response as unknown as FeatureCollection<Geometry, PiLocation>
-      },
-      undefined,
-      key,
-    )
-  }
-
-  const {
-    policies = DEFAULT_REFRESH_POLICIES,
-    intervalMs = DEFAULT_REFRESH_INTERVAL_MS,
-    immediate = true,
-    systemTick,
-  } = options.refresh ?? {}
-
-  const refreshCoordinator = useRefreshCoordinator(fetch, {
-    policies,
-    intervalMs,
-    immediateCallback: immediate,
-    enabled,
-    systemTick,
+    },
+    isEmptyData: () => geojson.value.features.length === 0,
   })
 
   const locations = computed(() => convertGeoJsonToPiLocations(geojson.value))
@@ -172,21 +100,6 @@ export function usePiLocations(options: UsePiLocationsOptions): UsePiLocationsRe
   return {
     geojson,
     locations,
-    loading: request.loading,
-    refreshing: request.refreshing,
-    error: request.error,
-    hasLoaded: request.hasLoaded,
-    hasAttempted: request.hasAttempted,
-    isEmpty,
-
-    fetch,
-    cancel: request.cancel,
-
-    requestRefresh: refreshCoordinator.trigger,
-    pauseRefresh: refreshCoordinator.pause,
-    resumeRefresh: refreshCoordinator.resume,
-
-    lastRefreshAt: refreshCoordinator.lastRefreshAt,
-    lastTriggerPolicy: refreshCoordinator.lastTriggerPolicy,
+    ...requestState,
   }
 }
