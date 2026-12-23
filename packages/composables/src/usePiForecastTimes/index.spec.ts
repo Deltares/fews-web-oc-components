@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 import { effectScope, ref, type EffectScope } from 'vue'
 import {
   DocumentFormat,
@@ -6,18 +6,12 @@ import {
   type ForecastTimesFilter,
   type WorkflowForecastTimesResponse,
 } from '@deltares/fews-pi-requests'
-import {
-  provideHostRefreshContext,
-  type HostRefreshContext,
-} from '../shared/hostRefreshContext.js'
+import { provideHostRefreshContext, type HostRefreshContext } from '../shared/hostRefreshContext.js'
 import {
   provideHostWebserviceContext,
   type HostWebserviceContext,
 } from '../shared/hostWebserviceContext.js'
-import {
-  usePiForecastTimes,
-  type UsePiForecastTimesOptions,
-} from './index.js'
+import { usePiForecastTimes, type UsePiForecastTimesOptions } from './index.js'
 
 const baseUrl = 'https://example.localhost/fewswebservices'
 const forecastTimesUrl = `${baseUrl}/rest/fewspiservice/v1/workflows/forecasttimes`
@@ -72,7 +66,7 @@ describe('usePiForecastTimes', () => {
   beforeEach(() => {
     pending = []
     scopes = []
-    fetchMock = vi.fn(
+    fetchMock = vi.fn<(request: Request) => Promise<Response>>(
       (request: Request) =>
         new Promise<Response>((resolve, reject) => {
           if (request.signal.aborted) {
@@ -107,15 +101,7 @@ describe('usePiForecastTimes', () => {
   })
 
   it('fetches forecast times using the current filter and exposes the raw response', async () => {
-    const {
-      fetch,
-      forecastTimes,
-      loading,
-      refreshing,
-      hasLoaded,
-      hasAttempted,
-      isEmpty,
-    } = setup()
+    const { fetch, forecastTimes, loading, refreshing, hasLoaded, hasAttempted, isEmpty } = setup()
 
     const fetchPromise = fetch()
     expect(loading.value).toBe(true)
@@ -239,7 +225,7 @@ describe('usePiForecastTimes', () => {
     await flush()
     pending[0].respond({}, 500)
 
-    await expect(fetchPromise).rejects.toThrow()
+    await expect(fetchPromise).rejects.toThrow('Fetch Error')
     expect(error.value).toBeInstanceOf(Error)
     expect(hasLoaded.value).toBe(false)
     expect(hasAttempted.value).toBe(true)
@@ -248,8 +234,7 @@ describe('usePiForecastTimes', () => {
   })
 
   it('retains the last successful result when a refresh fails', async () => {
-    const { fetch, forecastTimes, error, hasLoaded, hasAttempted, isEmpty } =
-      setup()
+    const { fetch, forecastTimes, error, hasLoaded, hasAttempted, isEmpty } = setup()
     const initialFetch = fetch()
     await flush()
     pending[0].respond(forecastTimesResponse)
@@ -259,7 +244,7 @@ describe('usePiForecastTimes', () => {
     await flush()
     pending[1].respond({}, 500)
 
-    await expect(refresh).rejects.toThrow()
+    await expect(refresh).rejects.toThrow('Fetch Error')
     expect(forecastTimes.value).toEqual(forecastTimesResponse)
     expect(hasLoaded.value).toBe(true)
     expect(hasAttempted.value).toBe(true)
@@ -292,9 +277,7 @@ describe('usePiForecastTimes', () => {
 
     const refreshedUrl = new URL(pending[1].request.url)
     expect(refreshedUrl.searchParams.get('workflowId')).toBe('workflow-2')
-    expect(refreshedUrl.searchParams.get('timeZero')).toBe(
-      '2026-01-02T00:00:00Z',
-    )
+    expect(refreshedUrl.searchParams.get('timeZero')).toBe('2026-01-02T00:00:00Z')
 
     pending[1].respond(forecastTimesResponse)
     await flush()
@@ -309,8 +292,7 @@ describe('usePiForecastTimes', () => {
       workflowId: 'workflow-1',
       timeZero: '2026-01-01T12:00:00Z',
     })
-    const { fetch, forecastTimes, hasLoaded, hasAttempted, loading, refreshing } =
-      setup({ filter })
+    const { fetch, forecastTimes, hasLoaded, hasAttempted, loading, refreshing } = setup({ filter })
     const fetchPromise = fetch()
     await flush()
     const firstRequest = pending[0].request
@@ -371,7 +353,7 @@ describe('usePiForecastTimes', () => {
 
   it('keeps overlapping requests tied to their own signal while authorization resolves', async () => {
     const authorizationResolvers: Array<(headers: Headers) => void> = []
-    const getAuthorizationHeaders = vi.fn(
+    const getAuthorizationHeaders = vi.fn<() => Promise<Headers>>(
       () =>
         new Promise<Headers>((resolve) => {
           authorizationResolvers.push(resolve)
@@ -468,17 +450,14 @@ describe('usePiForecastTimes', () => {
     const firstPromise = fetch()
     await flush()
     pending[0].respond({}, 500)
-    await expect(firstPromise).rejects.toThrow()
+    await expect(firstPromise).rejects.toThrow('Fetch Error')
 
     const cancelPromise = fetch()
     await flush()
     cancel()
     await cancelPromise
 
-    vi.spyOn(
-      PiWebserviceProvider.prototype,
-      'getForecastTimes',
-    ).mockImplementationOnce(() => {
+    vi.spyOn(PiWebserviceProvider.prototype, 'getForecastTimes').mockImplementationOnce(() => {
       throw new Error('Synchronous failure')
     })
     await expect(fetch()).rejects.toThrow('Synchronous failure')
@@ -599,8 +578,7 @@ describe('usePiForecastTimes', () => {
     const { fetch } = setup({
       webservice: {
         baseUrl,
-        getAuthorizationHeaders: async () =>
-          new Headers({ Authorization: 'Bearer token' }),
+        getAuthorizationHeaders: async () => new Headers({ Authorization: 'Bearer token' }),
       },
     })
     const fetchPromise = fetch()
@@ -688,17 +666,14 @@ describe('usePiForecastTimes', () => {
   it('uses the host-provided webservice context when webservice option is omitted', async () => {
     provideHostWebserviceContext({
       getBaseUrl: () => baseUrl,
-      getAuthorizationHeaders: async () =>
-        new Headers({ Authorization: 'Bearer host-token' }),
+      getAuthorizationHeaders: async () => new Headers({ Authorization: 'Bearer host-token' }),
     })
 
     const { fetch, forecastTimes } = setup({ webservice: undefined })
     const fetchPromise = fetch()
     await flush()
 
-    expect(pending[0].request.headers.get('Authorization')).toBe(
-      'Bearer host-token',
-    )
+    expect(pending[0].request.headers.get('Authorization')).toBe('Bearer host-token')
     expect(pending[0].request.url.startsWith(forecastTimesUrl)).toBe(true)
     pending[0].respond(forecastTimesResponse)
     await fetchPromise

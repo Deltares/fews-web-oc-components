@@ -1,31 +1,16 @@
-import {
-  computed,
-  ref,
-  shallowRef,
-  toValue,
-  watch,
-  type ComputedRef,
-  type MaybeRefOrGetter,
-  type Ref,
-} from 'vue'
+import { computed, ref, shallowRef, toValue, watch, type MaybeRefOrGetter, type Ref } from 'vue'
 
 import {
   DocumentFormat,
-  PiWebserviceProvider,
   type ForecastTimesFilter,
   type WorkflowForecastTimesResponse,
 } from '@deltares/fews-pi-requests'
 
-import {
-  type RefreshPolicy,
-  useRefreshCoordinator,
-} from '../useRefreshCoordinator/index.js'
-import {
-  type PiWebserviceOptions,
-  resolveWebserviceContext,
-} from '../lib/requests/resolveWebserviceContext.js'
+import { type RefreshPolicy, useRefreshCoordinator } from '../useRefreshCoordinator/index.js'
+import { resolveWebserviceContext } from '../lib/requests/resolveWebserviceContext.js'
+import { createPiWebserviceProvider } from '../lib/requests/createPiWebserviceProvider.js'
 import { createRequestRunner } from '../lib/requests/createRequestRunner.js'
-import { createTransformRequestFn } from '../lib/requests/createTransformRequestFn.js'
+import type { UsePiRequestOptions, UsePiRequestReturn } from '../lib/requests/piRequestTypes.js'
 
 const DEFAULT_REFRESH_POLICIES: RefreshPolicy[] = [
   'onSystemTick',
@@ -35,7 +20,7 @@ const DEFAULT_REFRESH_POLICIES: RefreshPolicy[] = [
 
 const DEFAULT_REFRESH_INTERVAL_MS = 300_000
 
-export interface UsePiForecastTimesOptions {
+export interface UsePiForecastTimesOptions extends UsePiRequestOptions {
   /**
    * Reactive filter used when fetching forecast times (`workflowId` and
    * `timeZero`). When undefined, no request is made and the result is empty.
@@ -46,134 +31,14 @@ export interface UsePiForecastTimesOptions {
    * ignored.
    */
   filter: MaybeRefOrGetter<ForecastTimesFilter | undefined>
-
-  /**
-   * Controls whether forecast times may be fetched.
-   *
-   * When false, requests are skipped, in-flight requests are cancelled,
-   * and refresh-coordinator triggers are ignored. Flipping from false to
-   * true fetches forecast times for the current filter automatically.
-   *
-   * @default ref(true)
-   */
-  enabled?: Ref<boolean>
-
-  /**
-   * Optional webservice configuration for standalone usage.
-   *
-   * When omitted, the host-provided webservice context is used.
-   */
-  webservice?: PiWebserviceOptions
-
-  /**
-   * Configuration for automatic forecast times refreshing.
-   */
-  refresh?: {
-    /**
-     * Policies that trigger an automatic refresh.
-     *
-     * @default ['onSystemTick', 'onInterval', 'onVisibilityResume']
-     */
-    policies?: RefreshPolicy[]
-
-    /**
-     * Interval between automatic refreshes when 'onInterval' is enabled.
-     *
-     * @default 300000 (5 minutes)
-     */
-    intervalMs?: number
-
-    /**
-     * The system-time synchronization signal used by the `onSystemTick`
-     * refresh policy.
-     *
-     * Standalone applications can provide their own system tick.
-     *
-     * @default
-     * When omitted, the host-provided system tick is used.
-     */
-    systemTick?: Ref<Date | undefined>
-
-    /**
-     * Whether to fetch immediately when the composable is created.
-     *
-     * @default true
-     */
-    immediate?: boolean
-  }
 }
 
-export interface UsePiForecastTimesReturn {
+export interface UsePiForecastTimesReturn extends UsePiRequestReturn {
   /**
    * The raw forecast times response (`selectedTimeZero`, `previousTimeZeros`,
    * `nextTimeZeros`, `valid`), or undefined when no result is available.
    */
   forecastTimes: Readonly<Ref<WorkflowForecastTimesResponse | undefined>>
-
-  /**
-   * Whether a request is in progress without a successful result for the current filter.
-   */
-  loading: Readonly<Ref<boolean>>
-
-  /**
-   * Whether a request is in progress with a successful result for the current filter.
-   */
-  refreshing: Readonly<Ref<boolean>>
-
-  /**
-   * The error from the most recent forecast times request, or null when there is no error.
-   */
-  error: Readonly<Ref<Error | null>>
-
-  /** Whether a successful result is available for the current filter. */
-  hasLoaded: Readonly<Ref<boolean>>
-
-  /** Whether a request has completed for the current filter, successfully or not. */
-  hasAttempted: Readonly<Ref<boolean>>
-
-  /**
-   * Whether forecast times have been loaded successfully and the result contains no time zeros.
-   */
-  isEmpty: ComputedRef<boolean>
-
-  /**
-   * Fetches forecast times immediately using the current filter.
-   *
-   * Identical pending requests within this instance share the same promise.
-   *
-   * @returns A promise that resolves when the request completes or is cancelled.
-   */
-  fetch: () => Promise<void>
-
-  /**
-   * Cancels the currently running forecast times request, if any.
-   */
-  cancel: () => void
-
-  /**
-   * Requests a refresh through the refresh coordinator.
-   */
-  requestRefresh: () => void
-
-  /**
-   * Pauses automatic refreshes.
-   */
-  pauseRefresh: () => void
-
-  /**
-   * Resumes automatic refreshes after they have been paused.
-   */
-  resumeRefresh: () => void
-
-  /**
-   * The time at which the most recent refresh completed successfully.
-   */
-  lastRefreshAt: Readonly<Ref<Date | undefined>>
-
-  /**
-   * The policy that caused the most recent refresh.
-   */
-  lastTriggerPolicy: Readonly<Ref<RefreshPolicy | undefined>>
 }
 
 /**
@@ -217,16 +82,12 @@ export interface UsePiForecastTimesReturn {
  * ```
  * @group Composables
  */
-export function usePiForecastTimes(
-  options: UsePiForecastTimesOptions,
-): UsePiForecastTimesReturn {
+export function usePiForecastTimes(options: UsePiForecastTimesOptions): UsePiForecastTimesReturn {
   const { filter, enabled = ref(true), webservice } = options
 
   const webserviceContext = resolveWebserviceContext(webservice)
 
-  const forecastTimes = shallowRef<WorkflowForecastTimesResponse | undefined>(
-    undefined,
-  )
+  const forecastTimes = shallowRef<WorkflowForecastTimesResponse | undefined>(undefined)
   const request = createRequestRunner(enabled)
 
   const isEmpty = computed(() => {
@@ -285,12 +146,7 @@ export function usePiForecastTimes(
     const forecastTimesFilter: ForecastTimesFilter = JSON.parse(key)
     return request.run(
       (signal) => {
-        const provider = new PiWebserviceProvider(webserviceContext.baseUrl, {
-          transformRequestFn: createTransformRequestFn(
-            webserviceContext.getAuthorizationHeaders,
-            () => signal,
-          ),
-        })
+        const provider = createPiWebserviceProvider(webserviceContext, () => signal)
         return provider.getForecastTimes(forecastTimesFilter)
       },
       (response) => {
