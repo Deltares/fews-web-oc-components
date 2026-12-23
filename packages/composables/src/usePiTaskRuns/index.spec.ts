@@ -185,6 +185,25 @@ describe('usePiTaskRuns', () => {
     expect(refreshing.value).toBe(false)
   })
 
+  it('fetches task runs for an empty filter object with only documentFormat=PI_JSON', async () => {
+    const { fetch, taskRuns } = mountTaskRuns({
+      filter: {},
+    })
+
+    const fetchPromise = fetch()
+    await flush()
+
+    const url = new URL(pending[0].request.url)
+    expect(`${url.origin}${url.pathname}`).toBe(taskRunsEndpoint)
+    expect(Array.from(url.searchParams.entries())).toEqual([
+      ['documentFormat', DocumentFormat.PI_JSON],
+    ])
+
+    pending[0].respondJson(twoRunsResponse)
+    await fetchPromise
+    expect(taskRuns.value).toEqual([taskRunOne, taskRunTwo])
+  })
+
   it('reports isEmpty when taskRuns is empty or missing from response', async () => {
     const { fetch, taskRuns, hasLoaded, isEmpty } = mountTaskRuns()
 
@@ -443,29 +462,28 @@ describe('usePiTaskRuns', () => {
     await vi.advanceTimersByTimeAsync(0)
     expect(taskRuns.value).toEqual([taskRunOne])
 
-    resumeRefresh()
-    await vi.advanceTimersByTimeAsync(1_000)
+    systemTick.value = new Date(1_000)
+    await vi.advanceTimersByTimeAsync(0)
     expect(fetchMock).toHaveBeenCalledTimes(2)
     expect(refreshing.value).toBe(true)
     pending[1].respondJson(twoRunsResponse)
     await vi.advanceTimersByTimeAsync(0)
     expect(taskRuns.value).toEqual([taskRunOne, taskRunTwo])
-    expect(lastTriggerPolicy.value).toBe('onInterval')
+    expect(lastTriggerPolicy.value).toBe('onSystemTick')
     expect(lastRefreshAt.value).toBeInstanceOf(Date)
 
     pauseRefresh()
     await vi.advanceTimersByTimeAsync(3_000)
-    systemTick.value = new Date(1_000)
+    systemTick.value = new Date(2_000)
     await vi.advanceTimersByTimeAsync(0)
     expect(fetchMock).toHaveBeenCalledTimes(2)
 
     resumeRefresh()
-    systemTick.value = new Date(2_000)
-    await vi.advanceTimersByTimeAsync(0)
+    await vi.advanceTimersByTimeAsync(1_000)
     expect(fetchMock).toHaveBeenCalledTimes(3)
     pending[2].respondJson(singleRunResponse)
     await vi.advanceTimersByTimeAsync(0)
-    expect(lastTriggerPolicy.value).toBe('onSystemTick')
+    expect(lastTriggerPolicy.value).toBe('onInterval')
 
     requestRefresh()
     await vi.advanceTimersByTimeAsync(0)
