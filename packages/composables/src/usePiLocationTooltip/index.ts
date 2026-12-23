@@ -83,7 +83,7 @@ export function usePiLocationTooltip(
     onReset: () => {
       tooltip.value = null
     },
-    isEmptyData: () => tooltip.value === null || tooltip.value.trim().length === 0,
+    isEmptyData: () => tooltip.value === null,
   })
 
   return {
