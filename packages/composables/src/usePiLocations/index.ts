@@ -2,7 +2,6 @@ import { computed, ref, shallowRef, type ComputedRef, type Ref, watch } from 'vu
 
 import {
   DocumentFormat,
-  PiWebserviceProvider,
   type Location as PiLocation,
   type LocationsFilter as PiLocationsFilter,
 } from '@deltares/fews-pi-requests'
@@ -12,8 +11,8 @@ import {
   type PiWebserviceOptions,
   resolveWebserviceContext,
 } from '../lib/requests/resolveWebserviceContext.js'
+import { createPiWebserviceProvider } from '../lib/requests/createPiWebserviceProvider.js'
 import { createRequestRunner } from '../lib/requests/createRequestRunner.js'
-import { createTransformRequestFn } from '../lib/requests/createTransformRequestFn.js'
 import type { FeatureCollection, Geometry } from 'geojson'
 import { convertGeoJsonToPiLocations } from '../lib/locations/convertGeoJsonToPiLocations.js'
 
@@ -262,12 +261,7 @@ export function usePiLocations(options: UsePiLocationsOptions): UsePiLocationsRe
     const locationsFilter: PiLocationsFilter = JSON.parse(key)
     return request.run(
       (signal) => {
-        const provider = new PiWebserviceProvider(webserviceContext.baseUrl, {
-          transformRequestFn: createTransformRequestFn(
-            webserviceContext.getAuthorizationHeaders,
-            () => signal,
-          ),
-        })
+        const provider = createPiWebserviceProvider(webserviceContext, () => signal)
         return provider.getLocations(locationsFilter)
       },
       (response) => {
