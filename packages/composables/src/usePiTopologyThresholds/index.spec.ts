@@ -237,6 +237,43 @@ describe('usePiTopologyThresholds', () => {
     expect(omitted.thresholds.value).toEqual([])
   })
 
+  it('supports calling usePiTopologyThresholds with no arguments or an omitted filter key', async () => {
+    provideHostWebserviceContext({
+      getBaseUrl: () => baseUrl,
+      getAuthorizationHeaders: async () => new Headers(),
+    })
+    provideHostRefreshContext({
+      systemTick: ref<Date | undefined>(undefined),
+    })
+
+    const noArgsScope = effectScope()
+    scopes.push(noArgsScope)
+    const noArgsResult = noArgsScope.run(() => usePiTopologyThresholds())!
+    await noArgsResult.fetch()
+    await flush()
+
+    expect(fetchMock).not.toHaveBeenCalled()
+    expect(noArgsResult.thresholds.value).toEqual([])
+    expect(noArgsResult.hasLoaded.value).toBe(false)
+    expect(noArgsResult.hasAttempted.value).toBe(false)
+
+    const omittedFilterScope = effectScope()
+    scopes.push(omittedFilterScope)
+    const omittedFilterResult = omittedFilterScope.run(() =>
+      usePiTopologyThresholds({
+        webservice: { baseUrl },
+        refresh: { policies: [], immediate: true },
+      }),
+    )!
+    await omittedFilterResult.fetch()
+    await flush()
+
+    expect(fetchMock).not.toHaveBeenCalled()
+    expect(omittedFilterResult.thresholds.value).toEqual([])
+    expect(omittedFilterResult.hasLoaded.value).toBe(false)
+    expect(omittedFilterResult.hasAttempted.value).toBe(false)
+  })
+
   it('reports request errors and rethrows them', async () => {
     const { fetch, error, hasLoaded, hasAttempted, isEmpty, loading } = setup()
     const fetchPromise = fetch()
