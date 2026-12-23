@@ -21,6 +21,12 @@ export type { PiWebserviceOptions } from './lib/requests/resolveWebserviceContex
 export type { PiTimeSeriesQueryOptions } from './lib/timeseries/applyTimeSeriesQueryOptions.js'
 
 export {
+  usePiForecastTimes,
+  type UsePiForecastTimesOptions,
+  type UsePiForecastTimesReturn,
+} from './usePiForecastTimes/index.js'
+
+export {
   usePiLocations,
   type UsePiLocationsOptions,
   type UsePiLocationsReturn,
