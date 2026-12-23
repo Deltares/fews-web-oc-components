@@ -2,7 +2,7 @@ import type { DocumentFormat } from '@deltares/fews-pi-requests'
 
 export function serializeRequestFilter(
   filter: object | undefined,
-  documentFormat: DocumentFormat,
+  documentFormat?: DocumentFormat,
   overrideDocumentFormat = true,
 ): string | undefined {
   if (filter === undefined) return undefined
@@ -10,9 +10,12 @@ export function serializeRequestFilter(
   const definedEntries = Object.fromEntries(
     Object.entries(filter).filter(([, value]) => value !== undefined),
   )
-  const parameters = overrideDocumentFormat
-    ? { ...definedEntries, documentFormat }
-    : { documentFormat, ...definedEntries }
+  const parameters =
+    documentFormat === undefined
+      ? definedEntries
+      : overrideDocumentFormat
+        ? { ...definedEntries, documentFormat }
+        : { documentFormat, ...definedEntries }
 
   return JSON.stringify(parameters, (_key, value) => {
     if (value && typeof value === 'object' && !Array.isArray(value)) {

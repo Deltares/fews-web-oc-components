@@ -19,7 +19,7 @@ const DEFAULT_REFRESH_INTERVAL_MS = 300_000
 export interface UsePiFilterRequestConfig<TFilter extends object, TResponse> {
   filter: MaybeRefOrGetter<TFilter | undefined>
   options: UsePiRequestOptions
-  documentFormat: DocumentFormat
+  documentFormat?: DocumentFormat
   overrideDocumentFormat?: boolean
   watchEnabled?: boolean
   execute: (provider: PiWebserviceProvider, filter: TFilter) => Promise<TResponse>
