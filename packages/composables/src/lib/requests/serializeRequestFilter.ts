@@ -10,12 +10,12 @@ export function serializeRequestFilter(
   const definedEntries = Object.fromEntries(
     Object.entries(filter).filter(([, value]) => value !== undefined),
   )
-  const parameters =
-    documentFormat === undefined
-      ? definedEntries
-      : overrideDocumentFormat
-        ? { ...definedEntries, documentFormat }
-        : { documentFormat, ...definedEntries }
+  let parameters = definedEntries
+  if (documentFormat !== undefined) {
+    parameters = overrideDocumentFormat
+      ? { ...definedEntries, documentFormat }
+      : { documentFormat, ...definedEntries }
+  }
 
   return JSON.stringify(parameters, (_key, value) => {
     if (value && typeof value === 'object' && !Array.isArray(value)) {
