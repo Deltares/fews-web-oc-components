@@ -18,7 +18,18 @@ export {
 } from './shared/index.js'
 
 export type { PiWebserviceOptions } from './lib/requests/resolveWebserviceContext.js'
+export type {
+  UsePiRefreshOptions,
+  UsePiRequestOptions,
+  UsePiRequestReturn,
+} from './lib/requests/piRequestTypes.js'
 export type { PiTimeSeriesQueryOptions } from './lib/timeseries/applyTimeSeriesQueryOptions.js'
+
+export {
+  usePiForecastTimes,
+  type UsePiForecastTimesOptions,
+  type UsePiForecastTimesReturn,
+} from './usePiForecastTimes/index.js'
 
 export {
   usePiLocations,

@@ -1,4 +1,4 @@
-import { computed, ref, shallowRef, type ComputedRef, type Ref, watch } from 'vue'
+import { computed, ref, shallowRef, type Ref, watch } from 'vue'
 
 import {
   DocumentFormat,
@@ -7,12 +7,10 @@ import {
 } from '@deltares/fews-pi-requests'
 
 import { type RefreshPolicy, useRefreshCoordinator } from '../useRefreshCoordinator/index.js'
-import {
-  type PiWebserviceOptions,
-  resolveWebserviceContext,
-} from '../lib/requests/resolveWebserviceContext.js'
+import { resolveWebserviceContext } from '../lib/requests/resolveWebserviceContext.js'
 import { createPiWebserviceProvider } from '../lib/requests/createPiWebserviceProvider.js'
 import { createRequestRunner } from '../lib/requests/createRequestRunner.js'
+import type { UsePiRequestOptions, UsePiRequestReturn } from '../lib/requests/piRequestTypes.js'
 import type { FeatureCollection, Geometry } from 'geojson'
 import { convertGeoJsonToPiLocations } from '../lib/locations/convertGeoJsonToPiLocations.js'
 
@@ -24,7 +22,7 @@ const DEFAULT_REFRESH_POLICIES: RefreshPolicy[] = [
 
 const DEFAULT_REFRESH_INTERVAL_MS = 300_000
 
-export interface UsePiLocationsOptions {
+export interface UsePiLocationsOptions extends UsePiRequestOptions {
   /**
    * Reactive filter used when fetching locations. When undefined, no request
    * is made and the result is empty.
@@ -34,62 +32,9 @@ export interface UsePiLocationsOptions {
    * for the new filter automatically. Equivalent replacements are ignored.
    */
   filter: Ref<PiLocationsFilter | undefined>
-
-  /**
-   * Controls whether locations may be fetched automatically.
-   *
-   * When false, refresh-coordinator triggers are ignored.
-   *
-   * @default ref(true)
-   */
-  enabled?: Ref<boolean>
-
-  /**
-   * Optional webservice configuration for standalone usage.
-   *
-   * When omitted, the host-provided webservice context is used.
-   */
-  webservice?: PiWebserviceOptions
-
-  /**
-   * Configuration for automatic location refreshing.
-   */
-  refresh?: {
-    /**
-     * Policies that trigger an automatic refresh.
-     *
-     * @default ['onSystemTick', 'onInterval', 'onVisibilityResume']
-     */
-    policies?: RefreshPolicy[]
-
-    /**
-     * Interval between automatic refreshes when 'onInterval' is enabled.
-     *
-     * @default 300000 (5 minutes)
-     */
-    intervalMs?: number
-
-    /**
-     * The system-time synchronization signal used by the `onSystemTick`
-     * refresh policy.
-     *
-     * Standalone applications can provide their own system tick.
-     *
-     * @default
-     * When omitted, the host-provided system tick is used.
-     */
-    systemTick?: Ref<Date | undefined>
-
-    /**
-     * Whether to fetch immediately when the composable is created.
-     *
-     * @default true
-     */
-    immediate?: boolean
-  }
 }
 
-export interface UsePiLocationsReturn {
+export interface UsePiLocationsReturn extends UsePiRequestReturn {
   /**
    * The currently loaded locations.
    */
@@ -99,71 +44,6 @@ export interface UsePiLocationsReturn {
    * The currently loaded locations as geojson.
    */
   geojson: Readonly<Ref<FeatureCollection<Geometry, PiLocation>>>
-
-  /**
-   * Whether a request is in progress without a successful result for the current filter.
-   */
-  loading: Readonly<Ref<boolean>>
-
-  /**
-   * Whether a request is in progress with a successful result for the current filter.
-   */
-  refreshing: Readonly<Ref<boolean>>
-
-  /**
-   * The error from the most recent locations request, or null when there is no error.
-   */
-  error: Readonly<Ref<Error | null>>
-
-  /** Whether a successful result is available for the current filter. */
-  hasLoaded: Readonly<Ref<boolean>>
-
-  /** Whether a request has completed for the current filter, successfully or not. */
-  hasAttempted: Readonly<Ref<boolean>>
-
-  /**
-   * Whether locations have been loaded successfully and the result is empty.
-   */
-  isEmpty: ComputedRef<boolean>
-
-  /**
-   * Fetches locations immediately using the current filter.
-   *
-   * Identical pending requests within this instance share the same promise.
-   *
-   * @returns A promise that resolves when the request completes or is cancelled.
-   */
-  fetch: () => Promise<void>
-
-  /**
-   * Cancels the currently running locations request, if any.
-   */
-  cancel: () => void
-
-  /**
-   * Requests a refresh through the refresh coordinator.
-   */
-  requestRefresh: () => void
-
-  /**
-   * Pauses automatic refreshes.
-   */
-  pauseRefresh: () => void
-
-  /**
-   * Resumes automatic refreshes after they have been paused.
-   */
-  resumeRefresh: () => void
-
-  /**
-   * The time at which the most recent refresh completed successfully.
-   */
-  lastRefreshAt: Readonly<Ref<Date | undefined>>
-
-  /**
-   * The policy that caused the most recent refresh.
-   */
-  lastTriggerPolicy: Readonly<Ref<RefreshPolicy | undefined>>
 }
 
 const emptyFeatureCollection: FeatureCollection<Geometry, PiLocation> = {
