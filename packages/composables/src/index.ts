@@ -44,6 +44,18 @@ export {
 } from './usePiLocations/index.js'
 
 export {
+  usePiTaskRunStatus,
+  type UsePiTaskRunStatusOptions,
+  type UsePiTaskRunStatusReturn,
+} from './usePiTaskRunStatus/index.js'
+
+export {
+  usePiTaskRuns,
+  type UsePiTaskRunsOptions,
+  type UsePiTaskRunsReturn,
+} from './usePiTaskRuns/index.js'
+
+export {
   usePiTimeSeries,
   type PiTimeSeriesRequest,
   type PiTimeSeriesEntry,
