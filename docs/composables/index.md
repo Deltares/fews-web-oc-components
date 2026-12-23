@@ -13,7 +13,7 @@ Most micro-frontends start with the data-loading composables. Use the host-integ
 
 - [usePiLocations](./use-pi-locations) — fetch and refresh locations using a FEWS PI filter.
 - [usePiTimeSeries](./use-pi-time-series) — load keyed time-series requests and track their state.
-- [useWms](./use-wms) — load WMS capabilities, layer times, and legend graphics.
+- [useWms](./use-wms) — load WMS capabilities, layer times, legend graphics, and grid maximum values time series.
 
 ### Send Information to WebOC
 
