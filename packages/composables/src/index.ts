@@ -26,6 +26,12 @@ export type {
 export type { PiTimeSeriesQueryOptions } from './lib/timeseries/applyTimeSeriesQueryOptions.js'
 
 export {
+  usePiForecasterNotes,
+  type UsePiForecasterNotesOptions,
+  type UsePiForecasterNotesReturn,
+} from './usePiForecasterNotes/index.js'
+
+export {
   usePiForecastTimes,
   type UsePiForecastTimesOptions,
   type UsePiForecastTimesReturn,
