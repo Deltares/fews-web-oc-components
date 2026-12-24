@@ -35,14 +35,16 @@ const { systemTick } = useHostRefreshContext()
 
 ## Parameters
 
-| Function/Option                      | Description                                                              | Default |
-| ------------------------------------ | ------------------------------------------------------------------------ | ------- |
-| `provideHostRefreshContext(context)` | `context.systemTick` is a `Ref<Date \| undefined>` updated by the host.  | —       |
-| `useHostRefreshContext()`            | Returns the previously provided context, or throws if none was provided. | —       |
+| Function/Option                      | Description                                                                                          | Default |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------- | ------- |
+| `provideHostRefreshContext(context)` | `context.systemTick` is a `Ref<Date \| undefined>` updated by the host, or `null` to clear/reset it. | —       |
+| `useHostRefreshContext()`            | Returns the previously provided context, or throws if none was provided.                             | —       |
 
 ## Behavior
 
 - `useHostRefreshContext()` throws an `Error` when no context has been provided
-  yet, so make sure `provideHostRefreshContext()` is called before any
-  micro-frontend relying on `onSystemTick` refreshes (see `useRefreshCoordinator`)
-  is mounted.
+  yet or after it has been reset, so make sure `provideHostRefreshContext()` is
+  called before any micro-frontend relying on `onSystemTick` refreshes (see
+  `useRefreshCoordinator`) is mounted.
+- Pass `null` to `provideHostRefreshContext(null)` to clear/reset the provided
+  context (for example, in `afterEach` test teardown).

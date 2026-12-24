@@ -57,15 +57,17 @@ const { locations } = usePiLocations({
 
 ## Parameters
 
-| Function/Option                         | Description                                                                                                                                   | Default |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| `provideHostWebserviceContext(context)` | `context.getBaseUrl`, `context.getAuthorizationHeaders`, and optional `maxUrlLength` and `explodeQueryParameters` for `PiWebserviceProvider`. | —       |
-| `useHostWebserviceContext()`            | Returns the previously provided context, or throws if none was provided.                                                                      | —       |
+| Function/Option                         | Description                                                                                                                                                                | Default |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `provideHostWebserviceContext(context)` | `context.getBaseUrl`, `context.getAuthorizationHeaders`, and optional `maxUrlLength` and `explodeQueryParameters` for `PiWebserviceProvider`, or `null` to clear/reset it. | —       |
+| `useHostWebserviceContext()`            | Returns the previously provided context, or throws if none was provided.                                                                                                   | —       |
 
 ## Behavior
 
 - `useHostWebserviceContext()` throws an `Error` when no context has been
-  provided yet.
+  provided yet or after it has been reset.
+- Pass `null` to `provideHostWebserviceContext(null)` to clear/reset the
+  provided context (for example, in `afterEach` test teardown).
 - Data-fetching composables use the `webservice` option when given, and fall
   back to the host context otherwise. `getAuthorizationHeaders` defaults to
   sending no authorization headers.
