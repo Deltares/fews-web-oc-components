@@ -691,17 +691,19 @@ describe('usePiForecastTimes', () => {
     pending[0].respond({}, 500)
     await flush()
 
-    expect(error.value).toBeInstanceOf(Error)
+    const firstError = error.value
+    expect(firstError).toBeInstanceOf(Error)
     expect(lastRefreshAt.value).toBeUndefined()
     expect(lastTriggerPolicy.value).toBeUndefined()
 
     systemTick.value = new Date(1_000)
     await flush()
     expect(fetchMock).toHaveBeenCalledTimes(2)
-    pending[1].respond({}, 500)
+    pending[1].respond({}, 503)
     await flush()
 
     expect(error.value).toBeInstanceOf(Error)
+    expect(error.value).not.toBe(firstError)
     expect(lastRefreshAt.value).toBeUndefined()
     expect(lastTriggerPolicy.value).toBeUndefined()
 

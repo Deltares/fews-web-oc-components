@@ -2,6 +2,16 @@ import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 import { effectScope, nextTick, ref } from 'vue'
 import { useRefreshCoordinator } from './index.js'
 
+const visibilityState = ref<DocumentVisibilityState>('visible')
+
+vi.mock('@vueuse/core', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@vueuse/core')>()
+  return {
+    ...actual,
+    useDocumentVisibility: () => visibilityState,
+  }
+})
+
 function createCoordinator(
   callback: () => void | Promise<void>,
   options: Parameters<typeof useRefreshCoordinator>[1],
@@ -17,6 +27,7 @@ async function flushPromises(): Promise<void> {
 }
 
 afterEach(() => {
+  visibilityState.value = 'visible'
   vi.useRealTimers()
   vi.unstubAllGlobals()
 })
@@ -267,6 +278,41 @@ describe('useRefreshCoordinator', () => {
     expect(callback).toHaveBeenCalledTimes(2)
     expect(coordinator.lastRefreshAt.value).toBeInstanceOf(Date)
     expect(coordinator.lastTriggerPolicy.value).toBe('onSystemTick')
+
+    scope.stop()
+  })
+
+  it('handles rejected callbacks triggered by onVisibilityResume and recovers on subsequent resumes', async () => {
+    visibilityState.value = 'hidden'
+    let attempt = 0
+    const callback = vi.fn<() => Promise<void>>(() => {
+      attempt++
+      if (attempt === 1) {
+        return Promise.reject(new Error('visibility resume failed'))
+      }
+      return Promise.resolve()
+    })
+    const { coordinator, scope } = createCoordinator(callback, {
+      policies: ['onVisibilityResume'],
+    })
+
+    visibilityState.value = 'visible'
+    await nextTick()
+    await flushPromises()
+
+    expect(callback).toHaveBeenCalledOnce()
+    expect(coordinator.lastRefreshAt.value).toBeUndefined()
+    expect(coordinator.lastTriggerPolicy.value).toBeUndefined()
+
+    visibilityState.value = 'hidden'
+    await nextTick()
+    visibilityState.value = 'visible'
+    await nextTick()
+    await flushPromises()
+
+    expect(callback).toHaveBeenCalledTimes(2)
+    expect(coordinator.lastRefreshAt.value).toBeInstanceOf(Date)
+    expect(coordinator.lastTriggerPolicy.value).toBe('onVisibilityResume')
 
     scope.stop()
   })
