@@ -679,4 +679,36 @@ describe('usePiForecastTimes', () => {
     await fetchPromise
     expect(forecastTimes.value).toEqual(forecastTimesResponse)
   })
+
+  it('handles automatic refresh failures without unhandled rejections while direct fetch() still rejects', async () => {
+    const systemTick = ref<Date>()
+    const { fetch, error, lastRefreshAt, lastTriggerPolicy } = setup({
+      refresh: { policies: ['onSystemTick'], systemTick, immediate: true },
+    })
+
+    await flush()
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    pending[0].respond({}, 500)
+    await flush()
+
+    expect(error.value).toBeInstanceOf(Error)
+    expect(lastRefreshAt.value).toBeUndefined()
+    expect(lastTriggerPolicy.value).toBeUndefined()
+
+    systemTick.value = new Date(1_000)
+    await flush()
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+    pending[1].respond({}, 500)
+    await flush()
+
+    expect(error.value).toBeInstanceOf(Error)
+    expect(lastRefreshAt.value).toBeUndefined()
+    expect(lastTriggerPolicy.value).toBeUndefined()
+
+    const directFetch = fetch()
+    await flush()
+    expect(fetchMock).toHaveBeenCalledTimes(3)
+    pending[2].respond({}, 500)
+    await expect(directFetch).rejects.toThrow('Fetch Error')
+  })
 })
