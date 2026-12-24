@@ -1,13 +1,14 @@
 import { afterEach, describe, expect, it } from 'vite-plus/test'
 import {
   provideHostWebserviceContext,
+  resetHostWebserviceContext,
   useHostWebserviceContext,
   type HostWebserviceContext,
 } from './hostWebserviceContext.js'
 
 describe('hostWebserviceContext', () => {
   afterEach(() => {
-    provideHostWebserviceContext(null)
+    resetHostWebserviceContext()
   })
 
   it('throws when no host webservice context has been provided', () => {
@@ -27,7 +28,7 @@ describe('hostWebserviceContext', () => {
     expect(useHostWebserviceContext()).toBe(context)
   })
 
-  it('resets the context when provided with null so subsequent reads throw', () => {
+  it('resets the context when resetHostWebserviceContext is called so subsequent reads throw', () => {
     const context: HostWebserviceContext = {
       getBaseUrl: () => 'https://example.localhost/fewswebservices',
       getAuthorizationHeaders: async () => new Headers(),
@@ -36,7 +37,7 @@ describe('hostWebserviceContext', () => {
     provideHostWebserviceContext(context)
     expect(useHostWebserviceContext()).toBe(context)
 
-    provideHostWebserviceContext(null)
+    resetHostWebserviceContext()
 
     expect(() => useHostWebserviceContext()).toThrow(
       '@deltares/fews-web-oc-composables host webservice context was not provided.',

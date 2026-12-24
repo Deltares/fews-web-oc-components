@@ -6,8 +6,11 @@ import {
   type TaskRunStatusFilter,
   type TaskRunStatusResponse,
 } from '@deltares/fews-pi-requests'
-import { provideHostRefreshContext } from '../shared/hostRefreshContext.js'
-import { provideHostWebserviceContext } from '../shared/hostWebserviceContext.js'
+import { provideHostRefreshContext, resetHostRefreshContext } from '../shared/hostRefreshContext.js'
+import {
+  provideHostWebserviceContext,
+  resetHostWebserviceContext,
+} from '../shared/hostWebserviceContext.js'
 import { usePiTaskRunStatus, type UsePiTaskRunStatusOptions } from './index.js'
 
 const baseUrl = 'https://example.localhost/fewswebservices'
@@ -89,8 +92,8 @@ describe('usePiTaskRunStatus', () => {
     vi.useRealTimers()
     scopes.forEach((scope) => scope.stop())
     await flush()
-    provideHostWebserviceContext(null)
-    provideHostRefreshContext(null)
+    resetHostWebserviceContext()
+    resetHostRefreshContext()
     vi.unstubAllGlobals()
     vi.restoreAllMocks()
   })

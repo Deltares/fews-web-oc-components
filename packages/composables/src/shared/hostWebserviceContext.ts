@@ -34,8 +34,7 @@ let hostWebserviceContext: HostWebserviceContext | null = null
  * Must be called by the host application before any micro-frontend that
  * relies on the host-provided webservice configuration is mounted.
  *
- * @param context The webservice context to provide, or `null` to clear/reset
- *   the context (for example during test teardown).
+ * @param context The webservice context to provide.
  *
  * @example
  * ```ts
@@ -53,8 +52,32 @@ let hostWebserviceContext: HostWebserviceContext | null = null
  * ```
  * @group Providers
  */
-export function provideHostWebserviceContext(context: HostWebserviceContext | null): void {
+export function provideHostWebserviceContext(context: HostWebserviceContext): void {
   hostWebserviceContext = context
+}
+
+/**
+ * @beta
+ *
+ * Resets the host webservice context, clearing any previously provided
+ * configuration so subsequent calls to {@link useHostWebserviceContext} throw
+ * until {@link provideHostWebserviceContext} is called again.
+ *
+ * Useful for test teardown.
+ *
+ * @example
+ * ```ts
+ * import { afterEach } from 'vitest'
+ * import { resetHostWebserviceContext } from '@deltares/fews-web-oc-composables'
+ *
+ * afterEach(() => {
+ *   resetHostWebserviceContext()
+ * })
+ * ```
+ * @group Providers
+ */
+export function resetHostWebserviceContext(): void {
+  hostWebserviceContext = null
 }
 
 /**

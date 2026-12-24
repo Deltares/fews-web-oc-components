@@ -9,6 +9,7 @@ micro-frontends use for requests.
 ## Exported APIs
 
 - `provideHostWebserviceContext(context)`
+- `resetHostWebserviceContext()`
 - `useHostWebserviceContext()`
 
 ## Example
@@ -57,17 +58,18 @@ const { locations } = usePiLocations({
 
 ## Parameters
 
-| Function/Option                         | Description                                                                                                                                                                | Default |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| `provideHostWebserviceContext(context)` | `context.getBaseUrl`, `context.getAuthorizationHeaders`, and optional `maxUrlLength` and `explodeQueryParameters` for `PiWebserviceProvider`, or `null` to clear/reset it. | —       |
-| `useHostWebserviceContext()`            | Returns the previously provided context, or throws if none was provided.                                                                                                   | —       |
+| Function/Option                         | Description                                                                                                                                   | Default |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `provideHostWebserviceContext(context)` | `context.getBaseUrl`, `context.getAuthorizationHeaders`, and optional `maxUrlLength` and `explodeQueryParameters` for `PiWebserviceProvider`. | —       |
+| `resetHostWebserviceContext()`          | Clears any previously provided context so subsequent `useHostWebserviceContext()` calls throw until provided again.                           | —       |
+| `useHostWebserviceContext()`            | Returns the previously provided context, or throws if none was provided.                                                                      | —       |
 
 ## Behavior
 
 - `useHostWebserviceContext()` throws an `Error` when no context has been
-  provided yet or after it has been reset.
-- Pass `null` to `provideHostWebserviceContext(null)` to clear/reset the
-  provided context (for example, in `afterEach` test teardown).
+  provided yet or after `resetHostWebserviceContext()` has been called.
+- Call `resetHostWebserviceContext()` to clear the provided context (for
+  example, in `afterEach` test teardown).
 - Data-fetching composables use the `webservice` option when given, and fall
   back to the host context otherwise. `getAuthorizationHeaders` defaults to
   sending no authorization headers.

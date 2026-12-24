@@ -22,9 +22,7 @@ let hostRefreshContext: HostRefreshContext | null = null
  * Must be called by the host application before any micro-frontend that
  * relies on `onSystemTick` refreshes is mounted.
  *
- * @param context The refresh context to provide, including the `systemTick`
- *   ref, or `null` to clear/reset the context (for example during test
- *   teardown).
+ * @param context The refresh context to provide, including the `systemTick` ref.
  *
  * @example
  * ```ts
@@ -39,8 +37,32 @@ let hostRefreshContext: HostRefreshContext | null = null
  * ```
  * @group Providers
  */
-export function provideHostRefreshContext(context: HostRefreshContext | null): void {
+export function provideHostRefreshContext(context: HostRefreshContext): void {
   hostRefreshContext = context
+}
+
+/**
+ * @beta
+ *
+ * Resets the host refresh context, clearing any previously provided
+ * configuration so subsequent calls to {@link useHostRefreshContext} throw
+ * until {@link provideHostRefreshContext} is called again.
+ *
+ * Useful for test teardown.
+ *
+ * @example
+ * ```ts
+ * import { afterEach } from 'vitest'
+ * import { resetHostRefreshContext } from '@deltares/fews-web-oc-composables'
+ *
+ * afterEach(() => {
+ *   resetHostRefreshContext()
+ * })
+ * ```
+ * @group Providers
+ */
+export function resetHostRefreshContext(): void {
+  hostRefreshContext = null
 }
 
 /**

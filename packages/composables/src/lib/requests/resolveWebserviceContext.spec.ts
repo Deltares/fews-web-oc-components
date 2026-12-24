@@ -1,10 +1,13 @@
 import { afterEach, describe, expect, it } from 'vite-plus/test'
-import { provideHostWebserviceContext } from '../../shared/hostWebserviceContext.js'
+import {
+  provideHostWebserviceContext,
+  resetHostWebserviceContext,
+} from '../../shared/hostWebserviceContext.js'
 import { resolveWebserviceContext } from './resolveWebserviceContext.js'
 
 describe('resolveWebserviceContext', () => {
   afterEach(() => {
-    provideHostWebserviceContext(null)
+    resetHostWebserviceContext()
   })
 
   it('resolves PiWebserviceProvider options from host context', () => {
