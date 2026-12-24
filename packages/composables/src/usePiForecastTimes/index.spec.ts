@@ -6,11 +6,8 @@ import {
   type ForecastTimesFilter,
   type WorkflowForecastTimesResponse,
 } from '@deltares/fews-pi-requests'
-import { provideHostRefreshContext, type HostRefreshContext } from '../shared/hostRefreshContext.js'
-import {
-  provideHostWebserviceContext,
-  type HostWebserviceContext,
-} from '../shared/hostWebserviceContext.js'
+import { provideHostRefreshContext } from '../shared/hostRefreshContext.js'
+import { provideHostWebserviceContext } from '../shared/hostWebserviceContext.js'
 import { usePiForecastTimes, type UsePiForecastTimesOptions } from './index.js'
 
 const baseUrl = 'https://example.localhost/fewswebservices'
@@ -94,8 +91,8 @@ describe('usePiForecastTimes', () => {
   afterEach(async () => {
     scopes.forEach((scope) => scope.stop())
     await flush()
-    provideHostWebserviceContext(null as unknown as HostWebserviceContext)
-    provideHostRefreshContext(null as unknown as HostRefreshContext)
+    provideHostWebserviceContext(null)
+    provideHostRefreshContext(null)
     vi.unstubAllGlobals()
     vi.restoreAllMocks()
   })

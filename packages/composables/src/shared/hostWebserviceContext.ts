@@ -34,7 +34,8 @@ let hostWebserviceContext: HostWebserviceContext | null = null
  * Must be called by the host application before any micro-frontend that
  * relies on the host-provided webservice configuration is mounted.
  *
- * @param context The webservice context to provide.
+ * @param context The webservice context to provide, or `null` to clear/reset
+ *   the context (for example during test teardown).
  *
  * @example
  * ```ts
@@ -52,7 +53,7 @@ let hostWebserviceContext: HostWebserviceContext | null = null
  * ```
  * @group Providers
  */
-export function provideHostWebserviceContext(context: HostWebserviceContext) {
+export function provideHostWebserviceContext(context: HostWebserviceContext | null): void {
   hostWebserviceContext = context
 }
 

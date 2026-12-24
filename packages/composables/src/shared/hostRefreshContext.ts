@@ -22,7 +22,9 @@ let hostRefreshContext: HostRefreshContext | null = null
  * Must be called by the host application before any micro-frontend that
  * relies on `onSystemTick` refreshes is mounted.
  *
- * @param context The refresh context to provide, including the `systemTick` ref.
+ * @param context The refresh context to provide, including the `systemTick`
+ *   ref, or `null` to clear/reset the context (for example during test
+ *   teardown).
  *
  * @example
  * ```ts
@@ -37,7 +39,7 @@ let hostRefreshContext: HostRefreshContext | null = null
  * ```
  * @group Providers
  */
-export function provideHostRefreshContext(context: HostRefreshContext): void {
+export function provideHostRefreshContext(context: HostRefreshContext | null): void {
   hostRefreshContext = context
 }
 
