@@ -44,6 +44,30 @@ export function provideHostRefreshContext(context: HostRefreshContext): void {
 /**
  * @beta
  *
+ * Resets the host refresh context, clearing any previously provided
+ * configuration so subsequent calls to {@link useHostRefreshContext} throw
+ * until {@link provideHostRefreshContext} is called again.
+ *
+ * Useful for test teardown.
+ *
+ * @example
+ * ```ts
+ * import { afterEach } from 'vitest'
+ * import { resetHostRefreshContext } from '@deltares/fews-web-oc-composables'
+ *
+ * afterEach(() => {
+ *   resetHostRefreshContext()
+ * })
+ * ```
+ * @group Providers
+ */
+export function resetHostRefreshContext(): void {
+  hostRefreshContext = null
+}
+
+/**
+ * @beta
+ *
  * Retrieves the host refresh context that was previously provided via
  * {@link provideHostRefreshContext}.
  *

@@ -1,8 +1,10 @@
 export {
   provideHostWebserviceContext,
+  resetHostWebserviceContext,
   useHostWebserviceContext,
   type HostWebserviceContext,
   provideHostRefreshContext,
+  resetHostRefreshContext,
   useHostRefreshContext,
   type HostRefreshContext,
   provideHostNotifications,

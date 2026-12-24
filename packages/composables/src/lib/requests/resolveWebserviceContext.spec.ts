@@ -1,8 +1,15 @@
-import { describe, expect, it } from 'vite-plus/test'
-import { provideHostWebserviceContext } from '../../shared/hostWebserviceContext.js'
+import { afterEach, describe, expect, it } from 'vite-plus/test'
+import {
+  provideHostWebserviceContext,
+  resetHostWebserviceContext,
+} from '../../shared/hostWebserviceContext.js'
 import { resolveWebserviceContext } from './resolveWebserviceContext.js'
 
 describe('resolveWebserviceContext', () => {
+  afterEach(() => {
+    resetHostWebserviceContext()
+  })
+
   it('resolves PiWebserviceProvider options from host context', () => {
     const getAuthorizationHeaders = async () => new Headers({ Authorization: 'Bearer host-token' })
 

@@ -52,8 +52,32 @@ let hostWebserviceContext: HostWebserviceContext | null = null
  * ```
  * @group Providers
  */
-export function provideHostWebserviceContext(context: HostWebserviceContext) {
+export function provideHostWebserviceContext(context: HostWebserviceContext): void {
   hostWebserviceContext = context
+}
+
+/**
+ * @beta
+ *
+ * Resets the host webservice context, clearing any previously provided
+ * configuration so subsequent calls to {@link useHostWebserviceContext} throw
+ * until {@link provideHostWebserviceContext} is called again.
+ *
+ * Useful for test teardown.
+ *
+ * @example
+ * ```ts
+ * import { afterEach } from 'vitest'
+ * import { resetHostWebserviceContext } from '@deltares/fews-web-oc-composables'
+ *
+ * afterEach(() => {
+ *   resetHostWebserviceContext()
+ * })
+ * ```
+ * @group Providers
+ */
+export function resetHostWebserviceContext(): void {
+  hostWebserviceContext = null
 }
 
 /**
