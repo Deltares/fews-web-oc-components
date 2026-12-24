@@ -174,6 +174,9 @@ export function useRefreshCoordinator(
 
       lastRefreshAt.value = new Date()
       lastTriggerPolicy.value = triggerPolicy
+    } catch {
+      // Background refresh failures are handled by the callback itself
+      // (e.g. via reactive error state); suppress unhandled promise rejections.
     } finally {
       inFlight = false
 
